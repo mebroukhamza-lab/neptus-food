@@ -25,8 +25,11 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} dir={dirFor(locale)}>
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+    // suppressHydrationWarning: browser extensions (Grammarly, translators…) add attributes
+    // to <html>/<body> before React loads. This only ignores attribute differences on these
+    // two tags; real mismatches inside the page are still reported.
+    <html lang={locale} dir={dirFor(locale)} suppressHydrationWarning>
+      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased" suppressHydrationWarning>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

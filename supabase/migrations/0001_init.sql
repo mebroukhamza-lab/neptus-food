@@ -163,3 +163,18 @@ $$;
 
 revoke all on function public.create_business(text) from public;
 grant execute on function public.create_business(text) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- API access: only signed-in users, and row-level security above still decides
+-- which rows they see. Explicit so it works even when Supabase does not grant
+-- access to new tables automatically.
+-- ---------------------------------------------------------------------------
+
+grant usage on schema public to authenticated;
+grant select, update on public.businesses to authenticated;
+grant select on public.business_members to authenticated;
+grant select, insert, update, delete on public.suppliers to authenticated;
+grant select, insert, update, delete on public.products to authenticated;
+grant select, insert on public.stock_movements to authenticated;
+grant select on public.product_stock to authenticated;
+grant execute on function public.is_member(uuid) to authenticated;

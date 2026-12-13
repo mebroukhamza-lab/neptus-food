@@ -1,0 +1,132 @@
+{
+  "common": {
+    "appName": "Neptus Food",
+    "tagline": "Maîtrisez votre stock, réduisez vos pertes",
+    "save": "Enregistrer",
+    "add": "Ajouter",
+    "language": "Langue",
+    "logout": "Se déconnecter",
+    "noSupplier": "Aucun fournisseur",
+    "optional": "facultatif",
+    "currency": "MAD",
+    "saved": "Enregistré",
+    "error": "Une erreur est survenue. Réessayez.",
+    "units": { "kg": "kg", "g": "g", "l": "L", "ml": "ml", "piece": "pièce", "pack": "paquet" }
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "products": "Produits",
+    "suppliers": "Fournisseurs",
+    "stockIn": "Réception",
+    "waste": "Pertes",
+    "count": "Inventaire",
+    "order": "Commander"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "signupTitle": "Créer un compte",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "login": "Se connecter",
+    "signup": "Créer mon compte",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Déjà un compte ?",
+    "checkEmail": "Compte créé. Vérifiez votre e-mail pour confirmer, puis connectez-vous.",
+    "invalid": "E-mail ou mot de passe incorrect.",
+    "signupError": "Impossible de créer le compte. Mot de passe de 6 caractères minimum."
+  },
+  "onboarding": {
+    "title": "Bienvenue sur Neptus Food",
+    "subtitle": "Commençons par le nom de votre établissement.",
+    "businessName": "Nom du café ou du restaurant",
+    "create": "Commencer"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "lowStock": "Produits en alerte",
+    "stockValue": "Valeur du stock",
+    "wasteWeek": "Pertes (7 jours)",
+    "productCount": "Produits suivis",
+    "lowList": "À commander",
+    "allGood": "Tout est en stock. 👌",
+    "recent": "Derniers mouvements",
+    "noMovements": "Aucun mouvement pour le moment.",
+    "getStarted": "Ajoutez vos produits pour commencer.",
+    "orderNow": "Commander maintenant"
+  },
+  "movement": { "in": "Réception", "waste": "Perte", "adjust": "Inventaire" },
+  "products": {
+    "title": "Produits",
+    "name": "Nom",
+    "unit": "Unité",
+    "minLevel": "Stock minimum",
+    "unitCost": "Prix d'achat / unité",
+    "supplier": "Fournisseur",
+    "stock": "Stock",
+    "add": "Ajouter un produit",
+    "empty": "Aucun produit pour le moment.",
+    "starter": "Ajouter les produits courants d'un café",
+    "starterHelp": "Lait, café, sucre, oranges… Vous pourrez modifier ou supprimer ensuite.",
+    "low": "Bas",
+    "archive": "Archiver"
+  },
+  "suppliers": {
+    "title": "Fournisseurs",
+    "name": "Nom",
+    "whatsapp": "Numéro WhatsApp",
+    "whatsappHelp": "Format international, ex. 212612345678",
+    "add": "Ajouter un fournisseur",
+    "empty": "Aucun fournisseur pour le moment."
+  },
+  "stockIn": {
+    "title": "Réception de marchandise",
+    "help": "Enregistrez ce qui vient d'être livré.",
+    "product": "Produit",
+    "qty": "Quantité reçue",
+    "unitCost": "Prix payé / unité",
+    "note": "Note",
+    "submit": "Enregistrer la réception",
+    "recent": "Dernières réceptions"
+  },
+  "waste": {
+    "title": "Pertes",
+    "help": "Notez tout ce qui est jeté, cassé ou consommé par le personnel.",
+    "product": "Produit",
+    "qty": "Quantité perdue",
+    "reason": "Raison",
+    "reasons": {
+      "expired": "Périmé",
+      "spoiled": "Abîmé",
+      "broken": "Cassé / renversé",
+      "staff": "Consommation du personnel",
+      "other": "Autre"
+    },
+    "submit": "Enregistrer la perte",
+    "weekTotal": "Pertes des 7 derniers jours",
+    "recent": "Dernières pertes"
+  },
+  "count": {
+    "title": "Inventaire",
+    "help": "Comptez votre stock réel. Laissez vide les produits non comptés.",
+    "product": "Produit",
+    "expected": "Attendu",
+    "counted": "Compté",
+    "submit": "Valider l'inventaire",
+    "resultTitle": "Résultat du dernier inventaire",
+    "missing": "Manquant",
+    "extra": "En plus",
+    "missingValue": "Valeur manquante",
+    "noDiff": "Aucun écart. Bravo !"
+  },
+  "order": {
+    "title": "Commander",
+    "help": "Les produits sous le stock minimum, regroupés par fournisseur.",
+    "suggested": "Quantité suggérée",
+    "send": "Envoyer sur WhatsApp",
+    "noPhone": "Ajoutez un numéro WhatsApp à ce fournisseur.",
+    "noSupplierGroup": "Sans fournisseur",
+    "empty": "Rien à commander. Tout est en stock.",
+    "greeting": "Bonjour, ici {business}. Nous souhaitons commander :",
+    "thanks": "Merci !"
+  }
+}

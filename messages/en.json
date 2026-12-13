@@ -1,0 +1,132 @@
+{
+  "common": {
+    "appName": "Neptus Food",
+    "tagline": "Control your stock, cut your losses",
+    "save": "Save",
+    "add": "Add",
+    "language": "Language",
+    "logout": "Log out",
+    "noSupplier": "No supplier",
+    "optional": "optional",
+    "currency": "MAD",
+    "saved": "Saved",
+    "error": "Something went wrong. Please try again.",
+    "units": { "kg": "kg", "g": "g", "l": "L", "ml": "ml", "piece": "piece", "pack": "pack" }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "suppliers": "Suppliers",
+    "stockIn": "Deliveries",
+    "waste": "Waste",
+    "count": "Stock count",
+    "order": "Order"
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "signupTitle": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "login": "Log in",
+    "signup": "Create my account",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "checkEmail": "Account created. Check your email to confirm it, then log in.",
+    "invalid": "Wrong email or password.",
+    "signupError": "Could not create the account. Passwords need at least 6 characters."
+  },
+  "onboarding": {
+    "title": "Welcome to Neptus Food",
+    "subtitle": "Let's start with the name of your place.",
+    "businessName": "Café or restaurant name",
+    "create": "Get started"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "lowStock": "Low-stock items",
+    "stockValue": "Stock value",
+    "wasteWeek": "Waste (7 days)",
+    "productCount": "Products tracked",
+    "lowList": "To order",
+    "allGood": "Everything is in stock. 👌",
+    "recent": "Latest movements",
+    "noMovements": "No movements yet.",
+    "getStarted": "Add your products to get started.",
+    "orderNow": "Order now"
+  },
+  "movement": { "in": "Delivery", "waste": "Waste", "adjust": "Stock count" },
+  "products": {
+    "title": "Products",
+    "name": "Name",
+    "unit": "Unit",
+    "minLevel": "Minimum stock",
+    "unitCost": "Purchase price / unit",
+    "supplier": "Supplier",
+    "stock": "Stock",
+    "add": "Add a product",
+    "empty": "No products yet.",
+    "starter": "Add common café products",
+    "starterHelp": "Milk, coffee, sugar, oranges… You can edit or remove them later.",
+    "low": "Low",
+    "archive": "Archive"
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "name": "Name",
+    "whatsapp": "WhatsApp number",
+    "whatsappHelp": "International format, e.g. 212612345678",
+    "add": "Add a supplier",
+    "empty": "No suppliers yet."
+  },
+  "stockIn": {
+    "title": "Delivery received",
+    "help": "Record what was just delivered.",
+    "product": "Product",
+    "qty": "Quantity received",
+    "unitCost": "Price paid / unit",
+    "note": "Note",
+    "submit": "Save delivery",
+    "recent": "Latest deliveries"
+  },
+  "waste": {
+    "title": "Waste",
+    "help": "Record anything thrown away, broken or used by staff.",
+    "product": "Product",
+    "qty": "Quantity lost",
+    "reason": "Reason",
+    "reasons": {
+      "expired": "Expired",
+      "spoiled": "Spoiled",
+      "broken": "Broken / spilled",
+      "staff": "Staff consumption",
+      "other": "Other"
+    },
+    "submit": "Save waste",
+    "weekTotal": "Waste in the last 7 days",
+    "recent": "Latest waste"
+  },
+  "count": {
+    "title": "Stock count",
+    "help": "Count what you really have. Leave items you didn't count empty.",
+    "product": "Product",
+    "expected": "Expected",
+    "counted": "Counted",
+    "submit": "Save stock count",
+    "resultTitle": "Result of the last count",
+    "missing": "Missing",
+    "extra": "Extra",
+    "missingValue": "Missing value",
+    "noDiff": "No differences. Well done!"
+  },
+  "order": {
+    "title": "Order",
+    "help": "Products below minimum stock, grouped by supplier.",
+    "suggested": "Suggested quantity",
+    "send": "Send on WhatsApp",
+    "noPhone": "Add a WhatsApp number to this supplier.",
+    "noSupplierGroup": "No supplier",
+    "empty": "Nothing to order. Everything is in stock.",
+    "greeting": "Hello, this is {business}. We would like to order:",
+    "thanks": "Thank you!"
+  }
+}

@@ -1,0 +1,89 @@
+import { getTranslations } from "next-intl/server";
+import { MovementList } from "@/components/MovementList";
+import { Notice } from "@/components/Notice";
+import { recordDelivery } from "@/lib/actions";
+import { getContext, getStock } from "@/lib/context";
+
+export default async function StockInPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ ok?: string; error?: string }>;
+}) {
+  const { locale } = await params;
+  const { ok, error } = await searchParams;
+  const ctx = await getContext(locale);
+  const t = await getTranslations({ locale, namespace: "stockIn" });
+  const c = await getTranslations({ locale, namespace: "common" });
+  const d = await getTranslations({ locale, namespace: "dashboard" });
+
+  const [stock, { data: recent }] = await Promise.all([
+    getStock(ctx),
+    ctx.supabase
+      .from("stock_movements")
+      .select("id, qty, created_at, note, products(name, unit)")
+      .eq("business_id", ctx.businessId)
+      .eq("type", "in")
+      .order("created_at", { ascending: false })
+      .limit(10),
+  ]);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
+        <p className="text-slate-500">{t("help")}</p>
+      </div>
+      <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
+
+      <form action={recordDelivery} className="card grid gap-3 md:grid-cols-4 md:items-end">
+        <input type="hidden" name="locale" value={locale} />
+        <div className="md:col-span-2">
+          <label className="label" htmlFor="product_id">{t("product")}</label>
+          <select className="input" id="product_id" name="product_id" required defaultValue="">
+            <option value="" disabled>—</option>
+            {stock.map((p) => (
+              <option key={p.product_id} value={p.product_id}>
+                {p.name} ({c(`units.${p.unit}`)})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="label" htmlFor="qty">{t("qty")}</label>
+          <input className="input" id="qty" name="qty" inputMode="decimal" required />
+        </div>
+        <div>
+          <label className="label" htmlFor="unit_cost">
+            {t("unitCost")} <span className="text-xs text-slate-400">({c("optional")})</span>
+          </label>
+          <input className="input" id="unit_cost" name="unit_cost" inputMode="decimal" />
+        </div>
+        <div className="md:col-span-4">
+          <label className="label" htmlFor="note">
+            {t("note")} <span className="text-xs text-slate-400">({c("optional")})</span>
+          </label>
+          <input className="input" id="note" name="note" maxLength={200} />
+        </div>
+        <button className="btn md:col-span-4" type="submit">{t("submit")}</button>
+      </form>
+
+      <section className="card">
+        <h2 className="mb-2 font-semibold">{t("recent")}</h2>
+        <MovementList
+          locale={locale}
+          unitLabel={(u) => c(`units.${u}`)}
+          empty={d("noMovements")}
+          rows={(recent ?? []).map((r) => ({
+            id: r.id,
+            qty: Number(r.qty),
+            created_at: r.created_at,
+            label: r.note ?? undefined,
+            product: r.products as unknown as { name: string; unit: string } | null,
+          }))}
+        />
+      </section>
+    </div>
+  );
+}

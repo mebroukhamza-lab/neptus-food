@@ -1,32 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Fraunces, Plus_Jakarta_Sans, Tajawal } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Inter, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { OfflineSupport } from "@/components/OfflineSupport";
 import { dirFor, routing } from "@/i18n/routing";
 import "../globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+// Body text: neutral and very readable on small screens
+const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  variable: "--font-inter",
   display: "swap",
 });
 
-// Warm, slightly soft serif for headings: the "menu card" feel of a good restaurant
-const fraunces = Fraunces({
+// Headings: modern, firm sans-serif
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
-  axes: ["SOFT", "opsz"],
-  variable: "--font-fraunces",
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const tajawal = Tajawal({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700", "800"],
-  variable: "--font-tajawal",
+// Arabic: clean, professional companion to Inter
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-arabic",
   display: "swap",
 });
 
@@ -61,7 +61,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={dirFor(locale)}
-      className={`${jakarta.variable} ${fraunces.variable} ${tajawal.variable}`}
+      className={`${inter.variable} ${manrope.variable} ${plexArabic.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>

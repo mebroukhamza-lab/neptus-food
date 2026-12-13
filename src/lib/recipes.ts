@@ -21,7 +21,8 @@ export async function getRecipes(ctx: Awaited<ReturnType<typeof getContext>>, id
     .order("name");
   if (id) query = query.eq("id", id);
   const { data, error } = await query;
-  if (error) throw error;
+  // Supabase errors are plain objects: wrap them so the message shows up in logs
+  if (error) throw new Error(`recipes: ${error.code} ${error.message}`);
 
   return (data ?? []).map((r) => {
     const lines = ((r.recipe_lines ?? []) as unknown as {

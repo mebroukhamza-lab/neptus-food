@@ -1,4 +1,7 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { Check, ImageUp, Monitor, Moon, Sun, Trash2 } from "lucide-react";
+import { CopyButton } from "./CopyButton";
 import { getTranslations } from "next-intl/server";
 import { removeLogo, setAccent, setTheme, uploadLogo } from "@/lib/actions";
 import { ACCENTS, type Accent, type Theme } from "@/lib/theme";
@@ -32,6 +35,12 @@ export async function AppearanceSettings({
   logoError: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: "settings" });
+  const s = await getTranslations({ locale, namespace: "setup" });
+  // Until migration 0003 has run, offer its SQL ready to paste in Supabase
+  const setupSql =
+    isOwner && !brandingReady
+      ? await readFile(path.join(process.cwd(), "supabase/migrations/0003_branding.sql"), "utf8").catch(() => null)
+      : null;
 
   const themes = [
     { value: "system", label: t("themeSystem"), icon: Monitor },
@@ -79,7 +88,10 @@ export async function AppearanceSettings({
       </form>
 
       {isOwner && !brandingReady && (
-        <p className="rounded-2xl bg-saffron-100 px-4 py-3 text-sm font-semibold text-saffron-600">{t("brandingSetup")}</p>
+        <div className="flex flex-col items-start gap-3 rounded-2xl bg-saffron-100 px-4 py-3">
+          <p className="text-sm font-semibold text-saffron-600">{t("brandingSetup")}</p>
+          {setupSql && <CopyButton text={setupSql} label={s("copy")} done={s("copied")} />}
+        </div>
       )}
 
       {isOwner && brandingReady && (

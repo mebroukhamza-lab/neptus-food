@@ -30,7 +30,7 @@ export async function AuthShell({ locale, children }: { locale: string; children
 
   return (
     <div className="grid grid-cols-1 min-h-screen lg:grid-cols-[1.1fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-ink-900 p-12 text-white lg:flex lg:flex-col xl:p-16">
+      <section className="relative hidden overflow-hidden bg-navy p-12 text-white lg:flex lg:flex-col xl:p-16">
         <FoodPattern rows={7} cols={6} />
         <div className="pointer-events-none absolute -end-32 -top-32 size-[520px] rounded-full bg-paprika-500/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 -start-24 size-[460px] rounded-full bg-ocean-500/30 blur-3xl" />
@@ -44,7 +44,7 @@ export async function AuthShell({ locale, children }: { locale: string; children
 
           {/* Product preview card */}
           <div className="relative max-w-md">
-            <div className="rotate-[-1.5deg] rounded-3xl bg-white p-5 text-ink-900 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.5)] rtl:rotate-[1.5deg]">
+            <div className="rotate-[-1.5deg] rounded-3xl bg-surface p-5 text-ink-900 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.5)] rtl:rotate-[1.5deg]">
               <p className="mb-3 text-xs font-bold tracking-wider text-sand-500 uppercase">{t("previewTitle")}</p>
               <ul className="flex flex-col gap-3">
                 {sample.map(({ p, stock, min }) => {

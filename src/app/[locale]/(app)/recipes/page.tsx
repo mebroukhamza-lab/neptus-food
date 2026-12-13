@@ -46,7 +46,7 @@ export default async function RecipesPage({
       ) : (
         <details className="group card p-0" open={recipes.length === 0 || undefined}>
           <summary className="flex cursor-pointer list-none items-center gap-3 p-5 font-bold text-ink-900 [&::-webkit-details-marker]:hidden">
-            <span className="icon-chip size-10 rounded-xl bg-paprika-500 text-white transition group-open:rotate-45">
+            <span className="icon-chip size-10 rounded-xl bg-accent-500 text-white transition group-open:rotate-45">
               <Plus className="size-5" strokeWidth={2.6} />
             </span>
             {t("add")}
@@ -69,13 +69,13 @@ export default async function RecipesPage({
             const rate = marginRate(r);
             const low = r.sell_price > 0 && rate < 0.6;
             return (
-              <li key={r.id} className="group relative flex flex-col gap-4 rounded-3xl border border-sand-200/70 bg-white p-5 shadow-soft transition hover:shadow-lift">
+              <li key={r.id} className="group relative flex flex-col gap-4 rounded-3xl border border-sand-200/70 bg-surface p-5 shadow-soft transition hover:shadow-lift">
                 <div className="flex items-start gap-3">
                   <FoodAvatar name={r.name} size="lg" />
                   <div className="min-w-0 flex-1">
                     <a
                       href={`/${locale}/recipes/${r.id}`}
-                      className="block truncate font-display text-xl leading-tight font-bold after:absolute after:inset-0 after:rounded-3xl hover:text-paprika-600"
+                      className="block truncate font-display text-xl leading-tight font-bold after:absolute after:inset-0 after:rounded-3xl hover:text-accent-600"
                     >
                       {r.name}
                     </a>

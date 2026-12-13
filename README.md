@@ -17,6 +17,7 @@
 - **Weekly report**: purchases by supplier, waste by reason, most wasted products, stock count gaps; print or send on WhatsApp
 - **Dashboard**: low-stock alerts, stock value, waste this week, latest movements
 - **Install on a phone** (PWA) and **read-only offline mode**: pages you opened stay readable without connection
+- **Appearance**: light / dark / automatic mode per device; team color (6 tested presets) and business logo set by the owner
 - **3 languages**: `/fr` (default), `/en`, `/ar`, with full RTL layout for Arabic
 
 ## Stack
@@ -32,6 +33,7 @@
 2. **Create the database**: in Supabase, open *SQL Editor* and run, in order:
    - [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql)
    - [`supabase/migrations/0002_team_recipes.sql`](supabase/migrations/0002_team_recipes.sql)
+   - [`supabase/migrations/0003_branding.sql`](supabase/migrations/0003_branding.sql) (team color and logo)
 3. **Configure the app**: copy `.env.example` to `.env.local` and fill in the values from
    *Project Settings → API*:
    ```

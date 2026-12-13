@@ -39,6 +39,18 @@
   --color-sand-200: #e9dfcf;
   --color-sand-500: #9a8b74;
 
+  /* Cards and panels: white in light mode, dark blue-grey in dark mode */
+  --color-surface: #ffffff;
+  /* Brand navy for the sidebar and hero panels: stays navy in both modes */
+  --color-navy: #0d1d42;
+
+  /* Action color (buttons, active menu, focus): set per business, see below */
+  --color-accent-50: #fdf1ec;
+  --color-accent-100: #f8ddd2;
+  --color-accent-500: #cc4a22;
+  --color-accent-600: #b0401d;
+  --color-accent-700: #8f3418;
+
   --font-sans: var(--font-inter), var(--font-plex-arabic), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-manrope), var(--font-plex-arabic), system-ui, sans-serif;
 
@@ -57,21 +69,123 @@ body {
   color: var(--color-ink-900);
 }
 
+/* ---------------------------------------------------------------------------
+ * Accent color. The owner's choice is set with data-accent on the app frame;
+ * the lighter and darker shades are mixed from the one base color.
+ * ------------------------------------------------------------------------- */
+:root,
+[data-accent] {
+  --accent: #cc4a22;
+  --color-accent-500: var(--accent);
+  --color-accent-600: color-mix(in srgb, var(--accent) 86%, black);
+  --color-accent-700: color-mix(in srgb, var(--accent) 70%, black);
+  --color-accent-100: color-mix(in srgb, var(--accent) 16%, white);
+  --color-accent-50: color-mix(in srgb, var(--accent) 7%, white);
+}
+[data-accent="olive"] { --accent: #5a7a1c; }
+[data-accent="ocean"] { --accent: #2a62c9; }
+[data-accent="plum"] { --accent: #8b3a84; }
+[data-accent="amber"] { --accent: #a8650a; }
+[data-accent="teal"] { --accent: #0e7c72; }
+
+/* ---------------------------------------------------------------------------
+ * Dark mode: data-theme="dark", or "system" when the phone/computer is dark.
+ * Backgrounds go dark, text goes light, soft tints become deep tints.
+ * The navy panels and the strong 500 colors (buttons) stay the same.
+ * ------------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-cream: #0b1120;
+  --color-surface: #151d30;
+  --color-navy: #0a1630;
+  --color-sand-100: #1d2740;
+  --color-sand-200: #2a3654;
+  --color-sand-500: #95a1ba;
+  --color-ink-900: #edf1f9;
+  --color-ink-800: #d3dbea;
+  --color-ink-700: #b6c2d9;
+  --color-ocean-50: #13223f;
+  --color-ocean-100: #1a2f57;
+  --color-ocean-600: #7fa8f5;
+  --color-paprika-50: #2a1813;
+  --color-paprika-100: #3d1f15;
+  --color-paprika-600: #ff8f66;
+  --color-paprika-700: #ffab8a;
+  --color-saffron-100: #33280e;
+  --color-saffron-600: #f3bd4f;
+  --color-mint-50: #0f261d;
+  --color-mint-100: #143427;
+  --color-mint-700: #58d6a2;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4);
+}
+html[data-theme="dark"] [data-accent] {
+  --color-accent-600: color-mix(in srgb, var(--accent) 60%, white);
+  --color-accent-700: color-mix(in srgb, var(--accent) 45%, white);
+  --color-accent-100: color-mix(in srgb, var(--accent) 28%, #151d30);
+  --color-accent-50: color-mix(in srgb, var(--accent) 16%, #151d30);
+}
+html[data-theme="dark"] {
+  --color-accent-600: color-mix(in srgb, var(--accent) 60%, white);
+  --color-accent-700: color-mix(in srgb, var(--accent) 45%, white);
+  --color-accent-100: color-mix(in srgb, var(--accent) 28%, #151d30);
+  --color-accent-50: color-mix(in srgb, var(--accent) 16%, #151d30);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    color-scheme: dark;
+    --color-cream: #0b1120;
+    --color-surface: #151d30;
+    --color-navy: #0a1630;
+    --color-sand-100: #1d2740;
+    --color-sand-200: #2a3654;
+    --color-sand-500: #95a1ba;
+    --color-ink-900: #edf1f9;
+    --color-ink-800: #d3dbea;
+    --color-ink-700: #b6c2d9;
+    --color-ocean-50: #13223f;
+    --color-ocean-100: #1a2f57;
+    --color-ocean-600: #7fa8f5;
+    --color-paprika-50: #2a1813;
+    --color-paprika-100: #3d1f15;
+    --color-paprika-600: #ff8f66;
+    --color-paprika-700: #ffab8a;
+    --color-saffron-100: #33280e;
+    --color-saffron-600: #f3bd4f;
+    --color-mint-50: #0f261d;
+    --color-mint-100: #143427;
+    --color-mint-700: #58d6a2;
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4);
+    --color-accent-600: color-mix(in srgb, var(--accent) 60%, white);
+    --color-accent-700: color-mix(in srgb, var(--accent) 45%, white);
+    --color-accent-100: color-mix(in srgb, var(--accent) 28%, #151d30);
+    --color-accent-50: color-mix(in srgb, var(--accent) 16%, #151d30);
+  }
+  html[data-theme="system"] [data-accent] {
+    --color-accent-600: color-mix(in srgb, var(--accent) 60%, white);
+    --color-accent-700: color-mix(in srgb, var(--accent) 45%, white);
+    --color-accent-100: color-mix(in srgb, var(--accent) 28%, #151d30);
+    --color-accent-50: color-mix(in srgb, var(--accent) 16%, #151d30);
+  }
+}
+
 @layer components {
   .card {
-    @apply rounded-3xl border border-sand-200/70 bg-white p-5 shadow-soft;
+    @apply rounded-3xl border border-sand-200/70 bg-surface p-5 shadow-soft;
   }
   .label {
     @apply mb-1.5 block text-sm font-semibold text-ink-800;
   }
   .input {
-    @apply w-full rounded-2xl border border-sand-200 bg-cream/60 px-4 py-3 text-base text-ink-900 outline-none transition placeholder:text-sand-500 focus:border-paprika-500 focus:bg-white focus:ring-4 focus:ring-paprika-100;
+    @apply w-full rounded-2xl border border-sand-200 bg-cream/60 px-4 py-3 text-base text-ink-900 outline-none transition placeholder:text-sand-500 focus:border-accent-500 focus:bg-surface focus:ring-4 focus:ring-accent-100;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-paprika-500 px-5 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_rgb(232_89_44/0.7)] transition hover:-translate-y-px hover:bg-paprika-600 active:translate-y-0 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-accent-500 px-5 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_color-mix(in_srgb,var(--color-accent-500)_70%,transparent)] transition hover:-translate-y-px hover:bg-accent-600 active:translate-y-0 disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-sand-200 bg-white px-5 py-3 text-base font-semibold text-ink-800 transition hover:border-ink-700/30 hover:bg-sand-100;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-sand-200 bg-surface px-5 py-3 text-base font-semibold text-ink-800 transition hover:border-ink-700/30 hover:bg-sand-100;
   }
   .btn-whatsapp {
     @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-mint-600 px-5 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_rgb(23_144_99/0.7)] transition hover:-translate-y-px hover:bg-mint-700;

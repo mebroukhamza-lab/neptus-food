@@ -13,11 +13,11 @@ export default function Loading() {
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-24 animate-pulse rounded-3xl bg-white shadow-soft" />
+          <div key={i} className="h-24 animate-pulse rounded-3xl bg-surface shadow-soft" />
         ))}
       </div>
-      <div className="flex h-64 items-center justify-center rounded-3xl bg-white shadow-soft">
-        <LoaderCircle className="size-8 animate-spin text-paprika-500" />
+      <div className="flex h-64 items-center justify-center rounded-3xl bg-surface shadow-soft">
+        <LoaderCircle className="size-8 animate-spin text-accent-500" />
       </div>
     </div>
   );

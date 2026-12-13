@@ -55,7 +55,7 @@ export default async function SuppliersPage({
                 <span className="icon-chip size-10 rounded-xl bg-sand-100 font-display font-bold text-ink-700">
                   {s.name.slice(0, 1).toUpperCase()}
                 </span>
-                <a href={`/${locale}/suppliers/${s.id}`} className="flex-1 font-semibold hover:text-paprika-600">
+                <a href={`/${locale}/suppliers/${s.id}`} className="flex-1 font-semibold hover:text-accent-600">
                   {s.name}
                 </a>
                 {s.whatsapp ? (

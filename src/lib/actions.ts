@@ -1,10 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { getContext, getStock } from "./context";
 import { RECIPE_LINES } from "./recipes";
+import { isAccent, isTheme, THEME_COOKIE } from "./theme";
 import { cleanPhone, parseNum } from "./format";
 import { type StarterPack, starterPacks } from "./starter";
 import { createClient } from "./supabase/server";
@@ -393,4 +394,78 @@ export async function deleteRecipe(form: FormData) {
     .eq("id", text(form, "recipe_id"))
     .eq("business_id", ctx.businessId);
   redirect(`/${locale}/recipes?${error ? "error=1" : "ok=1"}`);
+}
+
+// ---------------------------------------------------------------------------
+// Appearance: light / dark (per device), accent color and logo (per business)
+// ---------------------------------------------------------------------------
+
+export async function setTheme(form: FormData) {
+  const locale = localeOf(form);
+  const theme = text(form, "theme");
+  if (isTheme(theme)) {
+    (await cookies()).set(THEME_COOKIE, theme, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+  }
+  redirect(`/${locale}/settings?ok=1#appearance`);
+}
+
+export async function setAccent(form: FormData) {
+  const locale = localeOf(form);
+  const ctx = await getContext(locale);
+  const accent = text(form, "accent");
+  if (ctx.role !== "owner" || !isAccent(accent)) redirect(`/${locale}/settings?error=1#appearance`);
+  const { error } = await ctx.supabase.from("businesses").update({ accent }).eq("id", ctx.businessId);
+  redirect(`/${locale}/settings?${error ? "error=1" : "ok=1"}#appearance`);
+}
+
+const LOGO_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+const LOGO_MAX_BYTES = 1024 * 1024;
+
+/** Path of a logo inside the "logos" bucket, from its public address. */
+function logoPath(url: string | null) {
+  const marker = "/storage/v1/object/public/logos/";
+  const i = url?.indexOf(marker) ?? -1;
+  return url && i >= 0 ? decodeURIComponent(url.slice(i + marker.length)) : null;
+}
+
+export async function uploadLogo(form: FormData) {
+  const locale = localeOf(form);
+  const ctx = await getContext(locale);
+  const back = `/${locale}/settings`;
+  if (ctx.role !== "owner") redirect(`${back}?error=1#appearance`);
+
+  const file = form.get("logo");
+  if (!(file instanceof File) || file.size === 0) redirect(`${back}?error=logo#appearance`);
+  const ext = LOGO_TYPES[file.type];
+  if (!ext || file.size > LOGO_MAX_BYTES) redirect(`${back}?error=logo#appearance`);
+
+  // A new file name each time, so phones never show an old cached logo
+  const path = `${ctx.businessId}/logo-${Date.now()}.${ext}`;
+  const bucket = ctx.supabase.storage.from("logos");
+  const { error } = await bucket.upload(path, file, { contentType: file.type });
+  if (error) {
+    console.error("logo upload failed:", error.message);
+    redirect(`${back}?error=1#appearance`);
+  }
+  const { data } = bucket.getPublicUrl(path);
+  const { error: saveError } = await ctx.supabase
+    .from("businesses")
+    .update({ logo_url: data.publicUrl })
+    .eq("id", ctx.businessId);
+  if (saveError) redirect(`${back}?error=1#appearance`);
+
+  const old = logoPath(ctx.logoUrl);
+  if (old) await bucket.remove([old]);
+  redirect(`${back}?ok=1#appearance`);
+}
+
+export async function removeLogo(form: FormData) {
+  const locale = localeOf(form);
+  const ctx = await getContext(locale);
+  const back = `/${locale}/settings`;
+  if (ctx.role !== "owner") redirect(`${back}?error=1#appearance`);
+  const { error } = await ctx.supabase.from("businesses").update({ logo_url: null }).eq("id", ctx.businessId);
+  const old = logoPath(ctx.logoUrl);
+  if (!error && old) await ctx.supabase.storage.from("logos").remove([old]);
+  redirect(`${back}?${error ? "error=1" : "ok=1"}#appearance`);
 }

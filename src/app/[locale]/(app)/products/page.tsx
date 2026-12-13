@@ -45,7 +45,7 @@ export default async function ProductsPage({
 
       <details className="group card p-0" open={stock.length === 0 || undefined}>
         <summary className="flex cursor-pointer list-none items-center gap-3 p-5 font-bold text-ink-900 [&::-webkit-details-marker]:hidden">
-          <span className="icon-chip size-10 rounded-xl bg-paprika-500 text-white transition group-open:rotate-45">
+          <span className="icon-chip size-10 rounded-xl bg-accent-500 text-white transition group-open:rotate-45">
             <Plus className="size-5" strokeWidth={2.6} />
           </span>
           {t("add")}
@@ -98,7 +98,7 @@ export default async function ProductsPage({
                 { pack: "restaurant", icon: UtensilsCrossed, title: t("starterResto"), help: t("starterRestoHelp"), emoji: "🍗 🍅 🍚", tone: "bg-paprika-500 text-white" },
               ] as const
             ).map(({ pack, icon: Icon, title, help, emoji, tone }) => (
-              <form key={pack} action={addStarterProducts} className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-soft">
+              <form key={pack} action={addStarterProducts} className="flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-soft">
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="pack" value={pack} />
                 <div className="flex items-center gap-3">
@@ -131,7 +131,7 @@ export default async function ProductsPage({
             return (
               <li
                 key={p.product_id}
-                className={`group relative flex flex-col gap-4 rounded-3xl border bg-white p-4 shadow-soft transition hover:shadow-lift ${
+                className={`group relative flex flex-col gap-4 rounded-3xl border bg-surface p-4 shadow-soft transition hover:shadow-lift ${
                   low ? "border-paprika-100" : "border-sand-200/70"
                 }`}
               >
@@ -140,7 +140,7 @@ export default async function ProductsPage({
                   <div className="min-w-0 flex-1">
                     <a
                       href={`/${locale}/products/${p.product_id}`}
-                      className="block truncate font-display text-lg leading-tight font-bold text-ink-900 after:absolute after:inset-0 after:rounded-3xl hover:text-paprika-600"
+                      className="block truncate font-display text-lg leading-tight font-bold text-ink-900 after:absolute after:inset-0 after:rounded-3xl hover:text-accent-600"
                     >
                       {p.name}
                     </a>
@@ -162,7 +162,7 @@ export default async function ProductsPage({
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="product_id" value={p.product_id} />
                     <SubmitButton
-                      className="rounded-lg p-1.5 text-sand-500 transition hover:bg-paprika-50 hover:text-paprika-600"
+                      className="rounded-lg p-1.5 text-sand-500 transition hover:bg-paprika-50 hover:text-accent-600"
                       title={t("archive")}
                       aria-label={`${t("archive")}: ${p.name}`}
                     >

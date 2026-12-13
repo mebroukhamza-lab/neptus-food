@@ -66,7 +66,7 @@ export default async function EditSupplierPage({
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="supplier_id" value={s.id} />
         <p className="text-sm text-paprika-700">{t("deleteConfirm")}</p>
-        <SubmitButton className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-paprika-600 ring-1 ring-paprika-100 hover:bg-paprika-100">
+        <SubmitButton className="inline-flex items-center gap-2 rounded-xl bg-surface px-4 py-2 text-sm font-bold text-paprika-600 ring-1 ring-paprika-100 hover:bg-paprika-100">
           <Trash2 className="size-4" /> {c("delete")}
         </SubmitButton>
       </form>

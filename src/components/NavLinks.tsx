@@ -29,7 +29,7 @@ export function NavLinks({
           href={href}
           aria-current={active ? "page" : undefined}
           className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition ${
-            active ? "bg-paprika-500 text-white" : "bg-white text-ink-800 ring-1 ring-sand-200 hover:bg-sand-100"
+            active ? "bg-accent-500 text-white" : "bg-surface text-ink-800 ring-1 ring-sand-200 hover:bg-sand-100"
           }`}
         >
           <Icon className="size-4" strokeWidth={2.2} />
@@ -45,10 +45,10 @@ export function NavLinks({
           href={href}
           aria-current={active ? "page" : undefined}
           className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-2 text-[10.5px] font-semibold tracking-tight transition ${
-            active ? "text-paprika-600" : "text-sand-500 hover:text-ink-800"
+            active ? "text-accent-600" : "text-sand-500 hover:text-ink-800"
           }`}
         >
-          <span className={`rounded-xl px-3 py-1 transition ${active ? "bg-paprika-100" : ""}`}>
+          <span className={`rounded-xl px-3 py-1 transition ${active ? "bg-accent-100" : ""}`}>
             <Icon className="size-5" strokeWidth={2.2} />
           </span>
           <span className="w-full truncate text-center">{label}</span>
@@ -63,7 +63,7 @@ export function NavLinks({
         aria-current={active ? "page" : undefined}
         className={`group flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[15px] font-semibold transition ${
           active
-            ? "bg-paprika-500 text-white shadow-[0_8px_20px_-8px_rgb(232_89_44/0.8)]"
+            ? "bg-accent-500 text-white shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--color-accent-500)_80%,transparent)]"
             : "text-white/70 hover:bg-white/8 hover:text-white"
         }`}
       >

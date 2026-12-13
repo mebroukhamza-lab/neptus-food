@@ -102,7 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <div className="min-h-screen bg-cream text-ink-900">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink-900/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-navy/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-6">
           <a href={`/${locale}`} aria-label="Neptus Food">
             <Logo tone="light" size={36} />
@@ -130,7 +130,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-900 text-white">
+      <section className="relative overflow-hidden bg-navy text-white">
         <FoodPattern rows={6} cols={8} />
         <div className="pointer-events-none absolute -end-40 -top-40 size-[560px] rounded-full bg-paprika-500/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-48 -start-32 size-[520px] rounded-full bg-ocean-500/30 blur-3xl" />
@@ -159,7 +159,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {/* App preview */}
           <div className="relative mx-auto w-full max-w-sm">
             <div className="rotate-[-2deg] rounded-[2rem] bg-cream p-4 text-ink-900 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.6)] ring-8 ring-white/10 rtl:rotate-[2deg]">
-              <div className="rounded-3xl bg-ink-900 p-4 text-white">
+              <div className="rounded-3xl bg-navy p-4 text-white">
                 <p className="text-sm text-white/60">{t("previewHello")}</p>
                 <p className="font-display text-xl font-bold">Café Atlas</p>
                 <div className="mt-3 flex items-center gap-2 rounded-2xl bg-paprika-500 px-3 py-2 text-sm font-bold">
@@ -171,7 +171,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   const low = stock <= min;
                   const pct = Math.min(100, (stock / (min * 2)) * 100);
                   return (
-                    <li key={p.en} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-soft">
+                    <li key={p.en} className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-soft">
                       <FoodAvatar name={p[loc]} size="sm" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2 text-sm">
@@ -207,7 +207,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
         <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {pains.map(({ emoji, text }) => (
-            <li key={text} className="flex items-start gap-4 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-sand-200/70">
+            <li key={text} className="flex items-start gap-4 rounded-3xl bg-surface p-6 shadow-soft ring-1 ring-sand-200/70">
               <span className="text-3xl" aria-hidden>{emoji}</span>
               <p className="font-medium text-ink-800">{text}</p>
             </li>
@@ -216,7 +216,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Features */}
-      <section id="features" className="scroll-mt-20 bg-white py-20">
+      <section id="features" className="scroll-mt-20 bg-surface py-20">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-4xl font-bold md:text-5xl">{t("featuresTitle")}</h2>
@@ -235,7 +235,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </ul>
           <ul className="mt-8 flex flex-wrap justify-center gap-3">
             {extras.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white">
+              <li key={text} className="flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white">
                 <Icon className="size-4 text-saffron-400" /> {text}
               </li>
             ))}
@@ -254,7 +254,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             { label: t("starterCafe"), emoji: "☕", items: cafe },
             { label: t("starterResto"), emoji: "🍲", items: restaurant },
           ].map(({ label, emoji, items }) => (
-            <div key={label} className="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-sand-200/70">
+            <div key={label} className="rounded-3xl bg-surface p-6 shadow-soft ring-1 ring-sand-200/70">
               <h3 className="flex items-center gap-2 font-display text-2xl font-bold">
                 <span aria-hidden>{emoji}</span> {label}
               </h3>
@@ -277,7 +277,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* How it works */}
-      <section id="how" className="relative scroll-mt-20 overflow-hidden bg-ink-900 py-20 text-white">
+      <section id="how" className="relative scroll-mt-20 overflow-hidden bg-navy py-20 text-white">
         <FoodPattern rows={4} cols={8} className="text-white/[0.04]" />
         <div className="relative mx-auto max-w-6xl px-4 md:px-6">
           <h2 className="text-center font-display text-4xl font-bold md:text-5xl">{t("howTitle")}</h2>
@@ -301,7 +301,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <h2 className="text-center font-display text-4xl font-bold md:text-5xl">{t("faqTitle")}</h2>
         <div className="mt-10 flex flex-col gap-3">
           {faq.map(({ q, a }) => (
-            <details key={q} className="group rounded-2xl bg-white p-5 shadow-soft ring-1 ring-sand-200/70">
+            <details key={q} className="group rounded-2xl bg-surface p-5 shadow-soft ring-1 ring-sand-200/70">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                 {q}
                 <span className="text-2xl leading-none text-paprika-500 transition group-open:rotate-45" aria-hidden>+</span>
@@ -321,7 +321,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="max-w-xl text-lg text-white/85">{t("finalText")}</p>
             <a
               href={isIn ? appHref : signupHref}
-              className="mt-2 inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 font-bold text-paprika-600 shadow-lift hover:bg-cream"
+              className="mt-2 inline-flex items-center gap-2 rounded-2xl bg-surface px-6 py-3.5 font-bold text-paprika-600 shadow-lift hover:bg-cream"
             >
               <CircleCheck className="size-5" /> {isIn ? t("openApp") : t("cta")}
             </a>

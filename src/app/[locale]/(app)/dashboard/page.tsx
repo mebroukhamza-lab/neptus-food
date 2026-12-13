@@ -78,7 +78,7 @@ export default async function DashboardPage({
     <div className="flex flex-col gap-6">
       <Notice ok={pw} okText={authT("passwordUpdated")} errorText="" />
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-ink-900 p-6 text-white md:p-8">
+      <section className="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-white md:p-8">
         <FoodPattern className="text-white/[0.06]" rows={3} cols={9} />
         <div className="pointer-events-none absolute -end-20 -top-24 size-80 rounded-full bg-paprika-500/35 blur-3xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -122,7 +122,7 @@ export default async function DashboardPage({
               background: `conic-gradient(var(--color-mint-600) ${health * 3.6}deg, var(--color-paprika-100) 0deg)`,
             }}
           >
-            <span className="grid size-14 place-items-center rounded-full bg-white font-display text-lg font-bold" dir="ltr">
+            <span className="grid size-14 place-items-center rounded-full bg-surface font-display text-lg font-bold" dir="ltr">
               {health}%
             </span>
           </div>
@@ -154,7 +154,7 @@ export default async function DashboardPage({
           <a
             key={href}
             href={`/${locale}/${href}`}
-            className="group flex items-center gap-3 rounded-2xl border border-sand-200/70 bg-white px-4 py-3.5 font-bold text-ink-800 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
+            className="group flex items-center gap-3 rounded-2xl border border-sand-200/70 bg-surface px-4 py-3.5 font-bold text-ink-800 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
           >
             <span className={`icon-chip size-10 rounded-xl ${tone}`}>
               <Icon className="size-5" strokeWidth={2.4} />

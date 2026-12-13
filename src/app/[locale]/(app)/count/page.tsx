@@ -48,7 +48,7 @@ export default async function CountPage({
       {result && (
         <section
           className={`relative overflow-hidden rounded-3xl p-5 md:p-6 ${
-            missingValue > 0 ? "bg-ink-900 text-white" : "bg-mint-50 text-ink-900"
+            missingValue > 0 ? "bg-navy text-white" : "bg-mint-50 text-ink-900"
           }`}
         >
           {missingValue > 0 && <FoodPattern className="text-white/[0.05]" rows={2} cols={8} />}
@@ -72,7 +72,7 @@ export default async function CountPage({
               {result.map((r) => (
                 <li
                   key={r.id}
-                  className="flex items-center gap-3 rounded-2xl bg-white p-3 text-ink-900"
+                  className="flex items-center gap-3 rounded-2xl bg-surface p-3 text-ink-900"
                 >
                   <FoodAvatar name={r.name} size="sm" />
                   <span className="min-w-0 flex-1 truncate font-semibold">{r.name}</span>
@@ -91,7 +91,7 @@ export default async function CountPage({
         <input type="hidden" name="locale" value={locale} />
         <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
           {stock.map((p) => (
-            <li key={p.product_id} className="flex items-center gap-3 rounded-2xl border border-sand-200/70 bg-white p-3 shadow-soft">
+            <li key={p.product_id} className="flex items-center gap-3 rounded-2xl border border-sand-200/70 bg-surface p-3 shadow-soft">
               <FoodAvatar name={p.name} />
               <label htmlFor={`counted_${p.product_id}`} className="min-w-0 flex-1">
                 <span className="block truncate font-bold text-ink-900">{p.name}</span>

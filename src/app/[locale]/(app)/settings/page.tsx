@@ -1,5 +1,8 @@
 import { Crown, KeyRound, MessageCircle, RefreshCw, Save, UserMinus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { cookies } from "next/headers";
+import { AppearanceSettings } from "@/components/AppearanceSettings";
+import { isTheme, THEME_COOKIE } from "@/lib/theme";
 import { Notice } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
 import { isMissingSchema, SetupNeeded } from "@/components/SetupNeeded";
@@ -21,6 +24,8 @@ export default async function SettingsPage({
   const t = await getTranslations({ locale, namespace: "settings" });
   const c = await getTranslations({ locale, namespace: "common" });
   const isOwner = ctx.role === "owner";
+  const saved = (await cookies()).get(THEME_COOKIE)?.value;
+  const theme = isTheme(saved) ? saved : "system";
 
   const [{ data: business, error: bizError }, { data: members }] = await Promise.all([
     ctx.supabase.from("businesses").select("name, join_code").eq("id", ctx.businessId).single(),
@@ -33,7 +38,7 @@ export default async function SettingsPage({
   return (
     <div className="flex flex-col gap-6">
       <PageHeader section="settings" title={t("title")} subtitle={t("help")} />
-      <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
+      <Notice ok={ok} error={error === "logo" ? undefined : error} okText={c("saved")} errorText={c("error")} />
       {!isOwner && (
         <p className="rounded-2xl bg-saffron-100 px-4 py-3 text-sm font-semibold text-saffron-600">{t("ownerOnly")}</p>
       )}
@@ -69,7 +74,7 @@ export default async function SettingsPage({
           <h2 className="font-display text-xl font-bold">{t("teamTitle")}</h2>
           <p className="text-sm text-sand-500">{t("teamHelp")}</p>
 
-          <div className="flex flex-col items-center gap-3 rounded-2xl bg-ink-900 p-5 text-white">
+          <div className="flex flex-col items-center gap-3 rounded-2xl bg-navy p-5 text-white">
             <p className="text-xs font-bold tracking-widest text-white/50 uppercase">{t("code")}</p>
             <p className="font-mono text-4xl font-bold tracking-[0.35em] text-saffron-400" dir="ltr">{code}</p>
             <div className="flex flex-wrap justify-center gap-2">
@@ -126,6 +131,16 @@ export default async function SettingsPage({
           </ul>
         </section>
       </div>
+
+      <AppearanceSettings
+        locale={locale}
+        theme={theme}
+        accent={ctx.accent}
+        logoUrl={ctx.logoUrl}
+        isOwner={isOwner}
+        brandingReady={ctx.brandingReady}
+        logoError={error === "logo"}
+      />
     </div>
   );
 }

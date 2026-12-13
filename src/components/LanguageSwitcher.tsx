@@ -12,7 +12,8 @@ export function LanguageSwitcher({ current, tone = "dark" }: { current: string; 
 
   const track = tone === "light" ? "bg-white/10" : "bg-sand-100";
   const idle = tone === "light" ? "text-white/70 hover:text-white" : "text-sand-500 hover:text-ink-800";
-  const active = tone === "light" ? "bg-white text-ink-900 shadow" : "bg-white text-ink-900 shadow-soft";
+  // On the navy panels the active language stays a white pill in both themes
+  const active = tone === "light" ? "bg-white text-navy shadow" : "bg-surface text-ink-900 shadow-soft";
 
   return (
     <nav className={`inline-flex gap-0.5 rounded-xl p-1 ${track}`} aria-label="Language" dir="ltr">

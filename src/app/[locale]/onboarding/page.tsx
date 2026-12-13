@@ -62,7 +62,7 @@ export default async function OnboardingPage({
       </div>
 
       {/* Join an existing team with a code */}
-      <form action={joinBusiness} className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-sand-200/70">
+      <form action={joinBusiness} className="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-soft ring-1 ring-sand-200/70">
         <input type="hidden" name="locale" value={locale} />
         <div className="flex items-center gap-3">
           <span className="icon-chip size-10 rounded-xl bg-ocean-100 text-ocean-600">

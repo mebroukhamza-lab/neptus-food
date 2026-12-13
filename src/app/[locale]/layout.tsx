@@ -5,7 +5,9 @@ import { IBM_Plex_Sans_Arabic, Inter, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { OfflineSupport } from "@/components/OfflineSupport";
+import { cookies } from "next/headers";
 import { dirFor, routing } from "@/i18n/routing";
+import { isTheme, THEME_COOKIE } from "@/lib/theme";
 import "../globals.css";
 
 // Body text: neutral and very readable on small screens
@@ -41,7 +43,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0d1d42" };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0d1d42",
+  colorScheme: "light dark",
+};
 
 export default async function LocaleLayout({
   children,
@@ -53,6 +60,9 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "common" });
+  // Light / dark choice of this device (cookie), "system" follows the phone or computer
+  const saved = (await cookies()).get(THEME_COOKIE)?.value;
+  const theme = isTheme(saved) ? saved : "system";
 
   return (
     // suppressHydrationWarning: browser extensions (Grammarly, translators…) add attributes
@@ -61,6 +71,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={dirFor(locale)}
+      data-theme={theme}
       className={`${inter.variable} ${manrope.variable} ${plexArabic.variable}`}
       suppressHydrationWarning
     >

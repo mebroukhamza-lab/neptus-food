@@ -27,7 +27,8 @@
     "stockIn": "Deliveries",
     "waste": "Waste",
     "count": "Stock count",
-    "order": "Order"
+    "order": "Order",
+    "home": "Home"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -46,7 +47,9 @@
     "pitch2": "Cut losses and waste",
     "pitch3": "Order from suppliers on WhatsApp in one tap",
     "welcome": "Welcome back 👋",
-    "madeIn": "Made in Morocco · Français, English, العربية"
+    "madeIn": "Made in Morocco · Français, English, العربية",
+    "previewTitle": "Today's stock",
+    "previewToast": "Order sent on WhatsApp"
   },
   "onboarding": {
     "title": "Welcome to Neptus Food",
@@ -68,7 +71,13 @@
     "getStarted": "Add your products to get started.",
     "orderNow": "Order now",
     "hello": "Hello",
-    "subtitle": "Here's how your stock looks today."
+    "subtitle": "Here's how your stock looks today.",
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "lowBanner": "{count, plural, one {# product to order} other {# products to order}}",
+    "okBanner": "Everything is in stock. Have a great service!",
+    "health": "Stock health"
   },
   "movement": {
     "in": "Delivery",
@@ -93,7 +102,10 @@
     "starterCafeHelp": "Milk, coffee, tea, mint, oranges, msemen…",
     "starterResto": "Restaurant products",
     "starterRestoHelp": "Chicken, minced meat, rice, tomatoes, onions, spices…",
-    "starterNote": "You can edit or archive these products later."
+    "starterNote": "You can edit or archive these products later.",
+    "inStock": "in stock",
+    "of": "of",
+    "perUnit": "/ {unit}"
   },
   "suppliers": {
     "title": "Suppliers",
@@ -142,7 +154,8 @@
     "missing": "Missing",
     "extra": "Extra",
     "missingValue": "Missing value",
-    "noDiff": "No differences. Well done!"
+    "noDiff": "No differences. Well done!",
+    "progress": "{done} of {total} counted"
   },
   "order": {
     "title": "Order",

@@ -37,7 +37,7 @@ export default async function OnboardingPage({
       <span className="icon-chip size-14 bg-paprika-100 text-paprika-600">
         <Store className="size-7" strokeWidth={2.2} />
       </span>
-      <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-ink-900">{t("title")}</h2>
+      <h2 className="mt-5 font-display text-3xl font-bold text-ink-900">{t("title")}</h2>
       <p className="mt-1 text-sand-500">{t("subtitle")}</p>
 
       <form action={createBusiness} className="mt-8 flex flex-col gap-5">

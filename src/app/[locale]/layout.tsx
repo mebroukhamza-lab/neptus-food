@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Plus_Jakarta_Sans, Tajawal } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { dirFor, routing } from "@/i18n/routing";
@@ -11,6 +11,14 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+// Warm, slightly soft serif for headings: the "menu card" feel of a good restaurant
+const fraunces = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -50,7 +58,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={dirFor(locale)}
-      className={`${jakarta.variable} ${tajawal.variable}`}
+      className={`${jakarta.variable} ${fraunces.variable} ${tajawal.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>

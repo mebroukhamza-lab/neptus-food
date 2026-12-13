@@ -1,4 +1,7 @@
+import { ClipboardCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { FoodAvatar } from "@/components/FoodAvatar";
+import { FoodPattern } from "@/components/FoodPattern";
 import { PageHeader } from "@/components/PageHeader";
 import { Notice } from "@/components/Notice";
 import { saveCount } from "@/lib/actions";
@@ -42,24 +45,37 @@ export default async function CountPage({
       <Notice error={error} okText="" errorText={c("error")} />
 
       {result && (
-        <section className="card border-ocean-100 bg-ocean-50">
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="font-display text-lg font-extrabold">{t("resultTitle")}</h2>
-            {missingValue > 0 && (
-              <span className="text-sm">
-                {t("missingValue")}:{" "}
-                <strong className="text-paprika-600">{fmtMoney(locale, missingValue, c("currency"))}</strong>
-              </span>
-            )}
+        <section
+          className={`relative overflow-hidden rounded-3xl p-5 md:p-6 ${
+            missingValue > 0 ? "bg-ink-900 text-white" : "bg-mint-50 text-ink-900"
+          }`}
+        >
+          {missingValue > 0 && <FoodPattern className="text-white/[0.05]" rows={2} cols={8} />}
+          <div className="relative flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className={`text-sm font-semibold ${missingValue > 0 ? "text-white/60" : "text-mint-700"}`}>
+                {t("resultTitle")}
+              </p>
+              {missingValue > 0 ? (
+                <p className="mt-1 font-display text-3xl font-bold">
+                  {t("missingValue")}:{" "}
+                  <span className="text-saffron-400" dir="ltr">{fmtMoney(locale, missingValue, c("currency"))}</span>
+                </p>
+              ) : (
+                result.length === 0 && <p className="mt-1 font-display text-2xl font-bold">👨‍🍳 {t("noDiff")}</p>
+              )}
+            </div>
           </div>
-          {result.length === 0 ? (
-            <p className="text-mint-700">✓ {t("noDiff")}</p>
-          ) : (
-            <ul className="divide-y divide-ocean-100">
+          {result.length > 0 && (
+            <ul className="relative mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {result.map((r) => (
-                <li key={r.id} className="flex justify-between py-2">
-                  <span>{r.name}</span>
-                  <span className={r.qty < 0 ? "font-semibold text-paprika-600" : "font-semibold text-mint-700"}>
+                <li
+                  key={r.id}
+                  className="flex items-center gap-3 rounded-2xl bg-white p-3 text-ink-900"
+                >
+                  <FoodAvatar name={r.name} size="sm" />
+                  <span className="min-w-0 flex-1 truncate font-semibold">{r.name}</span>
+                  <span className={`shrink-0 text-sm font-bold ${r.qty < 0 ? "text-paprika-600" : "text-mint-700"}`}>
                     {r.qty < 0 ? t("missing") : t("extra")}{" "}
                     <span dir="ltr">{fmtQty(locale, Math.abs(r.qty))}</span> {c(`units.${r.unit}`)}
                   </span>
@@ -70,37 +86,38 @@ export default async function CountPage({
         </section>
       )}
 
-      <form action={saveCount} className="card overflow-x-auto">
+      <form action={saveCount} className="flex flex-col gap-3">
         <input type="hidden" name="locale" value={locale} />
-        <table className="table">
-          <thead>
-            <tr>
-              <th>{t("product")}</th>
-              <th>{t("expected")}</th>
-              <th className="w-36">{t("counted")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stock.map((p) => (
-              <tr key={p.product_id}>
-                <td className="font-medium">{p.name}</td>
-                <td className="text-sand-500">
-                  {fmtQty(locale, p.stock)} {c(`units.${p.unit}`)}
-                </td>
-                <td>
-                  <input
-                    className="input py-1.5"
-                    name={`counted_${p.product_id}`}
-                    inputMode="decimal"
-                    aria-label={`${t("counted")}: ${p.name}`}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          {stock.map((p) => (
+            <li key={p.product_id} className="flex items-center gap-3 rounded-2xl border border-sand-200/70 bg-white p-3 shadow-soft">
+              <FoodAvatar name={p.name} />
+              <label htmlFor={`counted_${p.product_id}`} className="min-w-0 flex-1">
+                <span className="block truncate font-bold text-ink-900">{p.name}</span>
+                <span className="block text-xs text-sand-500">
+                  {t("expected")}: <span dir="ltr">{fmtQty(locale, p.stock)}</span> {c(`units.${p.unit}`)}
+                </span>
+              </label>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <input
+                  className="input w-20 px-2 py-2 text-center text-lg font-bold sm:w-24"
+                  id={`counted_${p.product_id}`}
+                  name={`counted_${p.product_id}`}
+                  inputMode="decimal"
+                  placeholder="—"
+                  dir="ltr"
+                />
+                <span className="w-9 truncate text-xs font-semibold text-sand-500">{c(`units.${p.unit}`)}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
         {stock.length > 0 && (
-          <button className="btn mt-4 w-full" type="submit">{t("submit")}</button>
+          <div className="sticky bottom-24 z-10 lg:bottom-6">
+            <button className="btn w-full py-4 text-lg shadow-lift" type="submit">
+              <ClipboardCheck className="size-5" strokeWidth={2.4} /> {t("submit")}
+            </button>
+          </div>
         )}
       </form>
     </div>

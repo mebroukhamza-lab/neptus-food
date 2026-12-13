@@ -12,7 +12,7 @@ export function Logo({ tone = "dark", size = 40 }: { tone?: "dark" | "light"; si
         priority
         className="rounded-full shadow-[0_4px_14px_-4px_rgb(58_116_224/0.6)]"
       />
-      <span className="font-display text-xl leading-none font-extrabold tracking-tight">
+      <span className="font-sans text-xl leading-none font-extrabold tracking-tight">
         <span className={tone === "light" ? "text-white" : "text-ink-900"}>Neptus</span>{" "}
         <span className="text-paprika-500">Food</span>
       </span>

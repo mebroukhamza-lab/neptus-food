@@ -30,7 +30,7 @@ export default async function SuppliersPage({
       <PageHeader section="suppliers" title={t("title")} subtitle={t("help")} />
       <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
 
-      <form action={addSupplier} className="card grid gap-3 md:grid-cols-3 md:items-end">
+      <form action={addSupplier} className="card grid grid-cols-1 gap-3 md:grid-cols-3 md:items-end">
         <input type="hidden" name="locale" value={locale} />
         <div>
           <label className="label" htmlFor="name">{t("name")}</label>
@@ -51,7 +51,7 @@ export default async function SuppliersPage({
           <ul className="divide-y divide-sand-100">
             {(suppliers ?? []).map((s) => (
               <li key={s.id} className="flex items-center gap-3 py-3">
-                <span className="icon-chip size-10 rounded-xl bg-sand-100 font-display font-extrabold text-ink-700">
+                <span className="icon-chip size-10 rounded-xl bg-sand-100 font-display font-bold text-ink-700">
                   {s.name.slice(0, 1).toUpperCase()}
                 </span>
                 <span className="flex-1 font-semibold">{s.name}</span>

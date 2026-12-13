@@ -4,6 +4,7 @@ import { MovementList } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
 import { recordDelivery } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
+import { productEmoji } from "@/lib/emoji";
 
 export default async function StockInPage({
   params,
@@ -35,7 +36,7 @@ export default async function StockInPage({
       <PageHeader section="stock-in" title={t("title")} subtitle={t("help")} />
       <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
 
-      <form action={recordDelivery} className="card grid gap-3 md:grid-cols-4 md:items-end">
+      <form action={recordDelivery} className="card grid grid-cols-1 gap-3 md:grid-cols-4 md:items-end">
         <input type="hidden" name="locale" value={locale} />
         <div className="md:col-span-2">
           <label className="label" htmlFor="product_id">{t("product")}</label>
@@ -43,7 +44,7 @@ export default async function StockInPage({
             <option value="" disabled>—</option>
             {stock.map((p) => (
               <option key={p.product_id} value={p.product_id}>
-                {p.name} ({c(`units.${p.unit}`)})
+                {productEmoji(p.name)} {p.name} ({c(`units.${p.unit}`)})
               </option>
             ))}
           </select>
@@ -68,7 +69,7 @@ export default async function StockInPage({
       </form>
 
       <section className="card">
-        <h2 className="mb-1 font-display text-lg font-extrabold">{t("recent")}</h2>
+        <h2 className="mb-1 font-display text-xl font-bold">{t("recent")}</h2>
         <MovementList
           locale={locale}
           unitLabel={(u) => c(`units.${u}`)}

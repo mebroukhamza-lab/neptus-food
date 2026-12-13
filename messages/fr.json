@@ -27,7 +27,8 @@
     "stockIn": "Réception",
     "waste": "Pertes",
     "count": "Inventaire",
-    "order": "Commander"
+    "order": "Commander",
+    "home": "Accueil"
   },
   "auth": {
     "loginTitle": "Connexion",
@@ -46,7 +47,9 @@
     "pitch2": "Réduisez les pertes et le gaspillage",
     "pitch3": "Commandez vos fournisseurs sur WhatsApp en 1 clic",
     "welcome": "Content de vous revoir 👋",
-    "madeIn": "Conçu au Maroc · Français, English, العربية"
+    "madeIn": "Conçu au Maroc · Français, English, العربية",
+    "previewTitle": "Stock du jour",
+    "previewToast": "Commande envoyée sur WhatsApp"
   },
   "onboarding": {
     "title": "Bienvenue sur Neptus Food",
@@ -68,7 +71,13 @@
     "getStarted": "Ajoutez vos produits pour commencer.",
     "orderNow": "Commander maintenant",
     "hello": "Bonjour",
-    "subtitle": "Voici l'état de votre stock aujourd'hui."
+    "subtitle": "Voici l'état de votre stock aujourd'hui.",
+    "morning": "Bonjour",
+    "afternoon": "Bon après-midi",
+    "evening": "Bonsoir",
+    "lowBanner": "{count, plural, one {# produit à commander} other {# produits à commander}}",
+    "okBanner": "Tout est en stock. Bon service !",
+    "health": "Santé du stock"
   },
   "movement": {
     "in": "Réception",
@@ -93,7 +102,10 @@
     "starterCafeHelp": "Lait, café, thé, menthe, oranges, msemen…",
     "starterResto": "Produits de restaurant",
     "starterRestoHelp": "Poulet, viande hachée, riz, tomates, oignons, épices…",
-    "starterNote": "Vous pourrez modifier ou archiver ces produits ensuite."
+    "starterNote": "Vous pourrez modifier ou archiver ces produits ensuite.",
+    "inStock": "en stock",
+    "of": "sur",
+    "perUnit": "/ {unit}"
   },
   "suppliers": {
     "title": "Fournisseurs",
@@ -142,7 +154,8 @@
     "missing": "Manquant",
     "extra": "En plus",
     "missingValue": "Valeur manquante",
-    "noDiff": "Aucun écart. Bravo !"
+    "noDiff": "Aucun écart. Bravo !",
+    "progress": "{done} sur {total} comptés"
   },
   "order": {
     "title": "Commander",

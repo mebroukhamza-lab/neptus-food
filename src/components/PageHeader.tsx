@@ -20,7 +20,7 @@ export function PageHeader({
           <Icon className="size-6" strokeWidth={2.2} />
         </span>
         <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink-900 md:text-3xl">{title}</h1>
+          <h1 className="font-display text-2xl font-bold text-ink-900 md:text-3xl">{title}</h1>
           {subtitle && <p className="mt-0.5 text-sand-500">{subtitle}</p>}
         </div>
       </div>

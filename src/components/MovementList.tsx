@@ -1,5 +1,6 @@
-import { ArrowDownLeft, ArrowUpRight, Inbox } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { fmtDate, fmtQty } from "@/lib/format";
+import { FoodAvatar } from "./FoodAvatar";
 
 export type MovementRow = {
   id: string;
@@ -9,7 +10,7 @@ export type MovementRow = {
   product: { name: string; unit: string } | null;
 };
 
-/** Compact list of recent stock movements: green for stock added, paprika for stock removed. */
+/** Recent stock movements: food emoji, with a green (added) or paprika (removed) badge. */
 export function MovementList({
   rows,
   locale,
@@ -26,11 +27,18 @@ export function MovementList({
     <ul className="flex flex-col">
       {rows.map((r) => {
         const added = r.qty >= 0;
-        const Icon = added ? ArrowDownLeft : ArrowUpRight;
+        const Arrow = added ? ArrowUp : ArrowDown;
         return (
           <li key={r.id} className="flex items-center gap-3 border-b border-sand-100 py-3 last:border-b-0">
-            <span className={`icon-chip size-9 rounded-xl ${added ? "bg-mint-50 text-mint-600" : "bg-paprika-50 text-paprika-600"}`}>
-              <Icon className="size-4" strokeWidth={2.5} />
+            <span className="relative">
+              <FoodAvatar name={r.product?.name ?? ""} size="sm" />
+              <span
+                className={`absolute -end-1 -bottom-1 flex size-4.5 items-center justify-center rounded-full ring-2 ring-white ${
+                  added ? "bg-mint-600" : "bg-paprika-500"
+                } text-white`}
+              >
+                <Arrow className="size-3" strokeWidth={3} />
+              </span>
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold text-ink-900">{r.product?.name}</span>
@@ -55,11 +63,11 @@ export function MovementList({
 
 export function EmptyState({ text }: { text: string }) {
   return (
-    <div className="flex flex-col items-center gap-2 py-8 text-center text-sand-500">
-      <span className="icon-chip bg-sand-100 text-sand-500">
-        <Inbox className="size-5" />
+    <div className="flex flex-col items-center gap-3 py-10 text-center text-sand-500">
+      <span className="flex size-14 items-center justify-center rounded-2xl bg-sand-100 text-3xl" aria-hidden>
+        🍽️
       </span>
-      <p className="text-sm">{text}</p>
+      <p className="text-sm font-medium">{text}</p>
     </div>
   );
 }

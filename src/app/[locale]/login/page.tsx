@@ -19,7 +19,7 @@ export default async function LoginPage({
   return (
     <AuthShell locale={locale}>
       <p className="font-semibold text-paprika-600">{isSignup ? c("tagline") : t("welcome")}</p>
-      <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-ink-900">
+      <h2 className="mt-1 font-display text-3xl font-bold text-ink-900">
         {isSignup ? t("signupTitle") : t("loginTitle")}
       </h2>
 

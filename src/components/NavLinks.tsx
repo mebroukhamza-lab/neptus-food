@@ -13,7 +13,7 @@ export function NavLinks({
 }: {
   locale: string;
   items: NavItem[];
-  variant: "sidebar" | "bottom";
+  variant: "sidebar" | "bottom" | "chip";
 }) {
   const pathname = usePathname() ?? "";
 
@@ -22,13 +22,29 @@ export function NavLinks({
     const active = pathname === href || pathname.startsWith(`${href}/`);
     const Icon = sectionIcons[section];
 
+    if (variant === "chip") {
+      return (
+        <a
+          key={section}
+          href={href}
+          aria-current={active ? "page" : undefined}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition ${
+            active ? "bg-paprika-500 text-white" : "bg-white text-ink-800 ring-1 ring-sand-200 hover:bg-sand-100"
+          }`}
+        >
+          <Icon className="size-4" strokeWidth={2.2} />
+          {label}
+        </a>
+      );
+    }
+
     if (variant === "bottom") {
       return (
         <a
           key={section}
           href={href}
           aria-current={active ? "page" : undefined}
-          className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold transition ${
+          className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-2 text-[10.5px] font-semibold tracking-tight transition ${
             active ? "text-paprika-600" : "text-sand-500 hover:text-ink-800"
           }`}
         >

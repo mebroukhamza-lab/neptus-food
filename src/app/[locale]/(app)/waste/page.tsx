@@ -4,6 +4,7 @@ import { MovementList } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
 import { recordWaste } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
+import { productEmoji } from "@/lib/emoji";
 import { fmtMoney } from "@/lib/format";
 
 const REASONS = ["expired", "spoiled", "broken", "staff", "other"] as const;
@@ -48,7 +49,7 @@ export default async function WastePage({
       <PageHeader section="waste" title={t("title")} subtitle={t("help")} />
       <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
 
-      <form action={recordWaste} className="card grid gap-3 md:grid-cols-4 md:items-end">
+      <form action={recordWaste} className="card grid grid-cols-1 gap-3 md:grid-cols-4 md:items-end">
         <input type="hidden" name="locale" value={locale} />
         <div className="md:col-span-2">
           <label className="label" htmlFor="product_id">{t("product")}</label>
@@ -56,7 +57,7 @@ export default async function WastePage({
             <option value="" disabled>—</option>
             {stock.map((p) => (
               <option key={p.product_id} value={p.product_id}>
-                {p.name} ({c(`units.${p.unit}`)})
+                {productEmoji(p.name)} {p.name} ({c(`units.${p.unit}`)})
               </option>
             ))}
           </select>
@@ -78,7 +79,7 @@ export default async function WastePage({
 
       <section className="card">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-display text-lg font-extrabold">{t("weekTotal")}</h2>
+          <h2 className="font-display text-xl font-bold">{t("weekTotal")}</h2>
           <span className="text-lg font-bold text-paprika-600">{fmtMoney(locale, weekValue, c("currency"))}</span>
         </div>
         <MovementList

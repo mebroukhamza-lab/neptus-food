@@ -22,7 +22,7 @@ export function LanguageSwitcher({ current, tone = "dark" }: { current: string; 
           href={`/${l}${rest}`}
           hrefLang={l}
           aria-current={l === current ? "true" : undefined}
-          className={`min-w-9 rounded-lg px-2.5 py-1 text-center text-sm font-bold transition ${
+          className={`min-w-8 rounded-lg px-2 py-1 text-center text-sm font-bold transition ${
             l === current ? active : idle
           }`}
         >

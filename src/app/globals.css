@@ -40,7 +40,7 @@
   --color-sand-500: #9a8b74;
 
   --font-sans: var(--font-jakarta), var(--font-tajawal), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-jakarta), var(--font-tajawal), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-tajawal), Georgia, serif;
 
   --shadow-soft: 0 1px 2px rgb(13 29 66 / 0.04), 0 4px 16px rgb(13 29 66 / 0.06);
   --shadow-lift: 0 2px 4px rgb(13 29 66 / 0.06), 0 12px 32px rgb(13 29 66 / 0.10);
@@ -100,6 +100,16 @@ body {
   .icon-chip {
     @apply flex size-11 shrink-0 items-center justify-center rounded-2xl;
   }
+}
+
+/* Fraunces: soft, rounded terminals and real italics for a menu-card feel */
+.font-display {
+  font-variation-settings: "SOFT" 100, "opsz" 72;
+  letter-spacing: -0.02em;
+}
+html[lang="ar"] .font-display {
+  font-variation-settings: normal;
+  letter-spacing: 0;
 }
 
 /* Subtle spice-dot texture for brand panels */

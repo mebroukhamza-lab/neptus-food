@@ -1,6 +1,7 @@
 import { LogOut, Store } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { FoodPattern } from "@/components/FoodPattern";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { type NavItem, NavLinks } from "@/components/NavLinks";
@@ -42,7 +43,7 @@ export default async function AppLayout({
         }`}
       >
         <LogOut className="size-4 rtl:-scale-x-100" />
-        <span className={light ? "" : "sr-only"}>{c("logout")}</span>
+        <span className="sr-only">{c("logout")}</span>
       </button>
     </form>
   );
@@ -50,7 +51,10 @@ export default async function AppLayout({
   return (
     <div className="min-h-screen lg:flex">
       {/* Desktop sidebar */}
-      <aside className="bg-spice sticky top-0 hidden h-screen w-72 shrink-0 flex-col bg-ink-900 p-5 lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 overflow-hidden bg-ink-900 lg:block">
+        <FoodPattern className="text-white/[0.045]" rows={9} cols={3} />
+        <div className="pointer-events-none absolute -bottom-24 -start-24 size-72 rounded-full bg-paprika-500/20 blur-3xl" />
+        <div className="relative flex h-full flex-col p-5">
         <div className="px-2 pt-1 pb-6">
           <Logo tone="light" size={44} />
         </div>
@@ -61,7 +65,7 @@ export default async function AppLayout({
           </span>
           <div className="min-w-0">
             <p className="truncate font-bold text-white">{ctx.businessName}</p>
-            <p className="text-xs text-white/50">{c("tagline")}</p>
+            <p className="truncate text-xs text-white/50">{t("dashboard")}</p>
           </div>
         </div>
 
@@ -77,20 +81,24 @@ export default async function AppLayout({
           <LanguageSwitcher current={locale} tone="light" />
           {logoutButton(true)}
         </div>
+        </div>
       </aside>
 
       <div className="min-w-0 flex-1">
         {/* Mobile top bar */}
         <header className="sticky top-0 z-20 border-b border-sand-200/70 bg-cream/90 backdrop-blur lg:hidden">
-          <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2">
             <div className="flex min-w-0 flex-col">
               <Logo size={32} />
               <span className="mt-1 truncate text-xs font-medium text-sand-500">{ctx.businessName}</span>
             </div>
-            <div className="flex items-center gap-1">
-              <LanguageSwitcher current={locale} />
-              {logoutButton(false)}
-            </div>
+            {logoutButton(false)}
+          </div>
+          <div className="flex items-center justify-between gap-2 px-4 pb-3">
+            <nav className="flex min-w-0 gap-1.5 overflow-x-auto">
+              <NavLinks locale={locale} items={setup} variant="chip" />
+            </nav>
+            <LanguageSwitcher current={locale} />
           </div>
         </header>
 
@@ -99,7 +107,11 @@ export default async function AppLayout({
         {/* Mobile bottom tabs */}
         <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-sand-200/70 bg-white/95 px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgb(13_29_66/0.15)] backdrop-blur lg:hidden">
           <div className="flex">
-            <NavLinks locale={locale} items={[...daily, ...setup]} variant="bottom" />
+            <NavLinks
+              locale={locale}
+              items={daily.map((d) => (d.section === "dashboard" ? { ...d, label: t("home") } : d))}
+              variant="bottom"
+            />
           </div>
         </nav>
       </div>

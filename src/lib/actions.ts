@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { getContext, getStock } from "./context";
 import { cleanPhone, parseNum } from "./format";
-import { starterProducts } from "./starter";
+import { type StarterPack, starterPacks } from "./starter";
 import { createClient } from "./supabase/server";
 
 const UNITS = ["kg", "g", "l", "ml", "piece", "pack"] as const;
@@ -104,9 +104,10 @@ export async function archiveProduct(form: FormData) {
 export async function addStarterProducts(form: FormData) {
   const locale = localeOf(form) as "fr" | "en" | "ar";
   const ctx = await getContext(locale);
+  const pack: StarterPack = text(form, "pack") === "restaurant" ? "restaurant" : "cafe";
   const existing = new Set((await getStock(ctx)).map((p) => p.name.toLowerCase()));
 
-  const rows = starterProducts
+  const rows = starterPacks[pack]
     .filter((p) => !existing.has(p[locale].toLowerCase()))
     .map((p) => ({ business_id: ctx.businessId, name: p[locale], unit: p.unit, min_level: p.min }));
 

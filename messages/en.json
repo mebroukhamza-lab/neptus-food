@@ -41,7 +41,7 @@
     "checkEmail": "Account created. Check your email to confirm it, then log in.",
     "invalid": "Wrong email or password.",
     "signupError": "Could not create the account. Passwords need at least 6 characters.",
-    "headline": "Your café stock, finally under control.",
+    "headline": "Your café or restaurant stock, finally under control.",
     "pitch1": "Know exactly what's running low, every day",
     "pitch2": "Cut losses and waste",
     "pitch3": "Order from suppliers on WhatsApp in one tap",
@@ -52,7 +52,8 @@
     "title": "Welcome to Neptus Food",
     "subtitle": "Let's start with the name of your place.",
     "businessName": "Café or restaurant name",
-    "create": "Get started"
+    "create": "Get started",
+    "placeholder": "e.g. Restaurant Atlas"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -84,11 +85,15 @@
     "stock": "Stock",
     "add": "Add a product",
     "empty": "No products yet.",
-    "starter": "Add common café products",
-    "starterHelp": "Milk, coffee, sugar, oranges… You can edit or remove them later.",
     "low": "Low",
     "archive": "Archive",
-    "help": "Everything you buy and keep in stock."
+    "help": "Everything you buy and keep in stock.",
+    "starterTitle": "Start in one click",
+    "starterCafe": "Café products",
+    "starterCafeHelp": "Milk, coffee, tea, mint, oranges, msemen…",
+    "starterResto": "Restaurant products",
+    "starterRestoHelp": "Chicken, minced meat, rice, tomatoes, onions, spices…",
+    "starterNote": "You can edit or archive these products later."
   },
   "suppliers": {
     "title": "Suppliers",

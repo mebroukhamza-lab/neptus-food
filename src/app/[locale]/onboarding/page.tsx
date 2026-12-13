@@ -47,7 +47,7 @@ export default async function OnboardingPage({
         )}
         <div>
           <label className="label" htmlFor="name">{t("businessName")}</label>
-          <input className="input" id="name" name="name" required maxLength={80} placeholder="Café Atlas" />
+          <input className="input" id="name" name="name" required maxLength={80} placeholder={t("placeholder")} />
         </div>
         <button className="btn w-full" type="submit">{t("create")}</button>
       </form>

@@ -6,7 +6,7 @@
 
 - **Login / signup** with email and password (Supabase Auth)
 - **Onboarding**: create your café or restaurant
-- **Products**: units, minimum stock, purchase price, supplier, plus a one-click starter pack of common café items
+- **Products**: units, minimum stock, purchase price, supplier, plus one-click starter packs for cafés and for restaurants
 - **Suppliers** with WhatsApp numbers
 - **Deliveries (stock in)**: updates stock and the latest purchase price
 - **Waste**: with reasons (expired, spoiled, broken, staff, other) and the weekly loss in MAD

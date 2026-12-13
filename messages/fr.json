@@ -41,7 +41,7 @@
     "checkEmail": "Compte créé. Vérifiez votre e-mail pour confirmer, puis connectez-vous.",
     "invalid": "E-mail ou mot de passe incorrect.",
     "signupError": "Impossible de créer le compte. Mot de passe de 6 caractères minimum.",
-    "headline": "Votre stock de café, enfin sous contrôle.",
+    "headline": "Le stock de votre café ou restaurant, enfin sous contrôle.",
     "pitch1": "Sachez exactement ce qui manque, chaque jour",
     "pitch2": "Réduisez les pertes et le gaspillage",
     "pitch3": "Commandez vos fournisseurs sur WhatsApp en 1 clic",
@@ -52,7 +52,8 @@
     "title": "Bienvenue sur Neptus Food",
     "subtitle": "Commençons par le nom de votre établissement.",
     "businessName": "Nom du café ou du restaurant",
-    "create": "Commencer"
+    "create": "Commencer",
+    "placeholder": "ex. Restaurant Atlas"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -84,11 +85,15 @@
     "stock": "Stock",
     "add": "Ajouter un produit",
     "empty": "Aucun produit pour le moment.",
-    "starter": "Ajouter les produits courants d'un café",
-    "starterHelp": "Lait, café, sucre, oranges… Vous pourrez modifier ou supprimer ensuite.",
     "low": "Bas",
     "archive": "Archiver",
-    "help": "Tout ce que vous achetez et suivez en stock."
+    "help": "Tout ce que vous achetez et suivez en stock.",
+    "starterTitle": "Démarrez en 1 clic",
+    "starterCafe": "Produits de café",
+    "starterCafeHelp": "Lait, café, thé, menthe, oranges, msemen…",
+    "starterResto": "Produits de restaurant",
+    "starterRestoHelp": "Poulet, viande hachée, riz, tomates, oignons, épices…",
+    "starterNote": "Vous pourrez modifier ou archiver ces produits ensuite."
   },
   "suppliers": {
     "title": "Fournisseurs",

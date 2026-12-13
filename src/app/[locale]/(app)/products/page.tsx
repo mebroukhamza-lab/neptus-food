@@ -1,4 +1,4 @@
-import { Archive, Coffee, Plus } from "lucide-react";
+import { Archive, Coffee, Plus, UtensilsCrossed } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
@@ -70,22 +70,37 @@ export default async function ProductsPage({
       </form>
 
       {stock.length === 0 && (
-        <form
-          action={addStarterProducts}
-          className="flex flex-col items-start gap-3 rounded-3xl border-2 border-dashed border-saffron-400/60 bg-saffron-100/50 p-5 md:flex-row md:items-center md:justify-between"
-        >
-          <input type="hidden" name="locale" value={locale} />
-          <div className="flex items-center gap-3">
-            <span className="icon-chip bg-saffron-400 text-ink-900">
-              <Coffee className="size-5" strokeWidth={2.4} />
-            </span>
-            <div>
-              <p className="font-bold text-ink-900">{t("starter")}</p>
-              <p className="text-sm text-sand-500">{t("starterHelp")}</p>
-            </div>
+        <section className="rounded-3xl border-2 border-dashed border-saffron-400/60 bg-saffron-100/50 p-5">
+          <h2 className="font-display text-lg font-extrabold text-ink-900">{t("starterTitle")}</h2>
+          <p className="text-sm text-sand-500">{t("starterNote")}</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {(
+              [
+                { pack: "cafe", icon: Coffee, title: t("starterCafe"), help: t("starterCafeHelp"), tone: "bg-saffron-400 text-ink-900" },
+                { pack: "restaurant", icon: UtensilsCrossed, title: t("starterResto"), help: t("starterRestoHelp"), tone: "bg-paprika-500 text-white" },
+              ] as const
+            ).map(({ pack, icon: Icon, title, help, tone }) => (
+              <form
+                key={pack}
+                action={addStarterProducts}
+                className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-soft"
+              >
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="pack" value={pack} />
+                <span className={`icon-chip ${tone}`}>
+                  <Icon className="size-5" strokeWidth={2.4} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold text-ink-900">{title}</p>
+                  <p className="truncate text-sm text-sand-500">{help}</p>
+                </div>
+                <button className="btn shrink-0 px-4 py-2 text-sm" type="submit">
+                  <Plus className="size-4" strokeWidth={2.6} /> {c("add")}
+                </button>
+              </form>
+            ))}
           </div>
-          <button className="btn shrink-0" type="submit">{c("add")}</button>
-        </form>
+        </section>
       )}
 
       <section className="card overflow-x-auto">

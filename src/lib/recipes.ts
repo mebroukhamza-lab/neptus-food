@@ -1,5 +1,15 @@
 import type { getContext } from "./context";
 
+/** A database error while loading recipes, keeping Supabase's error code. */
+export class RecipesError extends Error {
+  constructor(
+    public code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
 /** Ingredient rows shown in the recipe form. */
 export const RECIPE_LINES = 10;
 
@@ -22,7 +32,7 @@ export async function getRecipes(ctx: Awaited<ReturnType<typeof getContext>>, id
   if (id) query = query.eq("id", id);
   const { data, error } = await query;
   // Supabase errors are plain objects: wrap them so the message shows up in logs
-  if (error) throw new Error(`recipes: ${error.code} ${error.message}`);
+  if (error) throw new RecipesError(error.code, `recipes: ${error.code} ${error.message}`);
 
   return (data ?? []).map((r) => {
     const lines = ((r.recipe_lines ?? []) as unknown as {

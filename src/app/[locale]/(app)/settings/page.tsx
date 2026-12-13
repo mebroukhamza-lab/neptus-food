@@ -2,6 +2,7 @@ import { Crown, KeyRound, MessageCircle, RefreshCw, Save, UserMinus } from "luci
 import { getTranslations } from "next-intl/server";
 import { Notice } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
+import { isMissingSchema, SetupNeeded } from "@/components/SetupNeeded";
 import { regenerateCode, removeMember, updateBusiness } from "@/lib/actions";
 import { getContext } from "@/lib/context";
 import { fmtDate } from "@/lib/format";
@@ -20,10 +21,11 @@ export default async function SettingsPage({
   const c = await getTranslations({ locale, namespace: "common" });
   const isOwner = ctx.role === "owner";
 
-  const [{ data: business }, { data: members }] = await Promise.all([
+  const [{ data: business, error: bizError }, { data: members }] = await Promise.all([
     ctx.supabase.from("businesses").select("name, join_code").eq("id", ctx.businessId).single(),
     ctx.supabase.rpc("list_members", { b: ctx.businessId }),
   ]);
+  if (isMissingSchema(bizError)) return <SetupNeeded locale={locale} />;
   const code = (business?.join_code as string | undefined) ?? "";
   const shareLink = `https://wa.me/?text=${encodeURIComponent(t("shareText", { business: ctx.businessName, code }))}`;
 

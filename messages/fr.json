@@ -255,5 +255,16 @@
     "share": "Envoyer sur WhatsApp",
     "shareText": "Rapport {business} — 7 derniers jours\nAchats : {spent}\nPertes : {waste}\nÉcarts d'inventaire : {missing}",
     "deliveries": "{count, plural, one {# livraison} other {# livraisons}}"
+  },
+  "setup": {
+    "title": "Mise à jour de la base de données nécessaire",
+    "help": "Cette page a besoin de nouvelles tables qui ne sont pas encore dans votre base Supabase. À faire une seule fois :",
+    "step1": "Copiez le code SQL avec le bouton ci-dessous.",
+    "step2": "Ouvrez votre projet sur supabase.com → SQL Editor → New query.",
+    "step3": "Collez, puis cliquez sur Run. Si Supabase affiche « destructive operation », cliquez sur « Run this query ».",
+    "step4": "Attendez « Success. No rows returned », puis rechargez cette page.",
+    "copy": "Copier le code SQL",
+    "copied": "Copié !",
+    "open": "Ouvrir Supabase"
   }
 }

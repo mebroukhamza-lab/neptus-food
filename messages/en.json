@@ -255,5 +255,16 @@
     "share": "Send on WhatsApp",
     "shareText": "{business} report — last 7 days\nPurchases: {spent}\nWaste: {waste}\nStock count differences: {missing}",
     "deliveries": "{count, plural, one {# delivery} other {# deliveries}}"
+  },
+  "setup": {
+    "title": "Database update needed",
+    "help": "This page needs new tables that aren't in your Supabase database yet. Do this once:",
+    "step1": "Copy the SQL with the button below.",
+    "step2": "Open your project on supabase.com → SQL Editor → New query.",
+    "step3": "Paste it, then click Run. If Supabase warns about a \"destructive operation\", click \"Run this query\".",
+    "step4": "Wait for \"Success. No rows returned\", then reload this page.",
+    "copy": "Copy the SQL",
+    "copied": "Copied!",
+    "open": "Open Supabase"
   }
 }

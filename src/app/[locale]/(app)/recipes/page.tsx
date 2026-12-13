@@ -7,7 +7,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { RecipeForm } from "@/components/RecipeForm";
 import { getContext, getStock } from "@/lib/context";
 import { fmtMoney } from "@/lib/format";
-import { getRecipes, marginRate } from "@/lib/recipes";
+import { getRecipes, marginRate, RecipesError } from "@/lib/recipes";
+import { isMissingSchema, SetupNeeded } from "@/components/SetupNeeded";
 
 export default async function RecipesPage({
   params,
@@ -22,7 +23,14 @@ export default async function RecipesPage({
   const t = await getTranslations({ locale, namespace: "recipes" });
   const c = await getTranslations({ locale, namespace: "common" });
 
-  const [products, recipes] = await Promise.all([getStock(ctx), getRecipes(ctx)]);
+  const [products, recipes] = await Promise.all([
+    getStock(ctx),
+    getRecipes(ctx).catch((e) => {
+      if (e instanceof RecipesError && isMissingSchema(e)) return null;
+      throw e;
+    }),
+  ]);
+  if (!recipes) return <SetupNeeded locale={locale} />;
 
   return (
     <div className="flex flex-col gap-6">

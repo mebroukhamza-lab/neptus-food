@@ -255,5 +255,16 @@
     "share": "إرسال عبر واتساب",
     "shareText": "تقرير {business} — آخر 7 أيام\nالمشتريات: {spent}\nالخسائر: {waste}\nفروقات الجرد: {missing}",
     "deliveries": "{count, plural, zero {لا توصيلات} one {توصيلة واحدة} two {توصيلتان} few {# توصيلات} many {# توصيلة} other {# توصيلة}}"
+  },
+  "setup": {
+    "title": "يلزم تحديث قاعدة البيانات",
+    "help": "تحتاج هذه الصفحة إلى جداول جديدة غير موجودة بعد في قاعدة Supabase. مرة واحدة فقط:",
+    "step1": "انسخ كود SQL بالزر أدناه.",
+    "step2": "افتح مشروعك على supabase.com ← SQL Editor ← New query.",
+    "step3": "الصق الكود ثم اضغط Run. إذا ظهر تحذير «destructive operation»، اضغط «Run this query».",
+    "step4": "انتظر «Success. No rows returned» ثم أعد تحميل هذه الصفحة.",
+    "copy": "نسخ كود SQL",
+    "copied": "تم النسخ!",
+    "open": "فتح Supabase"
   }
 }

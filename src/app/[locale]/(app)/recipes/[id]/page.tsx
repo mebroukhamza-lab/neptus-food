@@ -7,7 +7,8 @@ import { RecipeForm } from "@/components/RecipeForm";
 import { deleteRecipe } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
 import { fmtMoney } from "@/lib/format";
-import { getRecipes, marginRate } from "@/lib/recipes";
+import { getRecipes, marginRate, RecipesError } from "@/lib/recipes";
+import { isMissingSchema, SetupNeeded } from "@/components/SetupNeeded";
 
 export default async function EditRecipePage({
   params,
@@ -22,7 +23,15 @@ export default async function EditRecipePage({
   const t = await getTranslations({ locale, namespace: "recipes" });
   const c = await getTranslations({ locale, namespace: "common" });
 
-  const [products, [recipe]] = await Promise.all([getStock(ctx), getRecipes(ctx, id)]);
+  const [products, recipes] = await Promise.all([
+    getStock(ctx),
+    getRecipes(ctx, id).catch((e) => {
+      if (e instanceof RecipesError && isMissingSchema(e)) return null;
+      throw e;
+    }),
+  ]);
+  if (!recipes) return <SetupNeeded locale={locale} />;
+  const [recipe] = recipes;
   if (!recipe) notFound();
   const rate = marginRate(recipe);
 

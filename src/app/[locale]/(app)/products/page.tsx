@@ -1,5 +1,8 @@
+import { Archive, Coffee, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
+import { PageHeader } from "@/components/PageHeader";
 import { addProduct, addStarterProducts, archiveProduct } from "@/lib/actions";
 import { getContext, getStock, isLow } from "@/lib/context";
 import { fmtMoney, fmtQty } from "@/lib/format";
@@ -26,8 +29,8 @@ export default async function ProductsPage({
   const supplierName = new Map((suppliers ?? []).map((s) => [s.id as string, s.name as string]));
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t("title")}</h1>
+    <div className="flex flex-col gap-6">
+      <PageHeader section="products" title={t("title")} subtitle={t("help")} />
       <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
 
       <form action={addProduct} className="card grid gap-3 md:grid-cols-6 md:items-end">
@@ -61,20 +64,33 @@ export default async function ProductsPage({
             ))}
           </select>
         </div>
-        <button className="btn md:col-span-6" type="submit">{t("add")}</button>
+        <button className="btn md:col-span-6" type="submit">
+          <Plus className="size-5" strokeWidth={2.6} /> {t("add")}
+        </button>
       </form>
 
       {stock.length === 0 && (
-        <form action={addStarterProducts} className="card flex flex-col items-start gap-2 border-dashed">
+        <form
+          action={addStarterProducts}
+          className="flex flex-col items-start gap-3 rounded-3xl border-2 border-dashed border-saffron-400/60 bg-saffron-100/50 p-5 md:flex-row md:items-center md:justify-between"
+        >
           <input type="hidden" name="locale" value={locale} />
-          <p className="text-sm text-slate-600">{t("starterHelp")}</p>
-          <button className="btn-secondary" type="submit">☕ {t("starter")}</button>
+          <div className="flex items-center gap-3">
+            <span className="icon-chip bg-saffron-400 text-ink-900">
+              <Coffee className="size-5" strokeWidth={2.4} />
+            </span>
+            <div>
+              <p className="font-bold text-ink-900">{t("starter")}</p>
+              <p className="text-sm text-sand-500">{t("starterHelp")}</p>
+            </div>
+          </div>
+          <button className="btn shrink-0" type="submit">{c("add")}</button>
         </form>
       )}
 
       <section className="card overflow-x-auto">
         {stock.length === 0 ? (
-          <p className="text-slate-500">{t("empty")}</p>
+          <EmptyState text={t("empty")} />
         ) : (
           <table className="table">
             <thead>
@@ -90,10 +106,13 @@ export default async function ProductsPage({
             <tbody>
               {stock.map((p) => (
                 <tr key={p.product_id}>
-                  <td className="font-medium">
-                    {p.name} {isLow(p) && <span className="badge-low">{t("low")}</span>}
+                  <td className="font-semibold text-ink-900">
+                    {p.name} {isLow(p) && <span className="badge-low ms-1">{t("low")}</span>}
                   </td>
-                  <td>{fmtQty(locale, p.stock)} {c(`units.${p.unit}`)}</td>
+                  <td className={`font-bold ${isLow(p) ? "text-paprika-600" : "text-ink-900"}`}>
+                    <span dir="ltr">{fmtQty(locale, p.stock)}</span>{" "}
+                    <span className="text-xs font-semibold text-sand-500">{c(`units.${p.unit}`)}</span>
+                  </td>
                   <td>{fmtQty(locale, p.min_level)}</td>
                   <td>{fmtMoney(locale, p.unit_cost, c("currency"))}</td>
                   <td>{p.supplier_id ? supplierName.get(p.supplier_id) : "—"}</td>
@@ -101,7 +120,14 @@ export default async function ProductsPage({
                     <form action={archiveProduct}>
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="product_id" value={p.product_id} />
-                      <button className="text-xs text-slate-400 hover:text-red-600" type="submit">{t("archive")}</button>
+                      <button
+                        className="rounded-lg p-1.5 text-sand-500 transition hover:bg-paprika-50 hover:text-paprika-600"
+                        type="submit"
+                        title={t("archive")}
+                        aria-label={`${t("archive")}: ${p.name}`}
+                      >
+                        <Archive className="size-4" />
+                      </button>
                     </form>
                   </td>
                 </tr>

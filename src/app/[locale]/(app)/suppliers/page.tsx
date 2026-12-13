@@ -1,4 +1,7 @@
+import { MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/MovementList";
+import { PageHeader } from "@/components/PageHeader";
 import { Notice } from "@/components/Notice";
 import { addSupplier } from "@/lib/actions";
 import { getContext } from "@/lib/context";
@@ -23,8 +26,8 @@ export default async function SuppliersPage({
     .order("name");
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t("title")}</h1>
+    <div className="flex flex-col gap-6">
+      <PageHeader section="suppliers" title={t("title")} subtitle={t("help")} />
       <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
 
       <form action={addSupplier} className="card grid gap-3 md:grid-cols-3 md:items-end">
@@ -36,20 +39,29 @@ export default async function SuppliersPage({
         <div>
           <label className="label" htmlFor="whatsapp">{t("whatsapp")}</label>
           <input className="input" id="whatsapp" name="whatsapp" inputMode="tel" placeholder="212612345678" dir="ltr" />
-          <p className="mt-1 text-xs text-slate-500">{t("whatsappHelp")}</p>
+          <p className="mt-1 text-xs text-sand-500">{t("whatsappHelp")}</p>
         </div>
         <button className="btn" type="submit">{t("add")}</button>
       </form>
 
       <section className="card">
         {(suppliers ?? []).length === 0 ? (
-          <p className="text-slate-500">{t("empty")}</p>
+          <EmptyState text={t("empty")} />
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-sand-100">
             {(suppliers ?? []).map((s) => (
-              <li key={s.id} className="flex justify-between py-2">
-                <span className="font-medium">{s.name}</span>
-                <span className="text-slate-500" dir="ltr">{s.whatsapp ? `+${s.whatsapp}` : "—"}</span>
+              <li key={s.id} className="flex items-center gap-3 py-3">
+                <span className="icon-chip size-10 rounded-xl bg-sand-100 font-display font-extrabold text-ink-700">
+                  {s.name.slice(0, 1).toUpperCase()}
+                </span>
+                <span className="flex-1 font-semibold">{s.name}</span>
+                {s.whatsapp ? (
+                  <span className="badge-ok gap-1" dir="ltr">
+                    <MessageCircle className="size-3.5" /> +{s.whatsapp}
+                  </span>
+                ) : (
+                  <span className="text-sand-500">—</span>
+                )}
               </li>
             ))}
           </ul>

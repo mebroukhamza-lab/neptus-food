@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { PageHeader } from "@/components/PageHeader";
 import { MovementList } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
 import { recordDelivery } from "@/lib/actions";
@@ -30,11 +31,8 @@ export default async function StockInPage({
   ]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <p className="text-slate-500">{t("help")}</p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader section="stock-in" title={t("title")} subtitle={t("help")} />
       <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
 
       <form action={recordDelivery} className="card grid gap-3 md:grid-cols-4 md:items-end">
@@ -56,13 +54,13 @@ export default async function StockInPage({
         </div>
         <div>
           <label className="label" htmlFor="unit_cost">
-            {t("unitCost")} <span className="text-xs text-slate-400">({c("optional")})</span>
+            {t("unitCost")} <span className="text-xs text-sand-500">({c("optional")})</span>
           </label>
           <input className="input" id="unit_cost" name="unit_cost" inputMode="decimal" />
         </div>
         <div className="md:col-span-4">
           <label className="label" htmlFor="note">
-            {t("note")} <span className="text-xs text-slate-400">({c("optional")})</span>
+            {t("note")} <span className="text-xs text-sand-500">({c("optional")})</span>
           </label>
           <input className="input" id="note" name="note" maxLength={200} />
         </div>
@@ -70,7 +68,7 @@ export default async function StockInPage({
       </form>
 
       <section className="card">
-        <h2 className="mb-2 font-semibold">{t("recent")}</h2>
+        <h2 className="mb-1 font-display text-lg font-extrabold">{t("recent")}</h2>
         <MovementList
           locale={locale}
           unitLabel={(u) => c(`units.${u}`)}

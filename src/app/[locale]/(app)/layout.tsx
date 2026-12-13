@@ -1,18 +1,11 @@
+import { LogOut, Store } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Logo } from "@/components/Logo";
+import { type NavItem, NavLinks } from "@/components/NavLinks";
 import { logout } from "@/lib/actions";
 import { getContext } from "@/lib/context";
-
-const NAV = [
-  { href: "dashboard", key: "dashboard", icon: "📊" },
-  { href: "stock-in", key: "stockIn", icon: "📦" },
-  { href: "waste", key: "waste", icon: "🗑️" },
-  { href: "count", key: "count", icon: "📋" },
-  { href: "order", key: "order", icon: "💬" },
-  { href: "products", key: "products", icon: "🥛" },
-  { href: "suppliers", key: "suppliers", icon: "🚚" },
-] as const;
 
 export default async function AppLayout({
   children,
@@ -26,37 +19,90 @@ export default async function AppLayout({
   const t = await getTranslations({ locale, namespace: "nav" });
   const c = await getTranslations({ locale, namespace: "common" });
 
+  const daily: NavItem[] = [
+    { section: "dashboard", label: t("dashboard") },
+    { section: "stock-in", label: t("stockIn") },
+    { section: "waste", label: t("waste") },
+    { section: "count", label: t("count") },
+    { section: "order", label: t("order") },
+  ];
+  const setup: NavItem[] = [
+    { section: "products", label: t("products") },
+    { section: "suppliers", label: t("suppliers") },
+  ];
+
+  const logoutButton = (light: boolean) => (
+    <form action={logout}>
+      <input type="hidden" name="locale" value={locale} />
+      <button
+        type="submit"
+        title={c("logout")}
+        className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+          light ? "text-white/60 hover:bg-white/8 hover:text-white" : "text-sand-500 hover:bg-sand-100 hover:text-ink-800"
+        }`}
+      >
+        <LogOut className="size-4 rtl:-scale-x-100" />
+        <span className={light ? "" : "sr-only"}>{c("logout")}</span>
+      </button>
+    </form>
+  );
+
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+    <div className="min-h-screen lg:flex">
+      {/* Desktop sidebar */}
+      <aside className="bg-spice sticky top-0 hidden h-screen w-72 shrink-0 flex-col bg-ink-900 p-5 lg:flex">
+        <div className="px-2 pt-1 pb-6">
+          <Logo tone="light" size={44} />
+        </div>
+
+        <div className="mb-6 flex items-center gap-3 rounded-2xl bg-white/6 p-3 ring-1 ring-white/10">
+          <span className="icon-chip size-10 bg-paprika-500 text-white">
+            <Store className="size-5" />
+          </span>
           <div className="min-w-0">
-            <p className="text-lg font-bold leading-tight text-brand-900">{c("appName")}</p>
-            <p className="truncate text-xs text-slate-500">{ctx.businessName}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher current={locale} />
-            <form action={logout}>
-              <input type="hidden" name="locale" value={locale} />
-              <button type="submit" className="rounded-lg px-2 py-1 text-sm text-slate-600 hover:bg-slate-100">
-                {c("logout")}
-              </button>
-            </form>
+            <p className="truncate font-bold text-white">{ctx.businessName}</p>
+            <p className="text-xs text-white/50">{c("tagline")}</p>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-3 pb-2">
-          {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={`/${locale}/${n.href}`}
-              className="shrink-0 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50"
-            >
-              <span aria-hidden>{n.icon}</span> {t(n.key)}
-            </a>
-          ))}
+
+        <nav className="flex flex-col gap-1">
+          <NavLinks locale={locale} items={daily} variant="sidebar" />
         </nav>
-      </header>
-      <main className="mx-auto max-w-5xl p-4">{children}</main>
+        <div className="my-4 h-px bg-white/10" />
+        <nav className="flex flex-col gap-1">
+          <NavLinks locale={locale} items={setup} variant="sidebar" />
+        </nav>
+
+        <div className="mt-auto flex items-center justify-between gap-2 pt-6">
+          <LanguageSwitcher current={locale} tone="light" />
+          {logoutButton(true)}
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1">
+        {/* Mobile top bar */}
+        <header className="sticky top-0 z-20 border-b border-sand-200/70 bg-cream/90 backdrop-blur lg:hidden">
+          <div className="flex items-center justify-between gap-3 px-4 py-3">
+            <div className="flex min-w-0 flex-col">
+              <Logo size={32} />
+              <span className="mt-1 truncate text-xs font-medium text-sand-500">{ctx.businessName}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <LanguageSwitcher current={locale} />
+              {logoutButton(false)}
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-6xl px-4 pt-6 pb-28 md:px-8 lg:pt-10 lg:pb-12">{children}</main>
+
+        {/* Mobile bottom tabs */}
+        <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-sand-200/70 bg-white/95 px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgb(13_29_66/0.15)] backdrop-blur lg:hidden">
+          <div className="flex">
+            <NavLinks locale={locale} items={[...daily, ...setup]} variant="bottom" />
+          </div>
+        </nav>
+      </div>
     </div>
   );
 }

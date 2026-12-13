@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { PageHeader } from "@/components/PageHeader";
 import { MovementList } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
 import { recordWaste } from "@/lib/actions";
@@ -43,11 +44,8 @@ export default async function WastePage({
   const weekValue = rows.reduce((s, r) => s + -r.qty * Number(r.product?.unit_cost ?? 0), 0);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <p className="text-slate-500">{t("help")}</p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader section="waste" title={t("title")} subtitle={t("help")} />
       <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
 
       <form action={recordWaste} className="card grid gap-3 md:grid-cols-4 md:items-end">
@@ -80,8 +78,8 @@ export default async function WastePage({
 
       <section className="card">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-semibold">{t("weekTotal")}</h2>
-          <span className="text-lg font-bold text-red-600">{fmtMoney(locale, weekValue, c("currency"))}</span>
+          <h2 className="font-display text-lg font-extrabold">{t("weekTotal")}</h2>
+          <span className="text-lg font-bold text-paprika-600">{fmtMoney(locale, weekValue, c("currency"))}</span>
         </div>
         <MovementList
           locale={locale}

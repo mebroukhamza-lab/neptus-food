@@ -1,4 +1,6 @@
+import { MessageCircle, Truck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { PageHeader } from "@/components/PageHeader";
 import { getContext, getStock, isLow, type ProductStock } from "@/lib/context";
 import { fmtQty } from "@/lib/format";
 
@@ -29,13 +31,10 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   const supplierById = new Map((suppliers ?? []).map((s) => [s.id as string, s]));
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <p className="text-slate-500">{t("help")}</p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader section="order" title={t("title")} subtitle={t("help")} />
 
-      {low.length === 0 && <p className="card text-emerald-700">✓ {t("empty")}</p>}
+      {low.length === 0 && <p className="card text-center font-semibold text-mint-700">✓ {t("empty")}</p>}
 
       {[...groups.entries()].map(([supplierId, items]) => {
         const supplier = supplierById.get(supplierId);
@@ -47,28 +46,36 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
 
         return (
           <section key={supplierId || "none"} className="card flex flex-col gap-3">
-            <h2 className="text-lg font-semibold">{supplier?.name ?? t("noSupplierGroup")}</h2>
-            <ul className="divide-y divide-slate-100">
+            <div className="flex items-center gap-3">
+              <span className="icon-chip bg-sand-100 text-ink-700">
+                <Truck className="size-5" strokeWidth={2.2} />
+              </span>
+              <div>
+                <h2 className="font-display text-lg font-extrabold">{supplier?.name ?? t("noSupplierGroup")}</h2>
+                {supplier?.whatsapp && <p className="text-sm text-sand-500" dir="ltr">+{supplier.whatsapp}</p>}
+              </div>
+            </div>
+            <ul className="divide-y divide-sand-100">
               {items.map((p) => (
-                <li key={p.product_id} className="flex justify-between py-2">
+                <li key={p.product_id} className="flex items-center justify-between gap-3 py-3">
                   <span>
-                    {p.name}{" "}
-                    <span className="text-xs text-red-600">
-                      ({fmtQty(locale, p.stock)} / {fmtQty(locale, p.min_level)})
+                    <span className="font-semibold">{p.name}</span>{" "}
+                    <span className="badge-low ms-1" dir="ltr">
+                      {fmtQty(locale, p.stock)} / {fmtQty(locale, p.min_level)}
                     </span>
                   </span>
-                  <span className="font-semibold">
-                    {fmtQty(locale, suggestedQty(p))} {c(`units.${p.unit}`)}
+                  <span className="shrink-0 rounded-xl bg-mint-50 px-3 py-1 font-bold text-mint-700">
+                    <span dir="ltr">{fmtQty(locale, suggestedQty(p))}</span> {c(`units.${p.unit}`)}
                   </span>
                 </li>
               ))}
             </ul>
             {waLink ? (
-              <a className="btn bg-emerald-600 hover:bg-emerald-700" href={waLink} target="_blank" rel="noopener noreferrer">
-                💬 {t("send")}
+              <a className="btn-whatsapp" href={waLink} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="size-5" strokeWidth={2.4} /> {t("send")}
               </a>
             ) : (
-              supplierId && <p className="text-sm text-amber-700">{t("noPhone")}</p>
+              supplierId && <p className="text-sm text-saffron-600">{t("noPhone")}</p>
             )}
           </section>
         );

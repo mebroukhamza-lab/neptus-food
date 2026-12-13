@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { PageHeader } from "@/components/PageHeader";
 import { Notice } from "@/components/Notice";
 import { saveCount } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
@@ -36,32 +37,29 @@ export default async function CountPage({
   const missingValue = (result ?? []).reduce((s, r) => s + (r.qty < 0 ? -r.qty * r.unit_cost : 0), 0);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <p className="text-slate-500">{t("help")}</p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader section="count" title={t("title")} subtitle={t("help")} />
       <Notice error={error} okText="" errorText={c("error")} />
 
       {result && (
-        <section className="card border-brand-100 bg-brand-50">
+        <section className="card border-ocean-100 bg-ocean-50">
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="font-semibold">{t("resultTitle")}</h2>
+            <h2 className="font-display text-lg font-extrabold">{t("resultTitle")}</h2>
             {missingValue > 0 && (
               <span className="text-sm">
                 {t("missingValue")}:{" "}
-                <strong className="text-red-600">{fmtMoney(locale, missingValue, c("currency"))}</strong>
+                <strong className="text-paprika-600">{fmtMoney(locale, missingValue, c("currency"))}</strong>
               </span>
             )}
           </div>
           {result.length === 0 ? (
-            <p className="text-emerald-700">✓ {t("noDiff")}</p>
+            <p className="text-mint-700">✓ {t("noDiff")}</p>
           ) : (
-            <ul className="divide-y divide-brand-100">
+            <ul className="divide-y divide-ocean-100">
               {result.map((r) => (
                 <li key={r.id} className="flex justify-between py-2">
                   <span>{r.name}</span>
-                  <span className={r.qty < 0 ? "font-semibold text-red-600" : "font-semibold text-emerald-700"}>
+                  <span className={r.qty < 0 ? "font-semibold text-paprika-600" : "font-semibold text-mint-700"}>
                     {r.qty < 0 ? t("missing") : t("extra")}{" "}
                     <span dir="ltr">{fmtQty(locale, Math.abs(r.qty))}</span> {c(`units.${r.unit}`)}
                   </span>
@@ -86,7 +84,7 @@ export default async function CountPage({
             {stock.map((p) => (
               <tr key={p.product_id}>
                 <td className="font-medium">{p.name}</td>
-                <td className="text-slate-500">
+                <td className="text-sand-500">
                   {fmtQty(locale, p.stock)} {c(`units.${p.unit}`)}
                 </td>
                 <td>

@@ -11,7 +11,14 @@
     "currency": "MAD",
     "saved": "Enregistré",
     "error": "Une erreur est survenue. Réessayez.",
-    "units": { "kg": "kg", "g": "g", "l": "L", "ml": "ml", "piece": "pièce", "pack": "paquet" }
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "l": "L",
+      "ml": "ml",
+      "piece": "pièce",
+      "pack": "paquet"
+    }
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -33,7 +40,13 @@
     "haveAccount": "Déjà un compte ?",
     "checkEmail": "Compte créé. Vérifiez votre e-mail pour confirmer, puis connectez-vous.",
     "invalid": "E-mail ou mot de passe incorrect.",
-    "signupError": "Impossible de créer le compte. Mot de passe de 6 caractères minimum."
+    "signupError": "Impossible de créer le compte. Mot de passe de 6 caractères minimum.",
+    "headline": "Votre stock de café, enfin sous contrôle.",
+    "pitch1": "Sachez exactement ce qui manque, chaque jour",
+    "pitch2": "Réduisez les pertes et le gaspillage",
+    "pitch3": "Commandez vos fournisseurs sur WhatsApp en 1 clic",
+    "welcome": "Content de vous revoir 👋",
+    "madeIn": "Conçu au Maroc · Français, English, العربية"
   },
   "onboarding": {
     "title": "Bienvenue sur Neptus Food",
@@ -52,9 +65,15 @@
     "recent": "Derniers mouvements",
     "noMovements": "Aucun mouvement pour le moment.",
     "getStarted": "Ajoutez vos produits pour commencer.",
-    "orderNow": "Commander maintenant"
+    "orderNow": "Commander maintenant",
+    "hello": "Bonjour",
+    "subtitle": "Voici l'état de votre stock aujourd'hui."
   },
-  "movement": { "in": "Réception", "waste": "Perte", "adjust": "Inventaire" },
+  "movement": {
+    "in": "Réception",
+    "waste": "Perte",
+    "adjust": "Inventaire"
+  },
   "products": {
     "title": "Produits",
     "name": "Nom",
@@ -68,7 +87,8 @@
     "starter": "Ajouter les produits courants d'un café",
     "starterHelp": "Lait, café, sucre, oranges… Vous pourrez modifier ou supprimer ensuite.",
     "low": "Bas",
-    "archive": "Archiver"
+    "archive": "Archiver",
+    "help": "Tout ce que vous achetez et suivez en stock."
   },
   "suppliers": {
     "title": "Fournisseurs",
@@ -76,7 +96,8 @@
     "whatsapp": "Numéro WhatsApp",
     "whatsappHelp": "Format international, ex. 212612345678",
     "add": "Ajouter un fournisseur",
-    "empty": "Aucun fournisseur pour le moment."
+    "empty": "Aucun fournisseur pour le moment.",
+    "help": "Vos fournisseurs et leur numéro WhatsApp pour commander."
   },
   "stockIn": {
     "title": "Réception de marchandise",

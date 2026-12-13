@@ -1,40 +1,109 @@
 @import "tailwindcss";
 
+/*
+ * Neptus Food palette
+ * - Ink (navy) and Ocean (blue) come from the Neptus planet logo: the brand.
+ * - Paprika (terracotta orange) is the food color: warm, appetizing, and the
+ *   complement of the logo blue, so actions stand out. Used for main buttons.
+ * - Saffron for highlights, Mint (Moroccan mint tea) for "fresh / OK", on a
+ *   warm cream background instead of cold grey.
+ */
 @theme {
-  --color-brand-50: #eef6ff;
-  --color-brand-100: #d9eaff;
-  --color-brand-600: #1d5fd6;
-  --color-brand-700: #184db0;
-  --color-brand-900: #0f2a5c;
-  --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif;
+  --color-ink-950: #08122a;
+  --color-ink-900: #0d1d42;
+  --color-ink-800: #142a5c;
+  --color-ink-700: #1d3a7a;
+
+  --color-ocean-50: #eef4ff;
+  --color-ocean-100: #dbe7ff;
+  --color-ocean-500: #3a74e0;
+  --color-ocean-600: #2a5fc9;
+
+  --color-paprika-50: #fff3ee;
+  --color-paprika-100: #ffe2d6;
+  --color-paprika-500: #e8592c;
+  --color-paprika-600: #d14a20;
+  --color-paprika-700: #ad3b18;
+
+  --color-saffron-100: #fff1d1;
+  --color-saffron-400: #f7b733;
+  --color-saffron-600: #c98a0c;
+
+  --color-mint-50: #eaf8f1;
+  --color-mint-100: #d2f0e2;
+  --color-mint-600: #179063;
+  --color-mint-700: #0f7550;
+
+  --color-cream: #faf6ef;
+  --color-sand-100: #f3ece0;
+  --color-sand-200: #e9dfcf;
+  --color-sand-500: #9a8b74;
+
+  --font-sans: var(--font-jakarta), var(--font-tajawal), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-jakarta), var(--font-tajawal), system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(13 29 66 / 0.04), 0 4px 16px rgb(13 29 66 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(13 29 66 / 0.06), 0 12px 32px rgb(13 29 66 / 0.10);
+}
+
+/* Arabic reads better with Tajawal first */
+html[lang="ar"] {
+  --font-sans: var(--font-tajawal), var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-tajawal), var(--font-jakarta), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink-900);
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm;
+    @apply rounded-3xl border border-sand-200/70 bg-white p-5 shadow-soft;
   }
   .label {
-    @apply mb-1 block text-sm font-medium text-slate-700;
+    @apply mb-1.5 block text-sm font-semibold text-ink-800;
   }
   .input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100;
+    @apply w-full rounded-2xl border border-sand-200 bg-cream/60 px-4 py-3 text-base text-ink-900 outline-none transition placeholder:text-sand-500 focus:border-paprika-500 focus:bg-white focus:ring-4 focus:ring-paprika-100;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-base font-semibold text-white hover:bg-brand-700 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-paprika-500 px-5 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_rgb(232_89_44/0.7)] transition hover:-translate-y-px hover:bg-paprika-600 active:translate-y-0 disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-slate-800 hover:bg-slate-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-sand-200 bg-white px-5 py-3 text-base font-semibold text-ink-800 transition hover:border-ink-700/30 hover:bg-sand-100;
+  }
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-mint-600 px-5 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_rgb(23_144_99/0.7)] transition hover:-translate-y-px hover:bg-mint-700;
   }
   .table {
     @apply w-full text-sm;
   }
   .table th {
-    @apply border-b border-slate-200 px-2 py-2 text-start font-medium text-slate-500;
+    @apply border-b border-sand-200 px-3 pb-3 text-start text-xs font-bold tracking-wide text-sand-500 uppercase;
   }
   .table td {
-    @apply border-b border-slate-100 px-2 py-2.5 text-start;
+    @apply border-b border-sand-100 px-3 py-3.5 text-start align-middle;
+  }
+  .table tbody tr {
+    @apply transition hover:bg-cream;
+  }
+  .table tbody tr:last-child td {
+    @apply border-b-0;
   }
   .badge-low {
-    @apply rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700;
+    @apply inline-flex items-center rounded-full bg-paprika-100 px-2.5 py-0.5 text-xs font-bold text-paprika-700;
   }
+  .badge-ok {
+    @apply inline-flex items-center rounded-full bg-mint-100 px-2.5 py-0.5 text-xs font-bold text-mint-700;
+  }
+  .icon-chip {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-2xl;
+  }
+}
+
+/* Subtle spice-dot texture for brand panels */
+.bg-spice {
+  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
 }

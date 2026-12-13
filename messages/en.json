@@ -11,7 +11,14 @@
     "currency": "MAD",
     "saved": "Saved",
     "error": "Something went wrong. Please try again.",
-    "units": { "kg": "kg", "g": "g", "l": "L", "ml": "ml", "piece": "piece", "pack": "pack" }
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "l": "L",
+      "ml": "ml",
+      "piece": "piece",
+      "pack": "pack"
+    }
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -33,7 +40,13 @@
     "haveAccount": "Already have an account?",
     "checkEmail": "Account created. Check your email to confirm it, then log in.",
     "invalid": "Wrong email or password.",
-    "signupError": "Could not create the account. Passwords need at least 6 characters."
+    "signupError": "Could not create the account. Passwords need at least 6 characters.",
+    "headline": "Your café stock, finally under control.",
+    "pitch1": "Know exactly what's running low, every day",
+    "pitch2": "Cut losses and waste",
+    "pitch3": "Order from suppliers on WhatsApp in one tap",
+    "welcome": "Welcome back 👋",
+    "madeIn": "Made in Morocco · Français, English, العربية"
   },
   "onboarding": {
     "title": "Welcome to Neptus Food",
@@ -52,9 +65,15 @@
     "recent": "Latest movements",
     "noMovements": "No movements yet.",
     "getStarted": "Add your products to get started.",
-    "orderNow": "Order now"
+    "orderNow": "Order now",
+    "hello": "Hello",
+    "subtitle": "Here's how your stock looks today."
   },
-  "movement": { "in": "Delivery", "waste": "Waste", "adjust": "Stock count" },
+  "movement": {
+    "in": "Delivery",
+    "waste": "Waste",
+    "adjust": "Stock count"
+  },
   "products": {
     "title": "Products",
     "name": "Name",
@@ -68,7 +87,8 @@
     "starter": "Add common café products",
     "starterHelp": "Milk, coffee, sugar, oranges… You can edit or remove them later.",
     "low": "Low",
-    "archive": "Archive"
+    "archive": "Archive",
+    "help": "Everything you buy and keep in stock."
   },
   "suppliers": {
     "title": "Suppliers",
@@ -76,7 +96,8 @@
     "whatsapp": "WhatsApp number",
     "whatsappHelp": "International format, e.g. 212612345678",
     "add": "Add a supplier",
-    "empty": "No suppliers yet."
+    "empty": "No suppliers yet.",
+    "help": "Your suppliers and their WhatsApp numbers for ordering."
   },
   "stockIn": {
     "title": "Delivery received",

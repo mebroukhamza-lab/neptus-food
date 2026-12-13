@@ -1,0 +1,59 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { type Section, sectionIcons } from "./icons";
+
+export type NavItem = { section: Section; label: string };
+
+/** Sidebar (desktop) or bottom tab bar (mobile), with the current page highlighted. */
+export function NavLinks({
+  locale,
+  items,
+  variant,
+}: {
+  locale: string;
+  items: NavItem[];
+  variant: "sidebar" | "bottom";
+}) {
+  const pathname = usePathname() ?? "";
+
+  return items.map(({ section, label }) => {
+    const href = `/${locale}/${section}`;
+    const active = pathname === href || pathname.startsWith(`${href}/`);
+    const Icon = sectionIcons[section];
+
+    if (variant === "bottom") {
+      return (
+        <a
+          key={section}
+          href={href}
+          aria-current={active ? "page" : undefined}
+          className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold transition ${
+            active ? "text-paprika-600" : "text-sand-500 hover:text-ink-800"
+          }`}
+        >
+          <span className={`rounded-xl px-3 py-1 transition ${active ? "bg-paprika-100" : ""}`}>
+            <Icon className="size-5" strokeWidth={2.2} />
+          </span>
+          <span className="w-full truncate text-center">{label}</span>
+        </a>
+      );
+    }
+
+    return (
+      <a
+        key={section}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={`group flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[15px] font-semibold transition ${
+          active
+            ? "bg-paprika-500 text-white shadow-[0_8px_20px_-8px_rgb(232_89_44/0.8)]"
+            : "text-white/70 hover:bg-white/8 hover:text-white"
+        }`}
+      >
+        <Icon className="size-5 shrink-0" strokeWidth={2.2} />
+        <span className="truncate">{label}</span>
+      </a>
+    );
+  });
+}

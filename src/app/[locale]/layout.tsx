@@ -1,18 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { Plus_Jakarta_Sans, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { dirFor, routing } from "@/i18n/routing";
 import "../globals.css";
 
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const tajawal = Tajawal({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-tajawal",
+  display: "swap",
+});
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "common" });
-  return { title: `${t("appName")} — ${t("tagline")}`, description: t("tagline") };
+  return {
+    title: `${t("appName")} — ${t("tagline")}`,
+    description: t("tagline"),
+    icons: { icon: "/neptus-logo.webp", apple: "/neptus-logo.webp" },
+  };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1d5fd6" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0d1d42" };
 
 export default async function LocaleLayout({
   children,
@@ -28,8 +47,13 @@ export default async function LocaleLayout({
     // suppressHydrationWarning: browser extensions (Grammarly, translators…) add attributes
     // to <html>/<body> before React loads. This only ignores attribute differences on these
     // two tags; real mismatches inside the page are still reported.
-    <html lang={locale} dir={dirFor(locale)} suppressHydrationWarning>
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased" suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={dirFor(locale)}
+      className={`${jakarta.variable} ${tajawal.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

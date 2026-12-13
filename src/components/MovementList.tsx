@@ -1,3 +1,4 @@
+import { ArrowDownLeft, ArrowUpRight, Inbox } from "lucide-react";
 import { fmtDate, fmtQty } from "@/lib/format";
 
 export type MovementRow = {
@@ -8,7 +9,7 @@ export type MovementRow = {
   product: { name: string; unit: string } | null;
 };
 
-/** Compact list of recent stock movements. */
+/** Compact list of recent stock movements: green for stock added, paprika for stock removed. */
 export function MovementList({
   rows,
   locale,
@@ -20,26 +21,45 @@ export function MovementList({
   unitLabel: (unit: string) => string;
   empty: string;
 }) {
-  if (rows.length === 0) return <p className="text-slate-500">{empty}</p>;
+  if (rows.length === 0) return <EmptyState text={empty} />;
   return (
-    <ul className="divide-y divide-slate-100">
-      {rows.map((r) => (
-        <li key={r.id} className="flex justify-between gap-2 py-2 text-sm">
-          <span>
-            <span className="font-medium">{r.product?.name}</span>
-            {r.label && <span className="text-slate-500"> · {r.label}</span>}
-          </span>
-          <span className="shrink-0 text-end">
-            <span dir="ltr" className={r.qty < 0 ? "text-red-600" : "text-emerald-700"}>
-              {r.qty > 0 ? "+" : ""}
-              {fmtQty(locale, r.qty)}
-            </span>{" "}
-            {r.product ? unitLabel(r.product.unit) : ""}
-            <br />
-            <span className="text-xs text-slate-400">{fmtDate(locale, r.created_at)}</span>
-          </span>
-        </li>
-      ))}
+    <ul className="flex flex-col">
+      {rows.map((r) => {
+        const added = r.qty >= 0;
+        const Icon = added ? ArrowDownLeft : ArrowUpRight;
+        return (
+          <li key={r.id} className="flex items-center gap-3 border-b border-sand-100 py-3 last:border-b-0">
+            <span className={`icon-chip size-9 rounded-xl ${added ? "bg-mint-50 text-mint-600" : "bg-paprika-50 text-paprika-600"}`}>
+              <Icon className="size-4" strokeWidth={2.5} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-semibold text-ink-900">{r.product?.name}</span>
+              <span className="block truncate text-xs text-sand-500">
+                {r.label ? `${r.label} · ` : ""}
+                {fmtDate(locale, r.created_at)}
+              </span>
+            </span>
+            <span className={`shrink-0 font-bold ${added ? "text-mint-700" : "text-paprika-600"}`}>
+              <span dir="ltr">
+                {added ? "+" : ""}
+                {fmtQty(locale, r.qty)}
+              </span>{" "}
+              <span className="text-xs font-semibold text-sand-500">{r.product ? unitLabel(r.product.unit) : ""}</span>
+            </span>
+          </li>
+        );
+      })}
     </ul>
+  );
+}
+
+export function EmptyState({ text }: { text: string }) {
+  return (
+    <div className="flex flex-col items-center gap-2 py-8 text-center text-sand-500">
+      <span className="icon-chip bg-sand-100 text-sand-500">
+        <Inbox className="size-5" />
+      </span>
+      <p className="text-sm">{text}</p>
+    </div>
   );
 }

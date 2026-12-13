@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/AuthShell";
 import { updatePassword } from "@/lib/actions";
 import { createClient } from "@/lib/supabase/server";
+import { PasswordInput } from "@/components/PasswordInput";
+import { SubmitButton } from "@/components/SubmitButton";
 
 /** Reached from the reset email (signed in by /auth/callback) or from Settings. */
 export default async function ResetPasswordPage({
@@ -41,18 +43,19 @@ export default async function ResetPasswordPage({
         )}
         <div>
           <label className="label" htmlFor="password">{t("newPassword")}</label>
-          <input
+          <PasswordInput
+            showLabel={t("showPassword")}
+            hideLabel={t("hidePassword")}
             className="input"
             id="password"
             name="password"
-            type="password"
             required
             minLength={6}
             autoComplete="new-password"
             dir="ltr"
           />
         </div>
-        <button className="btn w-full" type="submit">{t("updatePassword")}</button>
+        <SubmitButton className="btn w-full">{t("updatePassword")}</SubmitButton>
       </form>
     </AuthShell>
   );

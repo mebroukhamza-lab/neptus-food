@@ -4,6 +4,7 @@ import type { ProductStock } from "@/lib/context";
 import { saveRecipe } from "@/lib/actions";
 import { productEmoji } from "@/lib/emoji";
 import { RECIPE_LINES, type RecipeWithCost } from "@/lib/recipes";
+import { SubmitButton } from "@/components/SubmitButton";
 
 /** Create or edit a recipe: name, selling price and up to 10 ingredient rows. */
 export async function RecipeForm({
@@ -87,9 +88,9 @@ export async function RecipeForm({
         )}
       </div>
 
-      <button className="btn" type="submit">
+      <SubmitButton className="btn">
         <Save className="size-5" /> {t("save")}
-      </button>
+      </SubmitButton>
     </form>
   );
 }

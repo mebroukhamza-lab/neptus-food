@@ -6,6 +6,7 @@ import { Notice } from "@/components/Notice";
 import { updateProduct } from "@/lib/actions";
 import { getContext } from "@/lib/context";
 import { fmtQty } from "@/lib/format";
+import { SubmitButton } from "@/components/SubmitButton";
 
 const UNITS = ["kg", "g", "l", "ml", "piece", "pack"] as const;
 
@@ -84,9 +85,9 @@ export default async function EditProductPage({
           <label className="label" htmlFor="unit_cost">{t("unitCost")} ({c("currency")})</label>
           <input className="input" id="unit_cost" name="unit_cost" inputMode="decimal" defaultValue={String(Number(p.unit_cost))} dir="ltr" />
         </div>
-        <button className="btn md:col-span-2" type="submit">
+        <SubmitButton className="btn md:col-span-2">
           <Save className="size-5" /> {t("saveChanges")}
-        </button>
+        </SubmitButton>
       </form>
     </div>
   );

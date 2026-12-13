@@ -5,6 +5,7 @@ import { Notice } from "@/components/Notice";
 import { recordDelivery } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
 import { productEmoji } from "@/lib/emoji";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function StockInPage({
   params,
@@ -65,7 +66,7 @@ export default async function StockInPage({
           </label>
           <input className="input" id="note" name="note" maxLength={200} />
         </div>
-        <button className="btn md:col-span-4" type="submit">{t("submit")}</button>
+        <SubmitButton className="btn md:col-span-4">{t("submit")}</SubmitButton>
       </form>
 
       <section className="card">

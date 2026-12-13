@@ -7,6 +7,7 @@ import { Logo } from "@/components/Logo";
 import { type NavItem, NavLinks } from "@/components/NavLinks";
 import { logout } from "@/lib/actions";
 import { getContext } from "@/lib/context";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function AppLayout({
   children,
@@ -39,8 +40,7 @@ export default async function AppLayout({
   const logoutButton = (light: boolean) => (
     <form action={logout}>
       <input type="hidden" name="locale" value={locale} />
-      <button
-        type="submit"
+      <SubmitButton
         title={c("logout")}
         className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
           light ? "text-white/60 hover:bg-white/8 hover:text-white" : "text-sand-500 hover:bg-sand-100 hover:text-ink-800"
@@ -48,7 +48,7 @@ export default async function AppLayout({
       >
         <LogOut className="size-4 rtl:-scale-x-100" />
         <span className="sr-only">{c("logout")}</span>
-      </button>
+      </SubmitButton>
     </form>
   );
 

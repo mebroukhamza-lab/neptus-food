@@ -9,6 +9,7 @@ import { getContext, getStock } from "@/lib/context";
 import { fmtMoney } from "@/lib/format";
 import { getRecipes, marginRate, RecipesError } from "@/lib/recipes";
 import { isMissingSchema, SetupNeeded } from "@/components/SetupNeeded";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function EditRecipePage({
   params,
@@ -66,9 +67,9 @@ export default async function EditRecipePage({
       <form action={deleteRecipe} className="flex justify-end">
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="recipe_id" value={recipe.id} />
-        <button className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-paprika-600 hover:bg-paprika-50" type="submit">
+        <SubmitButton className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-paprika-600 hover:bg-paprika-50">
           <Trash2 className="size-4" /> {c("delete")}
-        </button>
+        </SubmitButton>
       </form>
     </div>
   );

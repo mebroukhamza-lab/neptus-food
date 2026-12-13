@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Notice } from "@/components/Notice";
 import { deleteSupplier, updateSupplier } from "@/lib/actions";
 import { getContext } from "@/lib/context";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function EditSupplierPage({
   params,
@@ -56,18 +57,18 @@ export default async function EditSupplierPage({
           <input className="input" id="whatsapp" name="whatsapp" inputMode="tel" defaultValue={s.whatsapp ?? ""} placeholder="212612345678" dir="ltr" />
           <p className="mt-1 text-xs text-sand-500">{t("whatsappHelp")}</p>
         </div>
-        <button className="btn" type="submit">
+        <SubmitButton className="btn">
           <Save className="size-5" /> {c("save")}
-        </button>
+        </SubmitButton>
       </form>
 
       <form action={deleteSupplier} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-paprika-100 bg-paprika-50 p-4">
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="supplier_id" value={s.id} />
         <p className="text-sm text-paprika-700">{t("deleteConfirm")}</p>
-        <button className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-paprika-600 ring-1 ring-paprika-100 hover:bg-paprika-100" type="submit">
+        <SubmitButton className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-paprika-600 ring-1 ring-paprika-100 hover:bg-paprika-100">
           <Trash2 className="size-4" /> {c("delete")}
-        </button>
+        </SubmitButton>
       </form>
     </div>
   );

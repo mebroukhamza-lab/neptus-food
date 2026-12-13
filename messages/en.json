@@ -74,7 +74,9 @@
     "errExists": "An account already exists with this email.",
     "errWeak": "Password too weak: at least 6 characters (or more, depending on security rules).",
     "errRate": "Too many sign-ups in a short time. Try again in an hour.",
-    "errEmail": "This email address isn't accepted. Please check it."
+    "errEmail": "This email address isn't accepted. Please check it.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "onboarding": {
     "title": "Welcome to Neptus Food",

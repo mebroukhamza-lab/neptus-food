@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Notice } from "@/components/Notice";
 import { addSupplier } from "@/lib/actions";
 import { getContext } from "@/lib/context";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function SuppliersPage({
   params,
@@ -41,7 +42,7 @@ export default async function SuppliersPage({
           <input className="input" id="whatsapp" name="whatsapp" inputMode="tel" placeholder="212612345678" dir="ltr" />
           <p className="mt-1 text-xs text-sand-500">{t("whatsappHelp")}</p>
         </div>
-        <button className="btn" type="submit">{t("add")}</button>
+        <SubmitButton className="btn">{t("add")}</SubmitButton>
       </form>
 
       <section className="card">

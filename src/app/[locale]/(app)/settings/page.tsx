@@ -6,6 +6,7 @@ import { isMissingSchema, SetupNeeded } from "@/components/SetupNeeded";
 import { regenerateCode, removeMember, updateBusiness } from "@/lib/actions";
 import { getContext } from "@/lib/context";
 import { fmtDate } from "@/lib/format";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function SettingsPage({
   params,
@@ -48,9 +49,9 @@ export default async function SettingsPage({
               <input className="input" id="name" name="name" required maxLength={80} defaultValue={ctx.businessName} disabled={!isOwner} />
             </div>
             {isOwner && (
-              <button className="btn" type="submit">
+              <SubmitButton className="btn">
                 <Save className="size-5" /> {c("save")}
-              </button>
+              </SubmitButton>
             )}
           </form>
 
@@ -78,13 +79,12 @@ export default async function SettingsPage({
               {isOwner && (
                 <form action={regenerateCode}>
                   <input type="hidden" name="locale" value={locale} />
-                  <button
+                  <SubmitButton
                     className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15"
-                    type="submit"
                     title={t("regenerateHelp")}
                   >
                     <RefreshCw className="size-4" /> {t("regenerate")}
-                  </button>
+                  </SubmitButton>
                 </form>
               )}
             </div>
@@ -114,12 +114,11 @@ export default async function SettingsPage({
                   <form action={removeMember}>
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="user_id" value={m.user_id} />
-                    <button
+                    <SubmitButton
                       className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-sand-500 hover:bg-paprika-50 hover:text-paprika-600"
-                      type="submit"
                     >
                       <UserMinus className="size-4" /> {t("remove")}
-                    </button>
+                    </SubmitButton>
                   </form>
                 )}
               </li>

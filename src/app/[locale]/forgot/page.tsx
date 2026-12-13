@@ -2,6 +2,7 @@ import { CircleAlert, CircleCheck, KeyRound } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { AuthShell } from "@/components/AuthShell";
 import { requestPasswordReset } from "@/lib/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function ForgotPage({
   params,
@@ -38,7 +39,7 @@ export default async function ForgotPage({
           <label className="label" htmlFor="email">{t("email")}</label>
           <input className="input" id="email" name="email" type="email" required autoComplete="email" dir="ltr" />
         </div>
-        <button className="btn w-full" type="submit">{t("sendLink")}</button>
+        <SubmitButton className="btn w-full">{t("sendLink")}</SubmitButton>
       </form>
 
       <p className="mt-8 text-center">

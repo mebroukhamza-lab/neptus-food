@@ -74,7 +74,9 @@
     "errExists": "Un compte existe déjà avec cet e-mail.",
     "errWeak": "Mot de passe trop faible : au moins 6 caractères (ou plus selon les règles de sécurité).",
     "errRate": "Trop d'inscriptions en peu de temps. Réessayez dans une heure.",
-    "errEmail": "Cette adresse e-mail n'est pas acceptée. Vérifiez-la."
+    "errEmail": "Cette adresse e-mail n'est pas acceptée. Vérifiez-la.",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "onboarding": {
     "title": "Bienvenue sur Neptus Food",

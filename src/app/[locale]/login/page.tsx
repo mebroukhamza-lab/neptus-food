@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AuthShell } from "@/components/AuthShell";
 import { login, signup } from "@/lib/actions";
+import { PasswordInput } from "@/components/PasswordInput";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function LoginPage({
   params,
@@ -45,11 +47,12 @@ export default async function LoginPage({
         </div>
         <div>
           <label className="label" htmlFor="password">{t("password")}</label>
-          <input
+          <PasswordInput
+            showLabel={t("showPassword")}
+            hideLabel={t("hidePassword")}
             className="input"
             id="password"
             name="password"
-            type="password"
             required
             minLength={6}
             autoComplete={isSignup ? "new-password" : "current-password"}
@@ -61,7 +64,7 @@ export default async function LoginPage({
             {t("forgot")}
           </a>
         )}
-        <button className="btn mt-2 w-full" type="submit">{isSignup ? t("signup") : t("login")}</button>
+        <SubmitButton className="btn mt-2 w-full">{isSignup ? t("signup") : t("login")}</SubmitButton>
       </form>
 
       <p className="mt-8 text-center text-sand-500">

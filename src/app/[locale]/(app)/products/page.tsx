@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { addProduct, addStarterProducts, archiveProduct } from "@/lib/actions";
 import { getContext, getStock, isLow, type ProductStock } from "@/lib/context";
 import { fmtMoney, fmtQty } from "@/lib/format";
+import { SubmitButton } from "@/components/SubmitButton";
 
 const UNITS = ["kg", "g", "l", "ml", "piece", "pack"] as const;
 
@@ -80,9 +81,9 @@ export default async function ProductsPage({
               ))}
             </select>
           </div>
-          <button className="btn md:col-span-6" type="submit">
+          <SubmitButton className="btn md:col-span-6">
             <Plus className="size-5" strokeWidth={2.6} /> {t("add")}
-          </button>
+          </SubmitButton>
         </form>
       </details>
 
@@ -110,9 +111,9 @@ export default async function ProductsPage({
                   </div>
                   <span className="hidden text-2xl tracking-widest sm:block" aria-hidden>{emoji}</span>
                 </div>
-                <button className="btn w-full py-2.5 text-sm" type="submit">
+                <SubmitButton className="btn w-full py-2.5 text-sm">
                   <Plus className="size-4" strokeWidth={2.6} /> {c("add")}
-                </button>
+                </SubmitButton>
               </form>
             ))}
           </div>
@@ -160,14 +161,13 @@ export default async function ProductsPage({
                   <form action={archiveProduct}>
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="product_id" value={p.product_id} />
-                    <button
+                    <SubmitButton
                       className="rounded-lg p-1.5 text-sand-500 transition hover:bg-paprika-50 hover:text-paprika-600"
-                      type="submit"
                       title={t("archive")}
                       aria-label={`${t("archive")}: ${p.name}`}
                     >
                       <Archive className="size-4" />
-                    </button>
+                    </SubmitButton>
                   </form>
                   </span>
                 </div>

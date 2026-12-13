@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/AuthShell";
 import { createBusiness, joinBusiness } from "@/lib/actions";
 import { createClient } from "@/lib/supabase/server";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function OnboardingPage({
   params,
@@ -53,7 +54,7 @@ export default async function OnboardingPage({
           <label className="label" htmlFor="name">{t("businessName")}</label>
           <input className="input" id="name" name="name" required maxLength={80} placeholder={t("placeholder")} />
         </div>
-        <button className="btn w-full" type="submit">{t("create")}</button>
+        <SubmitButton className="btn w-full">{t("create")}</SubmitButton>
       </form>
 
       <div className="my-8 flex items-center gap-3 text-sm font-semibold text-sand-500">
@@ -87,7 +88,7 @@ export default async function OnboardingPage({
             autoComplete="off"
             dir="ltr"
           />
-          <button className="btn-secondary shrink-0" type="submit">{t("join")}</button>
+          <SubmitButton className="btn-secondary shrink-0">{t("join")}</SubmitButton>
         </div>
       </form>
     </AuthShell>

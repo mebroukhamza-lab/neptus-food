@@ -6,6 +6,7 @@ import { recordWaste } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
 import { productEmoji } from "@/lib/emoji";
 import { fmtMoney } from "@/lib/format";
+import { SubmitButton } from "@/components/SubmitButton";
 
 const REASONS = ["expired", "spoiled", "broken", "staff", "other"] as const;
 
@@ -74,7 +75,7 @@ export default async function WastePage({
             ))}
           </select>
         </div>
-        <button className="btn md:col-span-4" type="submit">{t("submit")}</button>
+        <SubmitButton className="btn md:col-span-4">{t("submit")}</SubmitButton>
       </form>
 
       <section className="card">

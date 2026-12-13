@@ -7,6 +7,7 @@ import { Notice } from "@/components/Notice";
 import { saveCount } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
 import { fmtMoney, fmtQty } from "@/lib/format";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function CountPage({
   params,
@@ -114,9 +115,9 @@ export default async function CountPage({
         </ul>
         {stock.length > 0 && (
           <div className="sticky bottom-24 z-10 lg:bottom-6">
-            <button className="btn w-full py-4 text-lg shadow-lift" type="submit">
+            <SubmitButton className="btn w-full py-4 text-lg shadow-lift">
               <ClipboardCheck className="size-5" strokeWidth={2.4} /> {t("submit")}
-            </button>
+            </SubmitButton>
           </div>
         )}
       </form>

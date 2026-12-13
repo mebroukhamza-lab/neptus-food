@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Fraunces, Plus_Jakarta_Sans, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { OfflineSupport } from "@/components/OfflineSupport";
 import { dirFor, routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: `${t("appName")} — ${t("tagline")}`,
     description: t("tagline"),
-    icons: { icon: "/neptus-logo.webp", apple: "/neptus-logo.webp" },
+    icons: { icon: "/neptus-logo.webp", apple: "/icons/apple-touch-icon.png" },
+    appleWebApp: { capable: true, title: t("appName"), statusBarStyle: "black-translucent" },
   };
 }
 
@@ -50,6 +52,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: "common" });
 
   return (
     // suppressHydrationWarning: browser extensions (Grammarly, translators…) add attributes
@@ -62,6 +65,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
+        <OfflineSupport text={t("offline")} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

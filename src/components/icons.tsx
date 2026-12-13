@@ -1,8 +1,11 @@
 import {
+  ChartColumn,
+  ChefHat,
   ClipboardCheck,
   LayoutDashboard,
   Package,
   PackagePlus,
+  Settings,
   ShoppingBasket,
   Trash2,
   Truck,
@@ -18,6 +21,9 @@ export const sectionIcons = {
   order: ShoppingBasket,
   products: Package,
   suppliers: Truck,
+  recipes: ChefHat,
+  report: ChartColumn,
+  settings: Settings,
 } satisfies Record<string, LucideIcon>;
 
 export type Section = keyof typeof sectionIcons;
@@ -31,4 +37,7 @@ export const sectionTone: Record<Section, string> = {
   order: "bg-mint-100 text-mint-700",
   products: "bg-ocean-100 text-ocean-600",
   suppliers: "bg-sand-100 text-ink-700",
+  recipes: "bg-paprika-100 text-paprika-600",
+  report: "bg-ocean-100 text-ocean-600",
+  settings: "bg-sand-100 text-ink-700",
 };

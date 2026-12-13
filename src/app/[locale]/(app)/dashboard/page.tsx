@@ -3,13 +3,22 @@ import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
 import { FoodPattern } from "@/components/FoodPattern";
 import { EmptyState, MovementList } from "@/components/MovementList";
+import { Notice } from "@/components/Notice";
 import { getContext, getStock, isLow } from "@/lib/context";
 import { fmtMoney, fmtQty, numberLocale } from "@/lib/format";
 
 const TZ = "Africa/Casablanca";
 
-export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function DashboardPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ pw?: string }>;
+}) {
   const { locale } = await params;
+  const { pw } = await searchParams;
+  const authT = await getTranslations({ locale, namespace: "auth" });
   const ctx = await getContext(locale);
   const t = await getTranslations({ locale, namespace: "dashboard" });
   const c = await getTranslations({ locale, namespace: "common" });
@@ -67,6 +76,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="flex flex-col gap-6">
+      <Notice ok={pw} okText={authT("passwordUpdated")} errorText="" />
       {/* Hero */}
       <section className="relative overflow-hidden rounded-[2rem] bg-ink-900 p-6 text-white md:p-8">
         <FoodPattern className="text-white/[0.06]" rows={3} cols={9} />

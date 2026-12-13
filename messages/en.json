@@ -18,7 +18,15 @@
       "ml": "ml",
       "piece": "piece",
       "pack": "pack"
-    }
+    },
+    "back": "Back",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "offline": "Offline — you're seeing the last saved data. Changes will be possible when you're back online.",
+    "pageError": "This page couldn't load.",
+    "pageErrorHelp": "Check your connection, then try again.",
+    "retry": "Try again"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -28,7 +36,10 @@
     "waste": "Waste",
     "count": "Stock count",
     "order": "Order",
-    "home": "Home"
+    "home": "Home",
+    "recipes": "Recipes",
+    "report": "Report",
+    "settings": "Settings"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -49,14 +60,31 @@
     "welcome": "Welcome back 👋",
     "madeIn": "Made in Morocco · Français, English, العربية",
     "previewTitle": "Today's stock",
-    "previewToast": "Order sent on WhatsApp"
+    "previewToast": "Order sent on WhatsApp",
+    "forgot": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotHelp": "Enter your email and we'll send you a link to choose a new password.",
+    "sendLink": "Send the link",
+    "linkSent": "If an account exists for this email, a link has just been sent.",
+    "newPasswordTitle": "New password",
+    "newPassword": "New password",
+    "updatePassword": "Change password",
+    "passwordUpdated": "Password changed. You're signed in.",
+    "linkInvalid": "This link is invalid or has expired. Ask for a new one."
   },
   "onboarding": {
     "title": "Welcome to Neptus Food",
     "subtitle": "Let's start with the name of your place.",
     "businessName": "Café or restaurant name",
     "create": "Get started",
-    "placeholder": "e.g. Restaurant Atlas"
+    "placeholder": "e.g. Restaurant Atlas",
+    "createTitle": "Create my business",
+    "or": "or",
+    "joinTitle": "Join a team",
+    "joinHelp": "Did your manager give you a team code?",
+    "code": "Team code",
+    "join": "Join",
+    "badCode": "This code doesn't exist. Check it with your manager."
   },
   "dashboard": {
     "title": "Dashboard",
@@ -105,7 +133,9 @@
     "starterNote": "You can edit or archive these products later.",
     "inStock": "in stock",
     "of": "of",
-    "perUnit": "/ {unit}"
+    "perUnit": "/ {unit}",
+    "editTitle": "Edit product",
+    "saveChanges": "Save changes"
   },
   "suppliers": {
     "title": "Suppliers",
@@ -114,7 +144,9 @@
     "whatsappHelp": "International format, e.g. 212612345678",
     "add": "Add a supplier",
     "empty": "No suppliers yet.",
-    "help": "Your suppliers and their WhatsApp numbers for ordering."
+    "help": "Your suppliers and their WhatsApp numbers for ordering.",
+    "editTitle": "Edit supplier",
+    "deleteConfirm": "This supplier's products will stay, without a supplier."
   },
   "stockIn": {
     "title": "Delivery received",
@@ -167,5 +199,61 @@
     "empty": "Nothing to order. Everything is in stock.",
     "greeting": "Hello, this is {business}. We would like to order:",
     "thanks": "Thank you!"
+  },
+  "settings": {
+    "title": "Settings",
+    "help": "Your business and your team.",
+    "business": "Business",
+    "businessName": "Name",
+    "teamTitle": "Team",
+    "teamHelp": "Share this code with your staff: they create an account, then enter the code to join your business.",
+    "code": "Team code",
+    "regenerate": "Generate a new code",
+    "regenerateHelp": "The old code will stop working.",
+    "members": "Members",
+    "owner": "Owner",
+    "manager": "Staff",
+    "you": "you",
+    "remove": "Remove",
+    "ownerOnly": "Only the owner can change these settings.",
+    "shareCode": "Send the code on WhatsApp",
+    "shareText": "Join {business} on Neptus Food with the team code: {code}",
+    "account": "My account",
+    "changePassword": "Change my password"
+  },
+  "recipes": {
+    "title": "Recipes",
+    "help": "The cost and margin of every dish or drink.",
+    "add": "New recipe",
+    "name": "Dish or drink name",
+    "sellPrice": "Selling price",
+    "ingredients": "Ingredients (per serving)",
+    "ingredient": "Ingredient",
+    "qty": "Quantity",
+    "cost": "Cost",
+    "margin": "Margin",
+    "empty": "No recipes yet.",
+    "save": "Save recipe",
+    "noProducts": "Add your products first to create recipes.",
+    "unitHint": "Quantity in the product's unit (e.g. 0.12 L of milk).",
+    "lowMargin": "Low margin",
+    "missingPrice": "An ingredient has no purchase price."
+  },
+  "report": {
+    "title": "Weekly report",
+    "help": "The last 7 days at a glance.",
+    "period": "From {from} to {to}",
+    "spent": "Purchases",
+    "wasteTotal": "Waste",
+    "countMissing": "Stock count differences",
+    "bySupplier": "Purchases by supplier",
+    "wasteByReason": "Waste by reason",
+    "topWaste": "Most wasted products",
+    "missingItems": "Missing at stock count",
+    "none": "Nothing in this period.",
+    "print": "Print",
+    "share": "Send on WhatsApp",
+    "shareText": "{business} report — last 7 days\nPurchases: {spent}\nWaste: {waste}\nStock count differences: {missing}",
+    "deliveries": "{count, plural, one {# delivery} other {# deliveries}}"
   }
 }

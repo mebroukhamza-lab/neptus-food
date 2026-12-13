@@ -18,7 +18,15 @@
       "ml": "ml",
       "piece": "pièce",
       "pack": "paquet"
-    }
+    },
+    "back": "Retour",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "offline": "Hors ligne — vous voyez les dernières données enregistrées. Les modifications reviendront avec la connexion.",
+    "pageError": "Cette page n'a pas pu se charger.",
+    "pageErrorHelp": "Vérifiez votre connexion puis réessayez.",
+    "retry": "Réessayer"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -28,7 +36,10 @@
     "waste": "Pertes",
     "count": "Inventaire",
     "order": "Commander",
-    "home": "Accueil"
+    "home": "Accueil",
+    "recipes": "Recettes",
+    "report": "Rapport",
+    "settings": "Paramètres"
   },
   "auth": {
     "loginTitle": "Connexion",
@@ -49,14 +60,31 @@
     "welcome": "Content de vous revoir 👋",
     "madeIn": "Conçu au Maroc · Français, English, العربية",
     "previewTitle": "Stock du jour",
-    "previewToast": "Commande envoyée sur WhatsApp"
+    "previewToast": "Commande envoyée sur WhatsApp",
+    "forgot": "Mot de passe oublié ?",
+    "forgotTitle": "Réinitialiser le mot de passe",
+    "forgotHelp": "Entrez votre e-mail, nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "sendLink": "Envoyer le lien",
+    "linkSent": "Si un compte existe avec cet e-mail, un lien vient d'être envoyé.",
+    "newPasswordTitle": "Nouveau mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "updatePassword": "Changer le mot de passe",
+    "passwordUpdated": "Mot de passe changé. Vous êtes connecté.",
+    "linkInvalid": "Ce lien est invalide ou a expiré. Demandez un nouveau lien."
   },
   "onboarding": {
     "title": "Bienvenue sur Neptus Food",
     "subtitle": "Commençons par le nom de votre établissement.",
     "businessName": "Nom du café ou du restaurant",
     "create": "Commencer",
-    "placeholder": "ex. Restaurant Atlas"
+    "placeholder": "ex. Restaurant Atlas",
+    "createTitle": "Créer mon établissement",
+    "or": "ou",
+    "joinTitle": "Rejoindre une équipe",
+    "joinHelp": "Votre responsable vous a donné un code d'équipe ?",
+    "code": "Code d'équipe",
+    "join": "Rejoindre",
+    "badCode": "Ce code n'existe pas. Vérifiez-le auprès de votre responsable."
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -105,7 +133,9 @@
     "starterNote": "Vous pourrez modifier ou archiver ces produits ensuite.",
     "inStock": "en stock",
     "of": "sur",
-    "perUnit": "/ {unit}"
+    "perUnit": "/ {unit}",
+    "editTitle": "Modifier le produit",
+    "saveChanges": "Enregistrer les modifications"
   },
   "suppliers": {
     "title": "Fournisseurs",
@@ -114,7 +144,9 @@
     "whatsappHelp": "Format international, ex. 212612345678",
     "add": "Ajouter un fournisseur",
     "empty": "Aucun fournisseur pour le moment.",
-    "help": "Vos fournisseurs et leur numéro WhatsApp pour commander."
+    "help": "Vos fournisseurs et leur numéro WhatsApp pour commander.",
+    "editTitle": "Modifier le fournisseur",
+    "deleteConfirm": "Les produits de ce fournisseur resteront, sans fournisseur."
   },
   "stockIn": {
     "title": "Réception de marchandise",
@@ -167,5 +199,61 @@
     "empty": "Rien à commander. Tout est en stock.",
     "greeting": "Bonjour, ici {business}. Nous souhaitons commander :",
     "thanks": "Merci !"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "help": "Votre établissement et votre équipe.",
+    "business": "Établissement",
+    "businessName": "Nom",
+    "teamTitle": "Équipe",
+    "teamHelp": "Partagez ce code avec votre personnel : ils créent un compte, puis entrent le code pour rejoindre votre établissement.",
+    "code": "Code d'équipe",
+    "regenerate": "Générer un nouveau code",
+    "regenerateHelp": "L'ancien code ne fonctionnera plus.",
+    "members": "Membres",
+    "owner": "Propriétaire",
+    "manager": "Employé",
+    "you": "vous",
+    "remove": "Retirer",
+    "ownerOnly": "Seul le propriétaire peut modifier ces paramètres.",
+    "shareCode": "Envoyer le code sur WhatsApp",
+    "shareText": "Rejoignez {business} sur Neptus Food avec le code d'équipe : {code}",
+    "account": "Mon compte",
+    "changePassword": "Changer mon mot de passe"
+  },
+  "recipes": {
+    "title": "Recettes",
+    "help": "Le coût de revient et la marge de chaque plat ou boisson.",
+    "add": "Nouvelle recette",
+    "name": "Nom du plat ou de la boisson",
+    "sellPrice": "Prix de vente",
+    "ingredients": "Ingrédients (par portion)",
+    "ingredient": "Ingrédient",
+    "qty": "Quantité",
+    "cost": "Coût",
+    "margin": "Marge",
+    "empty": "Aucune recette pour le moment.",
+    "save": "Enregistrer la recette",
+    "noProducts": "Ajoutez d'abord vos produits pour créer des recettes.",
+    "unitHint": "Quantité dans l'unité du produit (ex. 0,12 L de lait).",
+    "lowMargin": "Marge faible",
+    "missingPrice": "Prix d'achat manquant pour un ingrédient."
+  },
+  "report": {
+    "title": "Rapport de la semaine",
+    "help": "Les 7 derniers jours en un coup d'œil.",
+    "period": "Du {from} au {to}",
+    "spent": "Achats",
+    "wasteTotal": "Pertes",
+    "countMissing": "Écarts d'inventaire",
+    "bySupplier": "Achats par fournisseur",
+    "wasteByReason": "Pertes par raison",
+    "topWaste": "Produits les plus perdus",
+    "missingItems": "Manquants à l'inventaire",
+    "none": "Rien sur cette période.",
+    "print": "Imprimer",
+    "share": "Envoyer sur WhatsApp",
+    "shareText": "Rapport {business} — 7 derniers jours\nAchats : {spent}\nPertes : {waste}\nÉcarts d'inventaire : {missing}",
+    "deliveries": "{count, plural, one {# livraison} other {# livraisons}}"
   }
 }

@@ -47,6 +47,11 @@ export default async function LoginPage({
             dir="ltr"
           />
         </div>
+        {!isSignup && (
+          <a className="-mt-2 self-end text-sm font-semibold text-ocean-600 hover:underline" href={`/${locale}/forgot`}>
+            {t("forgot")}
+          </a>
+        )}
         <button className="btn mt-2 w-full" type="submit">{isSignup ? t("signup") : t("login")}</button>
       </form>
 

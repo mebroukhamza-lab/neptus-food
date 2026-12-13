@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Pencil } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/MovementList";
 import { PageHeader } from "@/components/PageHeader";
@@ -54,7 +54,9 @@ export default async function SuppliersPage({
                 <span className="icon-chip size-10 rounded-xl bg-sand-100 font-display font-bold text-ink-700">
                   {s.name.slice(0, 1).toUpperCase()}
                 </span>
-                <span className="flex-1 font-semibold">{s.name}</span>
+                <a href={`/${locale}/suppliers/${s.id}`} className="flex-1 font-semibold hover:text-paprika-600">
+                  {s.name}
+                </a>
                 {s.whatsapp ? (
                   <span className="badge-ok gap-1" dir="ltr">
                     <MessageCircle className="size-3.5" /> +{s.whatsapp}
@@ -62,6 +64,14 @@ export default async function SuppliersPage({
                 ) : (
                   <span className="text-sand-500">—</span>
                 )}
+                <a
+                  href={`/${locale}/suppliers/${s.id}`}
+                  className="rounded-lg p-1.5 text-sand-500 transition hover:bg-ocean-50 hover:text-ocean-600"
+                  title={c("edit")}
+                  aria-label={`${c("edit")}: ${s.name}`}
+                >
+                  <Pencil className="size-4" />
+                </a>
               </li>
             ))}
           </ul>

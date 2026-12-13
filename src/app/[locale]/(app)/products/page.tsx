@@ -1,4 +1,4 @@
-import { Archive, Coffee, Plus, Truck, UtensilsCrossed } from "lucide-react";
+import { Archive, Coffee, Pencil, Plus, Truck, UtensilsCrossed } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
 import { EmptyState } from "@/components/MovementList";
@@ -137,13 +137,27 @@ export default async function ProductsPage({
                 <div className="flex items-start gap-3">
                   <FoodAvatar name={p.name} size="lg" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-display text-lg leading-tight font-bold text-ink-900">{p.name}</p>
+                    <a
+                      href={`/${locale}/products/${p.product_id}`}
+                      className="block truncate font-display text-lg leading-tight font-bold text-ink-900 after:absolute after:inset-0 after:rounded-3xl hover:text-paprika-600"
+                    >
+                      {p.name}
+                    </a>
                     <p className="mt-1 flex items-center gap-1 truncate text-xs text-sand-500">
                       <Truck className="size-3.5 shrink-0" />
                       {p.supplier_id ? supplierName.get(p.supplier_id) : c("noSupplier")}
                     </p>
                   </div>
-                  <form action={archiveProduct} className="opacity-60 transition group-hover:opacity-100">
+                  <span className="relative z-10 flex items-center opacity-60 transition group-hover:opacity-100">
+                    <a
+                      href={`/${locale}/products/${p.product_id}`}
+                      className="rounded-lg p-1.5 text-sand-500 transition hover:bg-ocean-50 hover:text-ocean-600"
+                      title={c("edit")}
+                      aria-label={`${c("edit")}: ${p.name}`}
+                    >
+                      <Pencil className="size-4" />
+                    </a>
+                  <form action={archiveProduct}>
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="product_id" value={p.product_id} />
                     <button
@@ -155,6 +169,7 @@ export default async function ProductsPage({
                       <Archive className="size-4" />
                     </button>
                   </form>
+                  </span>
                 </div>
 
                 <div>

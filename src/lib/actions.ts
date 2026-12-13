@@ -36,6 +36,16 @@ export async function login(form: FormData) {
   redirect(`/${locale}/dashboard`);
 }
 
+/** Turns a Supabase sign-up error into one of the messages the login page knows. */
+function signupErrorKind(code: string | undefined, message: string) {
+  const m = message.toLowerCase();
+  if (code === "user_already_exists" || code === "email_exists" || m.includes("already registered")) return "exists";
+  if (code === "weak_password" || m.includes("password")) return "weak";
+  if (code?.startsWith("over_") || m.includes("rate limit")) return "rate";
+  if (code === "email_address_invalid" || code === "email_address_not_authorized" || m.includes("invalid")) return "email";
+  return "signup";
+}
+
 export async function signup(form: FormData) {
   const locale = localeOf(form);
   const supabase = await createClient();
@@ -43,7 +53,13 @@ export async function signup(form: FormData) {
     email: text(form, "email"),
     password: String(form.get("password") ?? ""),
   });
-  if (error) redirect(`/${locale}/login?mode=signup&error=signup`);
+  if (error) {
+    // Log the real reason on the server (Vercel → Logs), show a clear one to the user
+    console.error("signup failed:", error.code, error.message);
+    redirect(`/${locale}/login?mode=signup&error=${signupErrorKind(error.code, error.message)}`);
+  }
+  // With email confirmation on, an existing email "succeeds" with no identities
+  if (data.user && data.user.identities?.length === 0) redirect(`/${locale}/login?mode=signup&error=exists`);
   // Email confirmation on: no session yet. Off: signed in right away.
   if (!data.session) redirect(`/${locale}/login?info=check-email`);
   redirect(`/${locale}/onboarding`);

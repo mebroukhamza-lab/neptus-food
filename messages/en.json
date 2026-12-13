@@ -52,7 +52,7 @@
     "haveAccount": "Already have an account?",
     "checkEmail": "Account created. Check your email to confirm it, then log in.",
     "invalid": "Wrong email or password.",
-    "signupError": "Could not create the account. Passwords need at least 6 characters.",
+    "signupError": "Couldn't create the account. Try again in a moment.",
     "headline": "Your café or restaurant stock, finally under control.",
     "pitch1": "Know exactly what's running low, every day",
     "pitch2": "Cut losses and waste",
@@ -70,7 +70,11 @@
     "newPassword": "New password",
     "updatePassword": "Change password",
     "passwordUpdated": "Password changed. You're signed in.",
-    "linkInvalid": "This link is invalid or has expired. Ask for a new one."
+    "linkInvalid": "This link is invalid or has expired. Ask for a new one.",
+    "errExists": "An account already exists with this email.",
+    "errWeak": "Password too weak: at least 6 characters (or more, depending on security rules).",
+    "errRate": "Too many sign-ups in a short time. Try again in an hour.",
+    "errEmail": "This email address isn't accepted. Please check it."
   },
   "onboarding": {
     "title": "Welcome to Neptus Food",

@@ -28,6 +28,15 @@ export default async function LoginPage({
 
         {error === "invalid" && <Alert tone="error">{t("invalid")}</Alert>}
         {error === "signup" && <Alert tone="error">{t("signupError")}</Alert>}
+        {error === "exists" && (
+          <Alert tone="error">
+            {t("errExists")}{" "}
+            <a className="underline" href={`/${locale}/login`}>{t("login")}</a>
+          </Alert>
+        )}
+        {error === "weak" && <Alert tone="error">{t("errWeak")}</Alert>}
+        {error === "rate" && <Alert tone="error">{t("errRate")}</Alert>}
+        {error === "email" && <Alert tone="error">{t("errEmail")}</Alert>}
         {info === "check-email" && <Alert tone="ok">{t("checkEmail")}</Alert>}
 
         <div>

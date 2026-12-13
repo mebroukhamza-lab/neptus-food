@@ -52,7 +52,7 @@
     "haveAccount": "Déjà un compte ?",
     "checkEmail": "Compte créé. Vérifiez votre e-mail pour confirmer, puis connectez-vous.",
     "invalid": "E-mail ou mot de passe incorrect.",
-    "signupError": "Impossible de créer le compte. Mot de passe de 6 caractères minimum.",
+    "signupError": "Impossible de créer le compte. Réessayez dans un moment.",
     "headline": "Le stock de votre café ou restaurant, enfin sous contrôle.",
     "pitch1": "Sachez exactement ce qui manque, chaque jour",
     "pitch2": "Réduisez les pertes et le gaspillage",
@@ -70,7 +70,11 @@
     "newPassword": "Nouveau mot de passe",
     "updatePassword": "Changer le mot de passe",
     "passwordUpdated": "Mot de passe changé. Vous êtes connecté.",
-    "linkInvalid": "Ce lien est invalide ou a expiré. Demandez un nouveau lien."
+    "linkInvalid": "Ce lien est invalide ou a expiré. Demandez un nouveau lien.",
+    "errExists": "Un compte existe déjà avec cet e-mail.",
+    "errWeak": "Mot de passe trop faible : au moins 6 caractères (ou plus selon les règles de sécurité).",
+    "errRate": "Trop d'inscriptions en peu de temps. Réessayez dans une heure.",
+    "errEmail": "Cette adresse e-mail n'est pas acceptée. Vérifiez-la."
   },
   "onboarding": {
     "title": "Bienvenue sur Neptus Food",

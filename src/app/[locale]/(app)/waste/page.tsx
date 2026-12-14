@@ -8,6 +8,7 @@ import { getContext, getStock } from "@/lib/context";
 import { fmtQty } from "@/lib/format";
 import { fmtMoney } from "@/lib/format";
 import { SubmitButton } from "@/components/SubmitButton";
+import { productEmoji } from "@/lib/emoji";
 
 const REASONS = ["expired", "spoiled", "broken", "staff", "other"] as const;
 
@@ -71,7 +72,7 @@ export default async function WastePage({
             <option value="" disabled>—</option>
             {stock.map((p) => (
               <option key={p.product_id} value={p.product_id}>
-                {p.name} ({c(`units.${p.unit}`)})
+                {productEmoji(p.name)} {p.name} ({c(`units.${p.unit}`)})
               </option>
             ))}
           </select>

@@ -4,6 +4,7 @@ import type { ProductStock } from "@/lib/context";
 import { saveRecipe } from "@/lib/actions";
 import { RECIPE_LINES, type RecipeWithCost } from "@/lib/recipes";
 import { SubmitButton } from "@/components/SubmitButton";
+import { productEmoji } from "@/lib/emoji";
 
 /** Create or edit a recipe: name, selling price and up to 10 ingredient rows. */
 export async function RecipeForm({
@@ -32,7 +33,7 @@ export async function RecipeForm({
         <option value="">—</option>
         {products.map((p) => (
           <option key={p.product_id} value={p.product_id}>
-            {p.name} ({c(`units.${p.unit}`)})
+            {productEmoji(p.name)} {p.name} ({c(`units.${p.unit}`)})
           </option>
         ))}
       </select>

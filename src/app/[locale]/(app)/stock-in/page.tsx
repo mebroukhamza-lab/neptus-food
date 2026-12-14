@@ -7,6 +7,7 @@ import { recordDelivery } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
 import { fmtQty } from "@/lib/format";
 import { SubmitButton } from "@/components/SubmitButton";
+import { productEmoji } from "@/lib/emoji";
 
 export default async function StockInPage({
   params,
@@ -58,7 +59,7 @@ export default async function StockInPage({
             <option value="" disabled>—</option>
             {stock.map((p) => (
               <option key={p.product_id} value={p.product_id}>
-                {p.name} ({c(`units.${p.unit}`)})
+                {productEmoji(p.name)} {p.name} ({c(`units.${p.unit}`)})
               </option>
             ))}
           </select>

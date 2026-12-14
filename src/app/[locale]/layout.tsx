@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Inter, Manrope, Noto_Color_Emoji } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { OfflineSupport } from "@/components/OfflineSupport";
@@ -30,6 +30,16 @@ const plexMono = IBM_Plex_Mono({
   weight: ["500", "600", "700"],
   variable: "--font-plex-mono",
   display: "swap",
+});
+
+// Emoji: Google's Noto design on every device (instead of each system's own),
+// loaded in small pieces, only for the emoji a page actually shows
+const notoEmoji = Noto_Color_Emoji({
+  subsets: ["emoji"],
+  weight: "400",
+  variable: "--font-noto-emoji",
+  display: "swap",
+  preload: false,
 });
 
 // Arabic: clean, professional companion to Inter
@@ -81,7 +91,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dirFor(locale)}
       data-theme={theme}
-      className={`${inter.variable} ${manrope.variable} ${plexArabic.variable} ${plexMono.variable}`}
+      className={`${inter.variable} ${manrope.variable} ${plexArabic.variable} ${plexMono.variable} ${notoEmoji.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>

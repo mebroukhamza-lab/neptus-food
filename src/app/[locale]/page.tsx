@@ -26,6 +26,8 @@ import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { Reveal } from "@/components/landing/Reveal";
 import { TaglineReveal } from "@/components/landing/TaglineReveal";
+import { HeroVisual } from "@/components/landing/HeroVisual";
+import { TiltCard } from "@/components/landing/TiltCard";
 import { productEmoji } from "@/lib/emoji";
 import { fmtQty } from "@/lib/format";
 import { starterPacks } from "@/lib/starter";
@@ -93,7 +95,37 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { p: cafe[0], stock: 3, min: 10 },
     { p: restaurant[8], stock: 7, min: 10 },
     { p: cafe[1], stock: 4.5, min: 2 },
+    { p: cafe[6], stock: 12, min: 10 },
+    { p: restaurant[0], stock: 1.5, min: 3 },
   ];
+
+  const productRows = (
+    <ul className="flex flex-col gap-2">
+      {preview.map(({ p, stock, min }) => {
+        const low = stock <= min;
+        const pct = Math.min(100, (stock / (min * 2)) * 100);
+        return (
+          <li key={p.en} className="flex items-center gap-3 rounded-xl border border-sand-200 bg-surface p-3">
+            <FoodAvatar name={p[loc]} size="sm" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="body-4 truncate">{p[loc]}</span>
+                <span className={`body-4 shrink-0 ${low ? "text-paprika-600" : "text-mint-700"}`}>
+                  <span dir="ltr">{fmtQty(locale, stock)}</span> {c(`units.${p.unit}`)}
+                </span>
+              </div>
+              <div className="mt-2 h-1 overflow-hidden rounded-full bg-sand-100">
+                <div
+                  className={`h-full origin-left rounded-full rtl:origin-right ${low ? "bg-paprika-500" : "bg-mint-600"}`}
+                  style={{ transform: `scaleX(${pct / 100})` }}
+                />
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   const problems = [1, 2, 3].map((n) => ({ pain: t(`pain${n}`), fix: t(`fix${n}`) }));
   const benefits = [
@@ -136,7 +168,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   );
 
   return (
-    <div className="landing min-h-screen">
+    <div className="landing min-h-screen overflow-x-clip">
       <a
         href="#main"
         className="button-sm sr-only z-[60] rounded-lg bg-ink-900 px-3 py-2 text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
@@ -159,7 +191,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <main id="main">
         {/* Hero */}
-        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 pt-32 pb-20 lg:grid-cols-[1.1fr_1fr] lg:pt-40 lg:pb-24">
+        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-32 pb-20 lg:grid-cols-[1fr_1fr] lg:pt-40 lg:pb-24">
           <div className="flex flex-col items-start gap-6">
             <p className="caption-1 rounded-full border border-sand-200 bg-surface px-3 py-1 text-ink-800">{t("eyebrow")}</p>
             <h1 className="lp-hero-title heading-3 sm:heading-2 max-w-[680px]">
@@ -172,46 +204,42 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
 
-          {/* App preview */}
-          <figure className="relative mx-auto w-full max-w-sm" aria-label={t("previewAlt")}>
-            <div className="rounded-3xl border border-sand-200 bg-cream p-3 shadow-[0_32px_64px_-32px_rgb(13_29_66/0.35)]">
-              <div className="rounded-xl bg-navy p-4 text-white">
-                <p className="caption-4 text-white/60">{t("previewHello")}</p>
-                <p className="heading-6">Café Atlas</p>
-                <p className="body-4 mt-3 flex items-center gap-2 rounded-lg bg-paprika-500 px-3 py-2">
-                  <BellRinging size={16} weight="bold" aria-hidden /> {t("previewLow")}
+          {/* App preview: 3D phone once WebGL is ready, flat card before that */}
+          <HeroVisual
+            label={t("previewAlt")}
+            rtl={locale === "ar"}
+            screen={{
+              hello: t("previewHello"),
+              place: "Café Atlas",
+              rtl: locale === "ar",
+              rows: preview.map(({ p, stock, min }) => ({
+                emoji: productEmoji(p[loc]),
+                name: p[loc],
+                qty: `${fmtQty(locale, stock)} ${c(`units.${p.unit}`)}`,
+                low: stock <= min,
+                pct: Math.min(100, (stock / (min * 2)) * 100),
+              })),
+            }}
+            alert={t("previewLow")}
+            badge={t("previewOrder")}
+            fallback={
+              <div className="relative w-full max-w-sm">
+                <div className="rounded-3xl border border-sand-200 bg-cream p-3 shadow-[0_32px_64px_-32px_rgb(13_29_66/0.35)]">
+                  <div className="rounded-xl bg-navy p-4 text-white">
+                    <p className="caption-4 text-white/60">{t("previewHello")}</p>
+                    <p className="heading-6">Café Atlas</p>
+                    <p className="body-4 mt-3 flex items-center gap-2 rounded-lg bg-paprika-500 px-3 py-2">
+                      <BellRinging size={16} weight="bold" aria-hidden /> {t("previewLow")}
+                    </p>
+                  </div>
+                  <div className="mt-3">{productRows}</div>
+                </div>
+                <p className="body-4 absolute -end-2 -bottom-6 flex items-center gap-2 rounded-xl bg-[#1f8f4e] px-3 py-2 text-white shadow-lg sm:-end-8">
+                  <WhatsappLogo size={20} weight="fill" aria-hidden /> {t("previewOrder")}
                 </p>
               </div>
-              <ul className="mt-3 flex flex-col gap-2">
-                {preview.map(({ p, stock, min }) => {
-                  const low = stock <= min;
-                  const pct = Math.min(100, (stock / (min * 2)) * 100);
-                  return (
-                    <li key={p.en} className="flex items-center gap-3 rounded-xl border border-sand-200 bg-surface p-3">
-                      <FoodAvatar name={p[loc]} size="sm" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="body-4 truncate">{p[loc]}</span>
-                          <span className={`body-4 shrink-0 ${low ? "text-paprika-600" : "text-mint-700"}`}>
-                            <span dir="ltr">{fmtQty(locale, stock)}</span> {c(`units.${p.unit}`)}
-                          </span>
-                        </div>
-                        <div className="mt-2 h-1 overflow-hidden rounded-full bg-sand-100">
-                          <div
-                            className={`h-full origin-left rounded-full rtl:origin-right ${low ? "bg-paprika-500" : "bg-mint-600"}`}
-                            style={{ transform: `scaleX(${pct / 100})` }}
-                          />
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <p className="body-4 absolute -end-2 -bottom-6 flex items-center gap-2 rounded-xl bg-[#1f8f4e] px-3 py-2 text-white shadow-lg sm:-end-8">
-              <WhatsappLogo size={20} weight="fill" aria-hidden /> {t("previewOrder")}
-            </p>
-          </figure>
+            }
+          />
         </section>
 
         {/* Problem to solution */}
@@ -259,18 +287,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Reveal>
               <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-6">
                 {benefits.map(({ icon: Icon, title, text }, i) => (
-                  <li
-                    key={title}
-                    className={`rounded-2xl border border-sand-200 bg-surface p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
-                      i < 2 ? "md:col-span-3" : "md:col-span-2"
-                    }`}
-                  >
+                  <TiltCard key={title} className={`rounded-2xl border border-sand-200 bg-surface p-6 ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
                     <span className="flex size-10 items-center justify-center rounded-lg bg-paprika-50 text-paprika-600">
                       <Icon size={22} aria-hidden />
                     </span>
                     <h3 className="title-2 mt-4 text-ink-900">{title}</h3>
                     <p className="body-6 mt-2 text-sand-500">{text}</p>
-                  </li>
+                  </TiltCard>
                 ))}
               </ul>
               <ul className="mt-6 flex flex-wrap justify-center gap-2">

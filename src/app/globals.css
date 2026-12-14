@@ -613,4 +613,18 @@ html[lang="ar"] .landing [class*="heading-"] {
     transform: none;
   }
 }
+
+  /* 3D tilt cards: weighted transform, content lifted in depth */
+  .lp-tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 500ms var(--ease-out-soft);
+    will-change: transform;
+  }
+  .lp-tilt > * {
+    transform: translateZ(24px);
+  }
+  .lp-tilt > p {
+    transform: translateZ(12px);
+  }
 }

@@ -434,3 +434,183 @@ html[lang="ar"] .font-display {
   background: var(--cat);
 }
 
+
+/* ===========================================================================
+ * Landing page (public home): its own fixed light palette and type system.
+ * Manrope only (IBM Plex Sans Arabic for Arabic script, Noto for emoji).
+ * =========================================================================== */
+.landing {
+  --color-cream: #faf6ef;
+  --color-surface: #ffffff;
+  --color-navy: #0d1d42;
+  --color-ink-900: #0d1d42;
+  --color-ink-800: #142a5c;
+  --color-ink-700: #1d3a7a;
+  --color-sand-100: #f3ece0;
+  --color-sand-200: #e9dfcf;
+  --color-sand-500: #7d6f5a;
+  --color-paprika-50: #fff3ee;
+  --color-paprika-100: #ffe2d6;
+  --color-paprika-500: #e8592c;
+  --color-paprika-600: #c4441b;
+  --color-mint-50: #eaf8f1;
+  --color-mint-600: #179063;
+  --color-mint-700: #0f7550;
+  --color-saffron-100: #fff1d1;
+  --color-saffron-600: #a87208;
+  --color-ocean-50: #eef4ff;
+  --color-ocean-600: #2a5fc9;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+  background: var(--color-cream);
+  color: var(--color-ink-900);
+  font-family: var(--font-manrope), var(--font-plex-arabic), var(--font-noto-emoji), system-ui, sans-serif;
+}
+html[lang="ar"] .landing {
+  font-family: var(--font-plex-arabic), var(--font-manrope), var(--font-noto-emoji), system-ui, sans-serif;
+}
+.landing h1,
+.landing h2,
+.landing h3 {
+  text-wrap: balance;
+}
+.landing p,
+.landing li {
+  text-wrap: pretty;
+}
+
+/* Named text styles (sizes from the Tailwind scale) */
+@utility heading-1 { font-size: var(--text-6xl); line-height: var(--text-6xl--line-height); font-weight: 600; letter-spacing: -0.03em; }
+@utility heading-2 { font-size: var(--text-5xl); line-height: var(--text-5xl--line-height); font-weight: 600; letter-spacing: -0.025em; }
+@utility heading-3 { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); font-weight: 600; letter-spacing: -0.02em; }
+@utility heading-4 { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-weight: 600; letter-spacing: -0.02em; }
+@utility heading-5 { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); font-weight: 600; }
+@utility heading-6 { font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: 600; }
+@utility title-1 { font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: 500; }
+@utility title-2 { font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: 500; }
+@utility title-3 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 500; }
+@utility title-4 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+@utility body-1 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 600; }
+@utility body-3 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 400; }
+@utility body-4 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 600; }
+@utility body-6 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 400; }
+@utility button-md { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 600; }
+@utility button-sm { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 600; }
+@utility caption-1 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+@utility caption-3 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 600; }
+@utility caption-4 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 500; }
+html[lang="ar"] .landing [class*="heading-"] {
+  letter-spacing: 0;
+}
+
+@layer components {
+/* Hero heading: left to right ink gradient on the text only */
+.lp-hero-title {
+  background: linear-gradient(to right, #000000, #666666);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons: 8px by 12px, full state set, weighted motion */
+.lp-btn,
+.lp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition:
+    background-color 300ms var(--ease-out-soft),
+    transform 500ms var(--ease-out-soft);
+}
+.lp-btn {
+  background: var(--color-paprika-500);
+  color: #ffffff;
+}
+.lp-btn:hover {
+  background: var(--color-paprika-600);
+  transform: translateY(-1px);
+}
+.lp-btn-ghost {
+  color: var(--color-ink-900);
+}
+.lp-btn-ghost:hover {
+  background: var(--color-sand-100);
+}
+.lp-btn:active,
+.lp-btn-ghost:active {
+  transform: translateY(1px) scale(0.98);
+}
+.lp-btn:focus-visible,
+.lp-btn-ghost:focus-visible,
+.landing a:focus-visible,
+.landing summary:focus-visible {
+  outline: 2px solid var(--color-paprika-500);
+  outline-offset: 3px;
+}
+.lp-btn-dark {
+  background: #ffffff;
+  color: #131209;
+}
+.lp-btn-dark:hover {
+  background: #f3ece0;
+}
+
+/* Scroll reveal: rise 32px and fade in, once */
+.lp-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    transform 700ms var(--ease-out-soft);
+}
+.lp-reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tagline reveal: each word goes from muted to full ink */
+.lp-word {
+  opacity: 0.3;
+  transition: opacity 500ms var(--ease-out-soft);
+}
+.lp-word[data-on] {
+  opacity: 1;
+}
+
+/* Mobile menu: links rise 24px and fade in, one after another */
+.lp-menu-link {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 500ms var(--ease-out-soft),
+    transform 500ms var(--ease-out-soft);
+}
+[data-open] .lp-menu-link {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-reveal,
+  .lp-menu-link {
+    transform: none;
+    transition: opacity 300ms linear;
+  }
+  .lp-word {
+    opacity: 1;
+    transition: none;
+  }
+  .lp-btn,
+  .lp-btn-ghost {
+    transition: background-color 300ms;
+  }
+  .lp-btn:hover,
+  .lp-btn:active,
+  .lp-btn-ghost:active {
+    transform: none;
+  }
+}
+}

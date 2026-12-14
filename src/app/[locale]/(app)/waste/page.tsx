@@ -6,7 +6,6 @@ import { SaveStamp } from "@/components/SaveStamp";
 import { recordWaste } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
 import { fmtQty } from "@/lib/format";
-import { productEmoji } from "@/lib/emoji";
 import { fmtMoney } from "@/lib/format";
 import { SubmitButton } from "@/components/SubmitButton";
 
@@ -72,7 +71,7 @@ export default async function WastePage({
             <option value="" disabled>—</option>
             {stock.map((p) => (
               <option key={p.product_id} value={p.product_id}>
-                {productEmoji(p.name)} {p.name} ({c(`units.${p.unit}`)})
+                {p.name} ({c(`units.${p.unit}`)})
               </option>
             ))}
           </select>

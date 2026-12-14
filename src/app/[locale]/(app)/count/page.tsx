@@ -1,7 +1,6 @@
 import { ClipboardCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
-import { FoodPattern } from "@/components/FoodPattern";
 import { PageHeader } from "@/components/PageHeader";
 import { Notice } from "@/components/Notice";
 import { saveCount } from "@/lib/actions";
@@ -51,7 +50,6 @@ export default async function CountPage({
             missingValue > 0 ? "bg-navy text-white" : "bg-mint-50 text-ink-900"
           }`}
         >
-          {missingValue > 0 && <FoodPattern className="text-white/[0.05]" rows={2} cols={8} />}
           <div className="relative flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className={`text-sm font-semibold ${missingValue > 0 ? "text-white/60" : "text-mint-700"}`}>
@@ -63,7 +61,7 @@ export default async function CountPage({
                   <span className="text-saffron-400" dir="ltr">{fmtMoney(locale, missingValue, c("currency"))}</span>
                 </p>
               ) : (
-                result.length === 0 && <p className="mt-1 font-display text-2xl font-bold">👨‍🍳 {t("noDiff")}</p>
+                result.length === 0 && <p className="mt-1 font-display text-2xl font-bold">{t("noDiff")}</p>
               )}
             </div>
           </div>

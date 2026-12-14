@@ -1,7 +1,6 @@
 import { LogOut, Store } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { FoodPattern } from "@/components/FoodPattern";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { type NavItem, NavLinks } from "@/components/NavLinks";
@@ -58,7 +57,6 @@ export default async function AppLayout({
     <div className="min-h-screen lg:flex" data-accent={isAccent(ctx.accent) ? ctx.accent : "paprika"}>
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden print:!hidden h-screen w-72 shrink-0 overflow-hidden bg-navy lg:block">
-        <FoodPattern className="text-white/[0.045]" rows={9} cols={3} />
         <div className="pointer-events-none absolute -bottom-24 -start-24 size-72 rounded-full bg-accent-500/20 blur-3xl" />
         <div className="relative flex h-full flex-col p-5">
         <div className="px-2 pt-1 pb-5">

@@ -1,4 +1,4 @@
-import { MessageCircle, Pencil } from "lucide-react";
+import { MessageCircle, Pencil, Truck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/MovementList";
 import { PageHeader } from "@/components/PageHeader";
@@ -47,7 +47,7 @@ export default async function SuppliersPage({
 
       <section className="card">
         {(suppliers ?? []).length === 0 ? (
-          <EmptyState text={t("empty")} hint={t("emptyHint")} emoji={["🚚", "📦", "📞"]} />
+          <EmptyState text={t("empty")} hint={t("emptyHint")} icon={Truck} />
         ) : (
           <ul className="divide-y divide-sand-100">
             {(suppliers ?? []).map((s) => (

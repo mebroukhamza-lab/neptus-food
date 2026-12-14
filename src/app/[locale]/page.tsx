@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { CircleHelp as CircleHelpIcon, Coffee as CoffeeIcon, CookingPot as CookingPotIcon, Milk as MilkIcon, Trash2 as Trash2Icon } from "lucide-react";
 import { FoodAvatar } from "@/components/FoodAvatar";
 import { FoodPattern } from "@/components/FoodPattern";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -82,9 +83,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { icon: WifiOff, text: t("extra4") },
   ];
   const pains = [
-    { emoji: "🗑️", text: t("pain1") },
-    { emoji: "🥛", text: t("pain2") },
-    { emoji: "❓", text: t("pain3") },
+    { icon: Trash2Icon, text: t("pain1") },
+    { icon: MilkIcon, text: t("pain2") },
+    { icon: CircleHelpIcon, text: t("pain3") },
   ];
   const steps = [
     { title: t("step1Title"), text: t("step1Text") },
@@ -206,9 +207,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="mt-3 text-lg text-sand-500">{t("painSubtitle")}</p>
         </div>
         <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {pains.map(({ emoji, text }) => (
+          {pains.map(({ icon: PainIcon, text }) => (
             <li key={text} className="flex items-start gap-4 rounded-3xl bg-surface p-6 shadow-soft ring-1 ring-sand-200/70">
-              <span className="text-3xl" aria-hidden>{emoji}</span>
+              <PainIcon className="size-7 text-paprika-500" strokeWidth={1.8} aria-hidden />
               <p className="font-medium text-ink-800">{text}</p>
             </li>
           ))}
@@ -251,12 +252,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
           {[
-            { label: t("starterCafe"), emoji: "☕", items: cafe },
-            { label: t("starterResto"), emoji: "🍲", items: restaurant },
-          ].map(({ label, emoji, items }) => (
+            { label: t("starterCafe"), icon: CoffeeIcon, items: cafe },
+            { label: t("starterResto"), icon: CookingPotIcon, items: restaurant },
+          ].map(({ label, icon: StarterIcon, items }) => (
             <div key={label} className="rounded-3xl bg-surface p-6 shadow-soft ring-1 ring-sand-200/70">
               <h3 className="flex items-center gap-2 font-display text-2xl font-bold">
-                <span aria-hidden>{emoji}</span> {label}
+                <StarterIcon className="size-6 text-accent-500" strokeWidth={2} aria-hidden /> {label}
               </h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {items.slice(0, 12).map((p) => (

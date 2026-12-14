@@ -1,6 +1,7 @@
 import { AlertTriangle, Pencil, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
+import { ChefHat } from "lucide-react";
 import { EmptyState } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
@@ -39,7 +40,7 @@ export default async function RecipesPage({
 
       {products.length === 0 ? (
         <div className="card flex flex-col items-center gap-4 py-12 text-center">
-          <span className="text-4xl" aria-hidden>👨‍🍳</span>
+          <ChefHat className="size-8 text-sand-500" strokeWidth={1.8} aria-hidden />
           <p className="font-semibold">{t("noProducts")}</p>
           <a className="btn" href={`/${locale}/products`}>{c("add")}</a>
         </div>
@@ -60,7 +61,7 @@ export default async function RecipesPage({
       {recipes.length === 0 ? (
         products.length > 0 && (
           <section className="card">
-            <EmptyState text={t("empty")} hint={t("emptyHint")} emoji={["🍳", "🥗", "🍰"]} />
+            <EmptyState text={t("empty")} hint={t("emptyHint")} icon={ChefHat} />
           </section>
         )
       ) : (

@@ -1,4 +1,4 @@
-import { MessageCircle, Truck } from "lucide-react";
+import { CircleCheck, MessageCircle, Truck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
 import { PageHeader } from "@/components/PageHeader";
@@ -37,7 +37,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
 
       {low.length === 0 && (
         <div className="card flex flex-col items-center gap-3 py-12 text-center">
-          <span className="text-5xl" aria-hidden>👨‍🍳</span>
+          <CircleCheck className="size-9 text-mint-700" strokeWidth={1.8} aria-hidden />
           <p className="font-display text-xl font-bold text-mint-700">{t("empty")}</p>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { Archive, Coffee, Pencil, Plus, Truck, UtensilsCrossed } from "lucide-react";
+import { Archive, Coffee, Package, Pencil, Plus, Truck, UtensilsCrossed } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
 import { StockJar } from "@/components/StockJar";
@@ -103,10 +103,10 @@ export default async function ProductsPage({
           <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
             {(
               [
-                { pack: "cafe", icon: Coffee, title: t("starterCafe"), help: t("starterCafeHelp"), emoji: "☕ 🥛 🍊", tone: "bg-saffron-400 text-ink-900" },
-                { pack: "restaurant", icon: UtensilsCrossed, title: t("starterResto"), help: t("starterRestoHelp"), emoji: "🍗 🍅 🍚", tone: "bg-paprika-500 text-white" },
+                { pack: "cafe", icon: Coffee, title: t("starterCafe"), help: t("starterCafeHelp"), tone: "bg-saffron-400 text-ink-900" },
+                { pack: "restaurant", icon: UtensilsCrossed, title: t("starterResto"), help: t("starterRestoHelp"), tone: "bg-paprika-500 text-white" },
               ] as const
-            ).map(({ pack, icon: Icon, title, help, emoji, tone }) => (
+            ).map(({ pack, icon: Icon, title, help, tone }) => (
               <form key={pack} action={addStarterProducts} className="flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-soft">
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="pack" value={pack} />
@@ -118,7 +118,6 @@ export default async function ProductsPage({
                     <p className="font-bold text-ink-900">{title}</p>
                     <p className="text-sm text-sand-500">{help}</p>
                   </div>
-                  <span className="hidden text-2xl tracking-widest sm:block" aria-hidden>{emoji}</span>
                 </div>
                 <SubmitButton className="btn w-full py-2.5 text-sm">
                   <Plus className="size-4" strokeWidth={2.6} /> {c("add")}
@@ -131,7 +130,7 @@ export default async function ProductsPage({
 
       {stock.length === 0 ? (
         <section className="card">
-          <EmptyState text={t("empty")} hint={t("emptyHint")} emoji={["🥛", "🍅", "🥖"]} />
+          <EmptyState text={t("empty")} hint={t("emptyHint")} icon={Package} />
         </section>
       ) : (
         <>

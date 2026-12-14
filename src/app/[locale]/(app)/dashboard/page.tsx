@@ -1,7 +1,6 @@
 import { ArrowRight, CircleCheck, ClipboardCheck, Coins, Package, PackagePlus, ShoppingBasket, Trash2 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
-import { FoodPattern } from "@/components/FoodPattern";
 import { EmptyState, MovementList } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
 import { WasteChart } from "@/components/WasteChart";
@@ -103,7 +102,6 @@ export default async function DashboardPage({
       <Notice ok={pw} okText={authT("passwordUpdated")} errorText="" />
       {/* Hero */}
       <section className="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-white md:p-8">
-        <FoodPattern className="text-white/[0.06]" rows={3} cols={9} />
         <div className="pointer-events-none absolute -end-20 -top-24 size-80 rounded-full bg-paprika-500/35 blur-3xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -214,7 +212,7 @@ export default async function DashboardPage({
 
       {stock.length === 0 ? (
         <div className="card flex flex-col items-center gap-4 py-14 text-center">
-          <span className="flex gap-2 text-4xl" aria-hidden>🥛 🍅 ☕ 🍗</span>
+          <Package className="size-9 text-sand-500" strokeWidth={1.8} aria-hidden />
           <p className="font-display text-xl font-bold">{t("getStarted")}</p>
           <a className="btn" href={`/${locale}/products`}>{c("add")}</a>
         </div>
@@ -231,7 +229,7 @@ export default async function DashboardPage({
             </div>
             {low.length === 0 ? (
               <div className="flex flex-col items-center gap-2 rounded-2xl bg-mint-50 py-10 text-center">
-                <span className="text-4xl" aria-hidden>👨‍🍳</span>
+                <CircleCheck className="size-8 text-mint-700" strokeWidth={1.8} aria-hidden />
                 <p className="font-semibold text-mint-700">{t("allGood")}</p>
               </div>
             ) : (
@@ -268,7 +266,7 @@ export default async function DashboardPage({
           <section className="card lg:col-span-2">
             <h2 className="mb-1 font-display text-xl font-bold">{t("recent")}</h2>
             {(recent ?? []).length === 0 ? (
-              <EmptyState text={t("noMovements")} hint={t("noMovementsHint")} emoji={["📦", "🧾", "🥕"]} action={{ href: `/${locale}/stock-in`, label: t("firstDelivery") }} />
+              <EmptyState text={t("noMovements")} hint={t("noMovementsHint")} icon={PackagePlus} action={{ href: `/${locale}/stock-in`, label: t("firstDelivery") }} />
             ) : (
               <MovementList
                 locale={locale}

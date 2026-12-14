@@ -2,7 +2,6 @@ import { Save } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ProductStock } from "@/lib/context";
 import { saveRecipe } from "@/lib/actions";
-import { productEmoji } from "@/lib/emoji";
 import { RECIPE_LINES, type RecipeWithCost } from "@/lib/recipes";
 import { SubmitButton } from "@/components/SubmitButton";
 
@@ -33,7 +32,7 @@ export async function RecipeForm({
         <option value="">—</option>
         {products.map((p) => (
           <option key={p.product_id} value={p.product_id}>
-            {productEmoji(p.name)} {p.name} ({c(`units.${p.unit}`)})
+            {p.name} ({c(`units.${p.unit}`)})
           </option>
         ))}
       </select>

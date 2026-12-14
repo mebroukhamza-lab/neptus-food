@@ -1,11 +1,12 @@
 "use client";
 
+import { Check, Minus } from "lucide-react";
 import { useEffect } from "react";
 
 /**
- * Rubber stamp shown after a delivery or a loss is saved ("+10 kg ✓ Oranges"),
- * with a short vibration on phones. It removes its details from the address,
- * so refreshing the page doesn't stamp again.
+ * Confirmation slip shown after a delivery or a loss is saved
+ * ("Received · +10 kg · Oranges"), with a short vibration on phones.
+ * It removes its details from the address, so refreshing doesn't show it again.
  */
 export function SaveStamp({
   kind,
@@ -20,7 +21,7 @@ export function SaveStamp({
 }) {
   useEffect(() => {
     try {
-      navigator.vibrate?.(kind === "in" ? 40 : [30, 60, 30]);
+      navigator.vibrate?.(kind === "in" ? 30 : [20, 50, 20]);
     } catch {
       // vibration is optional
     }
@@ -30,13 +31,21 @@ export function SaveStamp({
     window.history.replaceState(window.history.state, "", url);
   }, [kind]);
 
+  const Icon = kind === "in" ? Check : Minus;
   return (
     <div role="status" className={`stamp ${kind === "in" ? "stamp-in" : "stamp-waste"}`}>
-      <span className="text-[0.7rem] tracking-[0.25em]">{title}</span>
-      <span className="text-3xl leading-tight tracking-tight" dir="ltr">
-        {amount}
+      <span className="stamp-icon">
+        <Icon className="size-4" strokeWidth={3} />
       </span>
-      <span className="max-w-[60vw] truncate font-sans text-sm tracking-normal normal-case">{product}</span>
+      <span className="flex min-w-0 flex-col">
+        <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-sand-500 uppercase">{title}</span>
+        <span className="flex min-w-0 items-baseline gap-2">
+          <span className="num text-lg font-bold" dir="ltr">
+            {amount}
+          </span>
+          <span className="truncate text-sm font-semibold text-ink-900">{product}</span>
+        </span>
+      </span>
     </div>
   );
 }

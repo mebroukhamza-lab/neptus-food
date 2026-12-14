@@ -26,7 +26,9 @@
     "offline": "Offline — you're seeing the last saved data. Changes will be possible when you're back online.",
     "pageError": "This page couldn't load.",
     "pageErrorHelp": "Check your connection, then try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "stampIn": "Received",
+    "stampWaste": "Loss noted"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -111,7 +113,13 @@
     "evening": "Good evening",
     "lowBanner": "{count, plural, one {# product to order} other {# products to order}}",
     "okBanner": "Everything is in stock. Have a great service!",
-    "health": "Stock health"
+    "health": "Stock health",
+    "noMovementsHint": "Record your first delivery: stock updates by itself.",
+    "firstDelivery": "Record a delivery",
+    "wasteChart": "Losses, last 7 days",
+    "wasteChartHelp": "Value of products thrown away, day by day.",
+    "wasteChartEmpty": "No losses this week 👏",
+    "today": "Today"
   },
   "movement": {
     "in": "Delivery",
@@ -141,7 +149,20 @@
     "of": "of",
     "perUnit": "/ {unit}",
     "editTitle": "Edit product",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "categories": "Shelves",
+    "allCategories": "All",
+    "cat": {
+      "produce": "Fruit & veg",
+      "dairy": "Dairy",
+      "bakery": "Bakery",
+      "protein": "Meat & fish",
+      "drinks": "Drinks",
+      "grocery": "Pantry",
+      "supplies": "Supplies",
+      "other": "Other"
+    },
+    "emptyHint": "Add your first product with the form above, or start from a ready-made list."
   },
   "suppliers": {
     "title": "Suppliers",
@@ -152,7 +173,8 @@
     "empty": "No suppliers yet.",
     "help": "Your suppliers and their WhatsApp numbers for ordering.",
     "editTitle": "Edit supplier",
-    "deleteConfirm": "This supplier's products will stay, without a supplier."
+    "deleteConfirm": "This supplier's products will stay, without a supplier.",
+    "emptyHint": "Add a supplier with their WhatsApp number to send them orders in one tap."
   },
   "stockIn": {
     "title": "Delivery received",
@@ -204,7 +226,11 @@
     "noSupplierGroup": "No supplier",
     "empty": "Nothing to order. Everything is in stock.",
     "greeting": "Hello, this is {business}. We would like to order:",
-    "thanks": "Thank you!"
+    "thanks": "Thank you!",
+    "ticketTitle": "Purchase order",
+    "ticketFor": "For",
+    "inStockNow": "In stock:",
+    "ticketItems": "Items"
   },
   "settings": {
     "title": "Settings",
@@ -264,7 +290,8 @@
     "noProducts": "Add your products first to create recipes.",
     "unitHint": "Quantity in the product's unit (e.g. 0.12 L of milk).",
     "lowMargin": "Low margin",
-    "missingPrice": "An ingredient has no purchase price."
+    "missingPrice": "An ingredient has no purchase price.",
+    "emptyHint": "Describe a dish and its ingredients to see its exact cost and your margin."
   },
   "report": {
     "title": "Weekly report",
@@ -281,7 +308,10 @@
     "print": "Print",
     "share": "Send on WhatsApp",
     "shareText": "{business} report — last 7 days\nPurchases: {spent}\nWaste: {waste}\nStock count differences: {missing}",
-    "deliveries": "{count, plural, one {# delivery} other {# deliveries}}"
+    "deliveries": "{count, plural, one {# delivery} other {# deliveries}}",
+    "ticketTitle": "Weekly summary",
+    "ticketLost": "Money lost",
+    "ticketFooter": "Thank you, have a good week"
   },
   "setup": {
     "title": "Database update needed",

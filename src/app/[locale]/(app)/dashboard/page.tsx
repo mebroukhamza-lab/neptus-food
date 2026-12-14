@@ -4,6 +4,7 @@ import { FoodAvatar } from "@/components/FoodAvatar";
 import { FoodPattern } from "@/components/FoodPattern";
 import { EmptyState, MovementList } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
+import { WasteChart } from "@/components/WasteChart";
 import { getContext, getStock, isLow } from "@/lib/context";
 import { fmtMoney, fmtQty, numberLocale } from "@/lib/format";
 
@@ -34,7 +35,7 @@ export default async function DashboardPage({
   const [{ data: waste }, { data: recent }] = await Promise.all([
     ctx.supabase
       .from("stock_movements")
-      .select("qty, products(unit_cost)")
+      .select("qty, created_at, products(unit_cost)")
       .eq("business_id", ctx.businessId)
       .eq("type", "waste")
       .gte("created_at", weekAgo),
@@ -50,6 +51,29 @@ export default async function DashboardPage({
     const cost = Number((w.products as unknown as { unit_cost: number } | null)?.unit_cost ?? 0);
     return sum + -Number(w.qty) * cost;
   }, 0);
+
+  // Losses per day for the chart: today and the 6 days before, in Moroccan time
+  const dayKey = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(d); // YYYY-MM-DD
+  const wasteByDay = new Map<string, number>();
+  for (const w of waste ?? []) {
+    const cost = Number((w.products as unknown as { unit_cost: number } | null)?.unit_cost ?? 0);
+    const k = dayKey(new Date(w.created_at as string));
+    wasteByDay.set(k, (wasteByDay.get(k) ?? 0) + -Number(w.qty) * cost);
+  }
+  const fmtDay = (d: Date, o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(numberLocale(locale), { ...o, timeZone: TZ }).format(d);
+  const chartDays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(Date.now() - (6 - i) * 24 * 3600 * 1000);
+    const value = wasteByDay.get(dayKey(d)) ?? 0;
+    return {
+      key: dayKey(d),
+      short: fmtDay(d, { weekday: "short" }),
+      long: fmtDay(d, { weekday: "long", day: "numeric", month: "long" }),
+      value,
+      valueLabel: fmtMoney(locale, value, c("currency")),
+      isToday: i === 6,
+    };
+  });
 
   const now = new Date();
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: TZ }).format(now));
@@ -122,7 +146,7 @@ export default async function DashboardPage({
               background: `conic-gradient(var(--color-mint-600) ${health * 3.6}deg, var(--color-paprika-100) 0deg)`,
             }}
           >
-            <span className="grid size-14 place-items-center rounded-full bg-surface font-display text-lg font-bold" dir="ltr">
+            <span className="num grid size-14 place-items-center rounded-full bg-surface text-lg font-bold" dir="ltr">
               {health}%
             </span>
           </div>
@@ -139,7 +163,7 @@ export default async function DashboardPage({
               <Icon className="size-5" strokeWidth={2.4} />
             </span>
             <div>
-              <p className="font-display text-xl font-bold whitespace-nowrap sm:text-2xl md:text-[1.7rem]" dir="ltr">
+              <p className="num text-xl font-bold whitespace-nowrap sm:text-2xl md:text-[1.6rem]" dir="ltr">
                 {value}
               </p>
               <p className="mt-0.5 text-sm font-medium text-sand-500">{label}</p>
@@ -147,6 +171,30 @@ export default async function DashboardPage({
           </div>
         ))}
       </div>
+
+      {/* Losses, last 7 days */}
+      {stock.length > 0 && (
+        <section className="card">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="font-display text-xl font-bold">{t("wasteChart")}</h2>
+              <p className="text-sm text-sand-500">{t("wasteChartHelp")}</p>
+            </div>
+            <a href={`/${locale}/waste`} className="text-end">
+              <span className="num block text-2xl font-bold text-paprika-600" dir="ltr">
+                {fmtMoney(locale, wasteValue, c("currency"))}
+              </span>
+              <span className="text-xs font-medium text-sand-500">{t("wasteWeek")}</span>
+            </a>
+          </div>
+          <WasteChart
+            days={chartDays}
+            caption={t("wasteChart")}
+            todayLabel={t("today")}
+            emptyLabel={t("wasteChartEmpty")}
+          />
+        </section>
+      )}
 
       {/* Quick actions */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -220,7 +268,7 @@ export default async function DashboardPage({
           <section className="card lg:col-span-2">
             <h2 className="mb-1 font-display text-xl font-bold">{t("recent")}</h2>
             {(recent ?? []).length === 0 ? (
-              <EmptyState text={t("noMovements")} />
+              <EmptyState text={t("noMovements")} hint={t("noMovementsHint")} emoji={["📦", "🧾", "🥕"]} action={{ href: `/${locale}/stock-in`, label: t("firstDelivery") }} />
             ) : (
               <MovementList
                 locale={locale}

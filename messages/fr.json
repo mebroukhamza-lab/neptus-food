@@ -26,7 +26,9 @@
     "offline": "Hors ligne — vous voyez les dernières données enregistrées. Les modifications reviendront avec la connexion.",
     "pageError": "Cette page n'a pas pu se charger.",
     "pageErrorHelp": "Vérifiez votre connexion puis réessayez.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "stampIn": "Reçu",
+    "stampWaste": "Perte notée"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -111,7 +113,13 @@
     "evening": "Bonsoir",
     "lowBanner": "{count, plural, one {# produit à commander} other {# produits à commander}}",
     "okBanner": "Tout est en stock. Bon service !",
-    "health": "Santé du stock"
+    "health": "Santé du stock",
+    "noMovementsHint": "Enregistrez votre première livraison : le stock se met à jour tout seul.",
+    "firstDelivery": "Enregistrer une livraison",
+    "wasteChart": "Pertes des 7 derniers jours",
+    "wasteChartHelp": "Valeur des produits jetés, jour par jour.",
+    "wasteChartEmpty": "Aucune perte cette semaine 👏",
+    "today": "Auj."
   },
   "movement": {
     "in": "Réception",
@@ -141,7 +149,20 @@
     "of": "sur",
     "perUnit": "/ {unit}",
     "editTitle": "Modifier le produit",
-    "saveChanges": "Enregistrer les modifications"
+    "saveChanges": "Enregistrer les modifications",
+    "categories": "Rayons",
+    "allCategories": "Tout",
+    "cat": {
+      "produce": "Fruits et légumes",
+      "dairy": "Crèmerie",
+      "bakery": "Boulangerie",
+      "protein": "Viandes et poissons",
+      "drinks": "Boissons",
+      "grocery": "Épicerie",
+      "supplies": "Fournitures",
+      "other": "Autres"
+    },
+    "emptyHint": "Ajoutez votre premier produit avec le formulaire ci-dessus, ou partez d'une liste toute prête."
   },
   "suppliers": {
     "title": "Fournisseurs",
@@ -152,7 +173,8 @@
     "empty": "Aucun fournisseur pour le moment.",
     "help": "Vos fournisseurs et leur numéro WhatsApp pour commander.",
     "editTitle": "Modifier le fournisseur",
-    "deleteConfirm": "Les produits de ce fournisseur resteront, sans fournisseur."
+    "deleteConfirm": "Les produits de ce fournisseur resteront, sans fournisseur.",
+    "emptyHint": "Ajoutez un fournisseur avec son numéro WhatsApp pour lui envoyer vos commandes en un geste."
   },
   "stockIn": {
     "title": "Réception de marchandise",
@@ -204,7 +226,11 @@
     "noSupplierGroup": "Sans fournisseur",
     "empty": "Rien à commander. Tout est en stock.",
     "greeting": "Bonjour, ici {business}. Nous souhaitons commander :",
-    "thanks": "Merci !"
+    "thanks": "Merci !",
+    "ticketTitle": "Bon de commande",
+    "ticketFor": "Pour",
+    "inStockNow": "En stock :",
+    "ticketItems": "Articles"
   },
   "settings": {
     "title": "Paramètres",
@@ -264,7 +290,8 @@
     "noProducts": "Ajoutez d'abord vos produits pour créer des recettes.",
     "unitHint": "Quantité dans l'unité du produit (ex. 0,12 L de lait).",
     "lowMargin": "Marge faible",
-    "missingPrice": "Prix d'achat manquant pour un ingrédient."
+    "missingPrice": "Prix d'achat manquant pour un ingrédient.",
+    "emptyHint": "Décrivez un plat avec ses ingrédients pour connaître son coût exact et votre marge."
   },
   "report": {
     "title": "Rapport de la semaine",
@@ -281,7 +308,10 @@
     "print": "Imprimer",
     "share": "Envoyer sur WhatsApp",
     "shareText": "Rapport {business} — 7 derniers jours\nAchats : {spent}\nPertes : {waste}\nÉcarts d'inventaire : {missing}",
-    "deliveries": "{count, plural, one {# livraison} other {# livraisons}}"
+    "deliveries": "{count, plural, one {# livraison} other {# livraisons}}",
+    "ticketTitle": "Bilan de la semaine",
+    "ticketLost": "Argent perdu",
+    "ticketFooter": "Merci et bonne semaine"
   },
   "setup": {
     "title": "Mise à jour de la base de données nécessaire",

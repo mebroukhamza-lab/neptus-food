@@ -47,7 +47,7 @@ export default async function SuppliersPage({
 
       <section className="card">
         {(suppliers ?? []).length === 0 ? (
-          <EmptyState text={t("empty")} />
+          <EmptyState text={t("empty")} hint={t("emptyHint")} emoji={["🚚", "📦", "📞"]} />
         ) : (
           <ul className="divide-y divide-sand-100">
             {(suppliers ?? []).map((s) => (

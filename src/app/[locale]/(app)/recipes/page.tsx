@@ -60,7 +60,7 @@ export default async function RecipesPage({
       {recipes.length === 0 ? (
         products.length > 0 && (
           <section className="card">
-            <EmptyState text={t("empty")} />
+            <EmptyState text={t("empty")} hint={t("emptyHint")} emoji={["🍳", "🥗", "🍰"]} />
           </section>
         )
       ) : (

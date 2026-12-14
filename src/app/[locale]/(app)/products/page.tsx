@@ -1,6 +1,8 @@
 import { Archive, Coffee, Pencil, Plus, Truck, UtensilsCrossed } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
+import { StockJar } from "@/components/StockJar";
+import { CATEGORIES, type Category, productCategory } from "@/lib/emoji";
 import { EmptyState } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
@@ -22,10 +24,10 @@ export default async function ProductsPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ ok?: string; error?: string }>;
+  searchParams: Promise<{ ok?: string; error?: string; cat?: string }>;
 }) {
   const { locale } = await params;
-  const { ok, error } = await searchParams;
+  const { ok, error, cat } = await searchParams;
   const ctx = await getContext(locale);
   const t = await getTranslations({ locale, namespace: "products" });
   const c = await getTranslations({ locale, namespace: "common" });
@@ -37,6 +39,13 @@ export default async function ProductsPage({
   const supplierName = new Map((suppliers ?? []).map((s) => [s.id as string, s.name as string]));
   // Low items first, then by name
   const sorted = [...stock].sort((a, b) => Number(isLow(b)) - Number(isLow(a)) || a.name.localeCompare(b.name));
+
+  // Category filter: only the shelves this business actually has
+  const counts = new Map<Category, number>();
+  for (const p of stock) counts.set(productCategory(p.name), (counts.get(productCategory(p.name)) ?? 0) + 1);
+  const shelves = CATEGORIES.filter((k) => counts.has(k));
+  const active = (CATEGORIES as readonly string[]).includes(cat ?? "") ? (cat as Category) : null;
+  const shown = active ? sorted.filter((p) => productCategory(p.name) === active) : sorted;
 
   return (
     <div className="flex flex-col gap-6">
@@ -122,12 +131,39 @@ export default async function ProductsPage({
 
       {stock.length === 0 ? (
         <section className="card">
-          <EmptyState text={t("empty")} />
+          <EmptyState text={t("empty")} hint={t("emptyHint")} emoji={["🥛", "🍅", "🥖"]} />
         </section>
       ) : (
+        <>
+        {shelves.length > 1 && (
+          <nav className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={t("categories")}>
+            <a
+              href={`/${locale}/products`}
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                active ? "bg-surface text-ink-800 ring-1 ring-sand-200 hover:bg-sand-100" : "bg-ink-900 text-cream"
+              }`}
+            >
+              {t("allCategories")} <span className="num opacity-60">{stock.length}</span>
+            </a>
+            {shelves.map((k) => (
+              <a
+                key={k}
+                href={`/${locale}/products?cat=${k}`}
+                aria-current={active === k ? "true" : undefined}
+                className={`cat-${k} flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                  active === k ? "cat-dot text-white" : "cat-tint cat-text hover:brightness-95"
+                }`}
+              >
+                {active !== k && <span className="cat-dot size-2 rounded-full" />}
+                {t(`cat.${k}`)} <span className="num opacity-70">{counts.get(k)}</span>
+              </a>
+            ))}
+          </nav>
+        )}
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {sorted.map((p) => {
+          {shown.map((p) => {
             const low = isLow(p);
+            const category = productCategory(p.name);
             return (
               <li
                 key={p.product_id}
@@ -144,9 +180,14 @@ export default async function ProductsPage({
                     >
                       {p.name}
                     </a>
-                    <p className="mt-1 flex items-center gap-1 truncate text-xs text-sand-500">
+                    <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-sand-500">
+                      <span className={`cat-${category} cat-text flex shrink-0 items-center gap-1 font-semibold`}>
+                        <span className="cat-dot size-1.5 rounded-full" />
+                        {t(`cat.${category}`)}
+                      </span>
+                      <span aria-hidden>·</span>
                       <Truck className="size-3.5 shrink-0" />
-                      {p.supplier_id ? supplierName.get(p.supplier_id) : c("noSupplier")}
+                      <span className="truncate">{p.supplier_id ? supplierName.get(p.supplier_id) : c("noSupplier")}</span>
                     </p>
                   </div>
                   <span className="relative z-10 flex items-center opacity-60 transition group-hover:opacity-100">
@@ -172,41 +213,40 @@ export default async function ProductsPage({
                   </span>
                 </div>
 
-                <div>
-                  <div className="flex items-end justify-between gap-2">
-                    <p className={`font-display text-3xl leading-none font-bold ${low ? "text-paprika-600" : "text-ink-900"}`}>
-                      <span dir="ltr">{fmtQty(locale, p.stock)}</span>{" "}
-                      <span className="font-sans text-sm font-semibold text-sand-500">{c(`units.${p.unit}`)}</span>
+                <div className="flex items-end gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-2">
+                      {low ? (
+                        <span className="badge-low">{t("low")}</span>
+                      ) : (
+                        <span className="badge-ok">✓ {t("inStock")}</span>
+                      )}
+                    </div>
+                    <p className={`text-3xl leading-none font-bold ${low ? "text-paprika-600" : "text-ink-900"}`}>
+                      <span className="num" dir="ltr">{fmtQty(locale, p.stock)}</span>{" "}
+                      <span className="text-sm font-semibold text-sand-500">{c(`units.${p.unit}`)}</span>
                     </p>
-                    {low ? (
-                      <span className="badge-low">{t("low")}</span>
-                    ) : (
-                      <span className="badge-ok">✓ {t("inStock")}</span>
-                    )}
+                    <div className="mt-2 flex flex-wrap justify-between gap-x-3 text-xs text-sand-500">
+                      <span>
+                        {t("minLevel")}: <span className="num" dir="ltr">{fmtQty(locale, p.min_level)}</span>
+                      </span>
+                      <span className="num" dir="ltr">
+                        {fmtMoney(locale, p.unit_cost, c("currency"))} {t("perUnit", { unit: c(`units.${p.unit}`) })}
+                      </span>
+                    </div>
                   </div>
-                  <div className="relative mt-3 h-2 rounded-full bg-sand-100">
-                    <div
-                      className={`h-full rounded-full ${
-                        low ? "bg-gradient-to-r from-paprika-500 to-saffron-400 rtl:bg-gradient-to-l" : "bg-mint-600"
-                      }`}
-                      style={{ width: `${Math.max(gauge(p), 3)}%` }}
-                    />
-                    {/* minimum marker */}
-                    {p.min_level > 0 && <span className="absolute inset-y-[-3px] start-1/2 w-0.5 rounded bg-ink-900/25" />}
-                  </div>
-                  <div className="mt-2 flex justify-between text-xs text-sand-500">
-                    <span>
-                      {t("minLevel")}: <span dir="ltr">{fmtQty(locale, p.min_level)}</span>
-                    </span>
-                    <span dir="ltr">
-                      {fmtMoney(locale, p.unit_cost, c("currency"))} {t("perUnit", { unit: c(`units.${p.unit}`) })}
-                    </span>
-                  </div>
+                  <StockJar
+                    fill={Math.max(gauge(p), 4)}
+                    low={low}
+                    showMin={p.min_level > 0}
+                    label={`${fmtQty(locale, p.stock)} / ${fmtQty(locale, p.min_level)}`}
+                  />
                 </div>
               </li>
             );
           })}
         </ul>
+        </>
       )}
     </div>
   );

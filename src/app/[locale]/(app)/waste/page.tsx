@@ -2,8 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/PageHeader";
 import { MovementList } from "@/components/MovementList";
 import { Notice } from "@/components/Notice";
+import { SaveStamp } from "@/components/SaveStamp";
 import { recordWaste } from "@/lib/actions";
 import { getContext, getStock } from "@/lib/context";
+import { fmtQty } from "@/lib/format";
 import { productEmoji } from "@/lib/emoji";
 import { fmtMoney } from "@/lib/format";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -15,10 +17,10 @@ export default async function WastePage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ ok?: string; error?: string }>;
+  searchParams: Promise<{ ok?: string; error?: string; p?: string; q?: string }>;
 }) {
   const { locale } = await params;
-  const { ok, error } = await searchParams;
+  const { ok, error, p: savedId, q: savedQty } = await searchParams;
   const ctx = await getContext(locale);
   const t = await getTranslations({ locale, namespace: "waste" });
   const c = await getTranslations({ locale, namespace: "common" });
@@ -45,10 +47,22 @@ export default async function WastePage({
   }));
   const weekValue = rows.reduce((s, r) => s + -r.qty * Number(r.product?.unit_cost ?? 0), 0);
 
+  // Product just saved, for the stamp
+  const saved = ok && savedId && Number(savedQty) > 0 ? stock.find((s) => s.product_id === savedId) : undefined;
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader section="waste" title={t("title")} subtitle={t("help")} />
-      <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
+      {saved ? (
+        <SaveStamp
+          kind="waste"
+          title={c("stampWaste")}
+          amount={`−${fmtQty(locale, Number(savedQty))} ${c(`units.${saved.unit}`)}`}
+          product={saved.name}
+        />
+      ) : (
+        <Notice ok={ok} error={error} okText={c("saved")} errorText={c("error")} />
+      )}
 
       <form action={recordWaste} className="card grid grid-cols-1 gap-3 md:grid-cols-4 md:items-end">
         <input type="hidden" name="locale" value={locale} />

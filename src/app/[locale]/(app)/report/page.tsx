@@ -116,19 +116,38 @@ export default async function ReportPage({ params }: { params: Promise<{ locale:
         }
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {totals.map(({ label, value, sub, icon: Icon, tone }) => (
-          <div key={label} className="card flex items-center gap-4">
-            <span className={`icon-chip ${tone}`}>
-              <Icon className="size-5" strokeWidth={2.4} />
-            </span>
-            <div>
-              <p className="text-sm font-medium text-sand-500">{label}</p>
-              <p className="font-display text-2xl font-bold whitespace-nowrap" dir="ltr">{value}</p>
-              {sub && <p className="text-xs text-sand-500">{sub}</p>}
-            </div>
-          </div>
-        ))}
+      {/* The week's totals as a till receipt */}
+      <div className="ticket mx-auto w-full max-w-xl px-5 pt-5 pb-6">
+        <div className="flex flex-col items-center gap-1 text-center">
+          <p className="ticket-head">{t("ticketTitle")}</p>
+          <p className="font-display text-lg font-bold">{ctx.businessName}</p>
+          <p className="num text-xs text-sand-500">{t("period", { from: day(from), to: day(to) })}</p>
+        </div>
+        <div className="ticket-rule my-4" />
+        <ul className="flex flex-col gap-3">
+          {totals.map(({ label, value, sub, icon: Icon, tone }) => (
+            <li key={label} className="flex items-end gap-2">
+              <span className={`icon-chip size-9 rounded-xl ${tone}`}>
+                <Icon className="size-4" strokeWidth={2.4} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold">{label}</span>
+                {sub && <span className="block text-xs text-sand-500">{sub}</span>}
+              </span>
+              <span className="leader" aria-hidden />
+              <span className="num shrink-0 text-lg font-bold whitespace-nowrap" dir="ltr">{value}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="ticket-rule my-4" />
+        <p className="flex items-end gap-2">
+          <span className="font-display text-lg font-bold">{t("ticketLost")}</span>
+          <span className="leader" aria-hidden />
+          <span className="num shrink-0 text-2xl font-bold text-paprika-600 whitespace-nowrap" dir="ltr">
+            {money(wasteTotal + missingTotal)}
+          </span>
+        </p>
+        <p className="ticket-head mt-5 text-center">{t("ticketFooter")}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -144,7 +163,7 @@ export default async function ReportPage({ params }: { params: Promise<{ locale:
                   <li key={id || "none"}>
                     <div className="flex justify-between gap-2 text-sm">
                       <span className="font-semibold">{id ? supplierName.get(id) : c("noSupplier")}</span>
-                      <span className="font-bold" dir="ltr">{money(v)}</span>
+                      <span className="num font-bold" dir="ltr">{money(v)}</span>
                     </div>
                     <div className="mt-1.5 h-2 rounded-full bg-sand-100">
                       <div className="h-full rounded-full bg-ocean-500" style={{ width: `${(v / maxSupplier) * 100}%` }} />
@@ -169,7 +188,7 @@ export default async function ReportPage({ params }: { params: Promise<{ locale:
                       <span className="font-semibold">
                         {(REASONS as readonly string[]).includes(reason) ? w(`reasons.${reason}`) : reason}
                       </span>
-                      <span className="font-bold text-paprika-600" dir="ltr">{money(v)}</span>
+                      <span className="num font-bold text-paprika-600" dir="ltr">{money(v)}</span>
                     </div>
                     <div className="mt-1.5 h-2 rounded-full bg-sand-100">
                       <div className="h-full rounded-full bg-paprika-500" style={{ width: `${(v / maxReason) * 100}%` }} />
@@ -198,9 +217,9 @@ export default async function ReportPage({ params }: { params: Promise<{ locale:
                       <FoodAvatar name={name} size="sm" />
                       <span className="min-w-0 flex-1 truncate font-semibold">{name}</span>
                       <span className="text-sm text-sand-500">
-                        <span dir="ltr">{fmtQty(locale, v.qty)}</span> {c(`units.${v.unit}`)}
+                        <span className="num" dir="ltr">{fmtQty(locale, v.qty)}</span> {c(`units.${v.unit}`)}
                       </span>
-                      <span className={`w-28 text-end font-bold ${tone}`} dir="ltr">{money(v.value)}</span>
+                      <span className={`num w-28 text-end font-bold ${tone}`} dir="ltr">{money(v.value)}</span>
                     </li>
                   ))}
               </ul>

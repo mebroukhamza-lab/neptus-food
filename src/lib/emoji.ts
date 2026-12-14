@@ -2,66 +2,69 @@
 // Matching is by word start, so "eau" matches "Eau minérale" but not "Gâteau".
 // Only emoji up to Emoji 12 (2019): newer ones (🫒 🫓 🫑 🫗) show as empty boxes on Windows 10.
 
-const RULES: [string[], string][] = [
-  [["pomme de terre", "pommes de terre", "potato", "بطاطس", "بطاطا"], "🥔"],
-  [["lait", "milk", "حليب"], "🥛"],
-  [["café", "cafe", "coffee", "expresso", "قهوة"], "☕"],
-  [["thé", "the vert", "tea", "أتاي", "اتاي", "شاي"], "🍵"],
-  [["menthe", "mint", "نعناع"], "🌿"],
-  [["coriandre", "persil", "parsley", "coriander", "قزبر", "معدنوس"], "🌿"],
-  [["sucre", "sugar", "سكر"], "🍬"],
-  [["orange", "برتقال", "لتشين"], "🍊"],
-  [["citron", "lemon", "lime", "حامض", "ليمون"], "🍋"],
-  [["msemen", "mssemen", "baghrir", "مسمن", "بغرير", "harcha", "حرشة"], "🥞"],
-  [["croissant"], "🥐"],
-  [["pain", "bread", "baguette", "خبز", "كوميرا"], "🥖"],
-  [["œuf", "oeuf", "egg", "بيض"], "🥚"],
-  [["beurre", "butter", "زبدة"], "🧈"],
-  [["fromage", "cheese", "جبن", "فرماج"], "🧀"],
-  [["miel", "honey", "عسل"], "🍯"],
-  [["olive", "زيتون", "زيت الزيتون"], "🌿"],
-  [["huile", "oil", "زيت"], "🧴"],
-  [["confiture", "jam", "fraise", "strawberr", "مربى", "فراولة"], "🍓"],
-  [["chocolat", "cocoa", "cacao", "nutella", "شوكولا", "كاكاو"], "🍫"],
-  [["jus", "juice", "عصير"], "🧃"],
-  [["eau", "water", "ماء", "ما"], "💧"],
-  [["soda", "coca", "drink", "boisson", "مشروبات", "مشروب", "كوكا"], "🥤"],
-  [["gobelet", "cup", "أكواب", "كؤوس"], "🥤"],
-  [["poulet", "chicken", "دجاج", "فروج"], "🍗"],
-  [["viande", "meat", "beef", "bœuf", "boeuf", "kefta", "lamb", "agneau", "لحم", "كفتة"], "🥩"],
-  [["poisson", "fish", "sardine", "thon", "tuna", "سمك", "سردين", "طون"], "🐟"],
-  [["crevette", "shrimp", "قمرون"], "🍤"],
-  [["riz", "rice", "أرز", "روز"], "🍚"],
-  [["pâtes", "pates", "pasta", "spaghetti", "معكرونة", "شعرية"], "🍝"],
-  [["farine", "flour", "semoule", "دقيق", "طحين", "سميدة"], "🌾"],
-  [["tomate", "tomato", "طماطم", "مطيشة"], "🍅"],
-  [["oignon", "onion", "بصل"], "🧅"],
-  [["ail", "garlic", "ثوم"], "🧄"],
-  [["poivron", "pepper", "فلفل", "felfla"], "🌶️"],
-  [["piment", "chili", "harissa", "هريسة"], "🌶️"],
-  [["épice", "epice", "spice", "cumin", "paprika", "توابل", "كمون", "تحميرة"], "🌶️"],
-  [["salade", "lettuce", "laitue", "خس", "شلاضة"], "🥬"],
-  [["carotte", "carrot", "جزر", "خيزو"], "🥕"],
-  [["concombre", "cucumber", "خيار"], "🥒"],
-  [["aubergine", "eggplant", "باذنجان", "دنجال"], "🍆"],
-  [["avocat", "avocado", "أفوكا", "افوكا"], "🥑"],
-  [["banane", "banana", "موز", "بنان"], "🍌"],
-  [["pomme", "apple", "تفاح", "تفاح"], "🍎"],
-  [["raisin", "grape", "عنب"], "🍇"],
-  [["pastèque", "melon", "دلاح", "بطيخ"], "🍉"],
-  [["amande", "almond", "noix", "nut", "لوز", "جوز", "كركاع"], "🥜"],
-  [["datte", "date", "تمر"], "🌴"],
-  [["yaourt", "yogurt", "raib", "رايب", "ياغورت", "زبادي"], "🥛"],
-  [["crème", "creme", "cream", "كريمة"], "🍦"],
-  [["glace", "ice cream", "gelato", "مثلجات", "لاكلاص"], "🍨"],
-  [["gâteau", "gateau", "cake", "كعكة", "حلوى", "حلويات"], "🍰"],
-  [["pizza", "بيتزا"], "🍕"],
-  [["burger", "hamburger", "برغر"], "🍔"],
-  [["frite", "fries", "فريت"], "🍟"],
-  [["sel", "salt", "ملح"], "🧂"],
-  [["boîte", "boite", "box", "emballage", "علب", "علبة"], "🥡"],
-  [["serviette", "napkin", "منديل", "كلينكس"], "🧻"],
-  [["gaz", "gas", "بوطة", "غاز"], "🔥"],
+export const CATEGORIES = ["produce", "dairy", "bakery", "protein", "drinks", "grocery", "supplies", "other"] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+const RULES: [string[], string, Category][] = [
+  [["pomme de terre", "pommes de terre", "potato", "بطاطس", "بطاطا"], "🥔", "produce"],
+  [["lait", "milk", "حليب"], "🥛", "dairy"],
+  [["café", "cafe", "coffee", "expresso", "قهوة"], "☕", "drinks"],
+  [["thé", "the vert", "tea", "أتاي", "اتاي", "شاي"], "🍵", "drinks"],
+  [["menthe", "mint", "نعناع"], "🌿", "produce"],
+  [["coriandre", "persil", "parsley", "coriander", "قزبر", "معدنوس"], "🌿", "produce"],
+  [["sucre", "sugar", "سكر"], "🍬", "grocery"],
+  [["orange", "برتقال", "لتشين"], "🍊", "produce"],
+  [["citron", "lemon", "lime", "حامض", "ليمون"], "🍋", "produce"],
+  [["msemen", "mssemen", "baghrir", "مسمن", "بغرير", "harcha", "حرشة"], "🥞", "bakery"],
+  [["croissant"], "🥐", "bakery"],
+  [["pain", "bread", "baguette", "خبز", "كوميرا"], "🥖", "bakery"],
+  [["œuf", "oeuf", "egg", "بيض"], "🥚", "dairy"],
+  [["beurre", "butter", "زبدة"], "🧈", "dairy"],
+  [["fromage", "cheese", "جبن", "فرماج"], "🧀", "dairy"],
+  [["miel", "honey", "عسل"], "🍯", "grocery"],
+  [["olive", "زيتون", "زيت الزيتون"], "🌿", "grocery"],
+  [["huile", "oil", "زيت"], "🧴", "grocery"],
+  [["confiture", "jam", "fraise", "strawberr", "مربى", "فراولة"], "🍓", "grocery"],
+  [["chocolat", "cocoa", "cacao", "nutella", "شوكولا", "كاكاو"], "🍫", "grocery"],
+  [["jus", "juice", "عصير"], "🧃", "drinks"],
+  [["eau", "water", "ماء", "ما"], "💧", "drinks"],
+  [["soda", "coca", "drink", "boisson", "مشروبات", "مشروب", "كوكا"], "🥤", "drinks"],
+  [["gobelet", "cup", "أكواب", "كؤوس"], "🥤", "supplies"],
+  [["poulet", "chicken", "دجاج", "فروج"], "🍗", "protein"],
+  [["viande", "meat", "beef", "bœuf", "boeuf", "kefta", "lamb", "agneau", "لحم", "كفتة"], "🥩", "protein"],
+  [["poisson", "fish", "sardine", "thon", "tuna", "سمك", "سردين", "طون"], "🐟", "protein"],
+  [["crevette", "shrimp", "قمرون"], "🍤", "protein"],
+  [["riz", "rice", "أرز", "روز"], "🍚", "grocery"],
+  [["pâtes", "pates", "pasta", "spaghetti", "معكرونة", "شعرية"], "🍝", "grocery"],
+  [["farine", "flour", "semoule", "دقيق", "طحين", "سميدة"], "🌾", "bakery"],
+  [["tomate", "tomato", "طماطم", "مطيشة"], "🍅", "produce"],
+  [["oignon", "onion", "بصل"], "🧅", "produce"],
+  [["ail", "garlic", "ثوم"], "🧄", "produce"],
+  [["poivron", "pepper", "فلفل", "felfla"], "🌶️", "produce"],
+  [["piment", "chili", "harissa", "هريسة"], "🌶️", "produce"],
+  [["épice", "epice", "spice", "cumin", "paprika", "توابل", "كمون", "تحميرة"], "🌶️", "produce"],
+  [["salade", "lettuce", "laitue", "خس", "شلاضة"], "🥬", "produce"],
+  [["carotte", "carrot", "جزر", "خيزو"], "🥕", "produce"],
+  [["concombre", "cucumber", "خيار"], "🥒", "produce"],
+  [["aubergine", "eggplant", "باذنجان", "دنجال"], "🍆", "produce"],
+  [["avocat", "avocado", "أفوكا", "افوكا"], "🥑", "produce"],
+  [["banane", "banana", "موز", "بنان"], "🍌", "produce"],
+  [["pomme", "apple", "تفاح", "تفاح"], "🍎", "produce"],
+  [["raisin", "grape", "عنب"], "🍇", "produce"],
+  [["pastèque", "melon", "دلاح", "بطيخ"], "🍉", "produce"],
+  [["amande", "almond", "noix", "nut", "لوز", "جوز", "كركاع"], "🥜", "grocery"],
+  [["datte", "date", "تمر"], "🌴", "grocery"],
+  [["yaourt", "yogurt", "raib", "رايب", "ياغورت", "زبادي"], "🥛", "dairy"],
+  [["crème", "creme", "cream", "كريمة"], "🍦", "dairy"],
+  [["glace", "ice cream", "gelato", "مثلجات", "لاكلاص"], "🍨", "dairy"],
+  [["gâteau", "gateau", "cake", "كعكة", "حلوى", "حلويات"], "🍰", "bakery"],
+  [["pizza", "بيتزا"], "🍕", "bakery"],
+  [["burger", "hamburger", "برغر"], "🍔", "protein"],
+  [["frite", "fries", "فريت"], "🍟", "produce"],
+  [["sel", "salt", "ملح"], "🧂", "grocery"],
+  [["boîte", "boite", "box", "emballage", "علب", "علبة"], "🥡", "supplies"],
+  [["serviette", "napkin", "منديل", "كلينكس"], "🧻", "supplies"],
+  [["gaz", "gas", "بوطة", "غاز"], "🔥", "supplies"],
 ];
 
 function words(s: string) {
@@ -73,25 +76,26 @@ function words(s: string) {
     .map((w) => (w.startsWith("ال") && w.length > 3 ? w.slice(2) : w)); // Arabic "al-"
 }
 
-export function productEmoji(name: string): string {
+function match(name: string): { emoji: string; category: Category } {
   const lower = name.toLowerCase().normalize("NFC");
   const ws = words(name);
-  for (const [keys, emoji] of RULES) {
+  for (const [keys, emoji, category] of RULES) {
     for (const key of keys) {
       if (key.includes(" ")) {
-        if (lower.includes(key)) return emoji;
+        if (lower.includes(key)) return { emoji, category };
       } else if (ws.some((w) => w.startsWith(key) && (key.length > 2 || w === key))) {
-        return emoji;
+        return { emoji, category };
       }
     }
   }
-  return "🍽️";
+  return { emoji: "🍽️", category: "other" };
 }
 
-/** Soft background behind the emoji, varied by name so lists look lively. */
-const TINTS = ["bg-paprika-50", "bg-saffron-100", "bg-mint-50", "bg-ocean-50", "bg-sand-100"];
-export function emojiTint(name: string) {
-  let h = 0;
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return TINTS[h % TINTS.length];
+export function productEmoji(name: string): string {
+  return match(name).emoji;
+}
+
+/** Shelf the product belongs to (dairy, bakery...), guessed from its name. */
+export function productCategory(name: string): Category {
+  return match(name).category;
 }

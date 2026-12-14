@@ -177,7 +177,7 @@ export async function recordDelivery(form: FormData) {
       .eq("business_id", ctx.businessId);
   }
 
-  redirect(`/${locale}/stock-in?${error ? "error=1" : "ok=1"}`);
+  redirect(`/${locale}/stock-in?${error ? "error=1" : `ok=1&p=${productId}&q=${qty}`}`);
 }
 
 export async function recordWaste(form: FormData) {
@@ -196,7 +196,7 @@ export async function recordWaste(form: FormData) {
     qty: -qty,
     reason: (WASTE_REASONS as readonly string[]).includes(reason) ? reason : "other",
   });
-  redirect(`/${locale}/waste?${error ? "error=1" : "ok=1"}`);
+  redirect(`/${locale}/waste?${error ? "error=1" : `ok=1&p=${productId}&q=${qty}`}`);
 }
 
 export async function saveCount(form: FormData) {

@@ -53,6 +53,7 @@
 
   --font-sans: var(--font-inter), var(--font-plex-arabic), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-manrope), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", monospace;
 
   --shadow-soft: 0 1px 2px rgb(13 29 66 / 0.04), 0 4px 16px rgb(13 29 66 / 0.06);
   --shadow-lift: 0 2px 4px rgb(13 29 66 / 0.06), 0 12px 32px rgb(13 29 66 / 0.10);
@@ -279,4 +280,181 @@ html[lang="ar"] .font-display {
 .bg-spice {
   background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
   background-size: 18px 18px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Till numbers: quantities, prices and codes in monospace digits that line up
+ * --------------------------------------------------------------------------- */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.03em;
+}
+
+/* ---------------------------------------------------------------------------
+ * Paper ticket (orders, report): off-white receipt with torn zigzag edges.
+ * The paper stays light in dark mode, like a real receipt on a dark counter,
+ * so the colors used on it are reset to their light values.
+ * --------------------------------------------------------------------------- */
+.ticket {
+  --paper: #fffdf6;
+  --color-ink-900: #0d1d42;
+  --color-ink-800: #142a5c;
+  --color-ink-700: #1d3a7a;
+  --color-sand-100: #f3ece0;
+  --color-sand-200: #e9dfcf;
+  --color-sand-500: #85765f;
+  --color-surface: #fffdf6;
+  --color-mint-50: #eaf8f1;
+  --color-mint-700: #0f7550;
+  --color-paprika-100: #ffe2d6;
+  --color-paprika-600: #d14a20;
+  --color-paprika-700: #ad3b18;
+  --color-saffron-600: #a87208;
+  position: relative;
+  margin-block: 10px;
+  background: var(--paper);
+  color: var(--color-ink-900);
+  filter: drop-shadow(0 8px 14px rgb(13 29 66 / 0.13));
+}
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 10px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 14px 10px repeat-x,
+    linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0 / 14px 10px repeat-x;
+}
+.ticket::after {
+  bottom: -10px;
+}
+.ticket::before {
+  top: -10px;
+  transform: scaleY(-1);
+}
+.ticket-rule {
+  border-top: 2px dashed rgb(13 29 66 / 0.18);
+}
+.ticket-head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sand-500);
+}
+/* Dotted line between an item and its quantity */
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 2px dotted rgb(13 29 66 / 0.22);
+  transform: translateY(-0.3em);
+}
+
+/* ---------------------------------------------------------------------------
+ * Save stamp: a rubber stamp that thumps onto the screen, then fades.
+ * --------------------------------------------------------------------------- */
+.stamp {
+  position: fixed;
+  top: 24%;
+  left: 50%;
+  z-index: 60;
+  translate: -50% 0;
+  rotate: -7deg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.7rem 1.3rem 0.6rem;
+  border: 5px double currentColor;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+  box-shadow: 0 10px 30px -12px rgb(13 29 66 / 0.35);
+  animation:
+    stamp-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25) both,
+    stamp-out 0.45s ease-in 2.3s forwards;
+}
+.stamp-in {
+  color: var(--color-mint-700);
+}
+.stamp-waste {
+  color: var(--color-paprika-600);
+}
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -16deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.94;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: -7deg;
+  }
+}
+@keyframes stamp-out {
+  to {
+    opacity: 0;
+    translate: -50% -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation:
+      fade-in 0.2s both,
+      stamp-out 0.3s ease-in 2.3s forwards;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Product categories: one color each, mixed into soft tints that also work
+ * in dark mode (mixed with the surface color, which flips).
+ * --------------------------------------------------------------------------- */
+.cat-dairy { --cat: #3a74e0; }
+.cat-bakery { --cat: #c98a0c; }
+.cat-produce { --cat: #179063; }
+.cat-protein { --cat: #d14a20; }
+.cat-drinks { --cat: #0e8c80; }
+.cat-grocery { --cat: #8b3a84; }
+.cat-supplies { --cat: #6b7a99; }
+.cat-other { --cat: #9a8b74; }
+.cat-tint {
+  background: color-mix(in srgb, var(--cat) 15%, var(--color-surface));
+}
+.cat-text {
+  color: color-mix(in srgb, var(--cat) 78%, var(--color-ink-900));
+}
+.cat-dot {
+  background: var(--cat);
+}
+
+/* Empty pages: the foods on the plate bob gently */
+.float {
+  animation: float 3.2s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    translate: 0 -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
 }

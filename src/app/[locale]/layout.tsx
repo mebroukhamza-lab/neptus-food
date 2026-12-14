@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { IBM_Plex_Sans_Arabic, Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Inter, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { OfflineSupport } from "@/components/OfflineSupport";
@@ -21,6 +21,14 @@ const inter = Inter({
 const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+// Quantities, prices and codes: monospace digits that line up like a till display
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -73,7 +81,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dirFor(locale)}
       data-theme={theme}
-      className={`${inter.variable} ${manrope.variable} ${plexArabic.variable}`}
+      className={`${inter.variable} ${manrope.variable} ${plexArabic.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>

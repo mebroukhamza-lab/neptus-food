@@ -117,7 +117,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <LanguageSwitcher current={locale} tone="light" />
             </span>
             {isIn ? (
-              <a href={appHref} className="rounded-xl bg-paprika-500 px-4 py-2 text-sm font-bold text-white hover:bg-paprika-600">
+              <a href={appHref} className="btn px-4 py-2 text-sm [--key-h:3px]">
                 {t("openApp")}
               </a>
             ) : (

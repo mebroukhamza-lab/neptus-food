@@ -93,7 +93,7 @@ export default async function DashboardPage({
             (low.length > 0 ? (
               <a
                 href={`/${locale}/order`}
-                className="group inline-flex items-center gap-3 self-start rounded-2xl bg-paprika-500 py-2.5 ps-3 pe-4 font-bold shadow-[0_10px_30px_-10px_rgb(232_89_44/0.9)] transition hover:bg-paprika-600 md:self-auto"
+                className="btn group gap-3 self-start bg-paprika-500 py-2.5 ps-3 pe-4 [--key:color-mix(in_srgb,var(--color-paprika-500)_68%,black)] hover:bg-paprika-600 md:self-auto"
               >
                 <span className="flex -space-x-2 rtl:space-x-reverse">
                   {low.slice(0, 3).map((p) => (

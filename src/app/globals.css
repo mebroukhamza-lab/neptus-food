@@ -181,14 +181,65 @@ html[data-theme="dark"] {
   .input {
     @apply w-full rounded-2xl border border-sand-200 bg-cream/60 px-4 py-3 text-base text-ink-900 outline-none transition placeholder:text-sand-500 focus:border-accent-500 focus:bg-surface focus:ring-4 focus:ring-accent-100;
   }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-accent-500 px-5 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_color-mix(in_srgb,var(--color-accent-500)_70%,transparent)] transition hover:-translate-y-px hover:bg-accent-600 active:translate-y-0 disabled:opacity-50;
+  /*
+   * Buttons are physical keys, like a till or a kitchen ticket printer:
+   * a solid face on a hard darker edge, no glow. Pressing pushes the face
+   * down onto the edge. --key is the edge color, --key-h its height.
+   * Edges are mixed with black (not the -700 shades), so they stay darker
+   * than the face in dark mode too.
+   */
+  .btn,
+  .btn-secondary,
+  .btn-whatsapp {
+    --key-h: 4px;
+    @apply relative inline-flex items-center justify-center gap-2 rounded-[11px] px-5 py-3 font-display text-base font-bold select-none;
+    margin-bottom: var(--key-h);
+    box-shadow:
+      0 var(--key-h) 0 0 var(--key),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.22);
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out,
+      background-color 150ms;
   }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-sand-200 bg-surface px-5 py-3 text-base font-semibold text-ink-800 transition hover:border-ink-700/30 hover:bg-sand-100;
+  .btn:active:not(:disabled),
+  .btn-secondary:active:not(:disabled),
+  .btn-whatsapp:active:not(:disabled),
+  .btn[aria-busy="true"],
+  .btn-secondary[aria-busy="true"],
+  .btn-whatsapp[aria-busy="true"] {
+    transform: translateY(var(--key-h));
+    box-shadow:
+      0 0 0 0 var(--key),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.22);
+  }
+  .btn:focus-visible,
+  .btn-secondary:focus-visible,
+  .btn-whatsapp:focus-visible {
+    @apply outline-2 outline-offset-[3px] outline-accent-500;
+  }
+  .btn:disabled,
+  .btn-secondary:disabled,
+  .btn-whatsapp:disabled {
+    @apply cursor-not-allowed opacity-55;
+  }
+  .btn {
+    --key: color-mix(in srgb, var(--color-accent-500) 68%, black);
+    @apply bg-accent-500 text-white hover:bg-accent-600;
   }
   .btn-whatsapp {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-mint-600 px-5 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_rgb(23_144_99/0.7)] transition hover:-translate-y-px hover:bg-mint-700;
+    --key: color-mix(in srgb, var(--color-mint-600) 68%, black);
+    @apply bg-mint-600 text-white hover:bg-mint-700;
+  }
+  .btn-secondary {
+    --key: color-mix(in srgb, var(--color-sand-200) 72%, black);
+    --key-h: 3px;
+    @apply border border-sand-200 bg-surface font-semibold text-ink-800 hover:bg-sand-100;
+    box-shadow: 0 var(--key-h) 0 0 var(--key);
+  }
+  .btn-secondary:active:not(:disabled),
+  .btn-secondary[aria-busy="true"] {
+    box-shadow: 0 0 0 0 var(--key);
   }
   .table {
     @apply w-full text-sm;

@@ -63,7 +63,7 @@ export function NavLinks({
         aria-current={active ? "page" : undefined}
         className={`group flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[15px] font-semibold transition ${
           active
-            ? "bg-accent-500 text-white shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--color-accent-500)_80%,transparent)]"
+            ? "bg-accent-500 text-white shadow-[0_3px_0_0_color-mix(in_srgb,var(--color-accent-500)_68%,black),inset_0_1px_0_0_rgb(255_255_255/0.22)]"
             : "text-white/70 hover:bg-white/8 hover:text-white"
         }`}
       >

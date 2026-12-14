@@ -60,9 +60,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "common" });
-  // Light / dark choice of this device (cookie), "system" follows the phone or computer
+  // Light / dark choice of this device (cookie). Light unless the user picks dark,
+  // or "system" to follow the phone or computer.
   const saved = (await cookies()).get(THEME_COOKIE)?.value;
-  const theme = isTheme(saved) ? saved : "system";
+  const theme = isTheme(saved) ? saved : "light";
 
   return (
     // suppressHydrationWarning: browser extensions (Grammarly, translators…) add attributes

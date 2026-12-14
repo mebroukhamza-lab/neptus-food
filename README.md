@@ -17,7 +17,7 @@
 - **Weekly report**: purchases by supplier, waste by reason, most wasted products, stock count gaps; print or send on WhatsApp
 - **Dashboard**: low-stock alerts, stock value, waste this week, latest movements
 - **Install on a phone** (PWA) and **read-only offline mode**: pages you opened stay readable without connection
-- **Appearance**: light / dark / automatic mode per device; team color (6 tested presets) and business logo set by the owner
+- **Appearance**: light by default, with dark or automatic mode per device; team color (6 tested presets) and business logo set by the owner
 - **3 languages**: `/fr` (default), `/en`, `/ar`, with full RTL layout for Arabic
 
 ## Stack

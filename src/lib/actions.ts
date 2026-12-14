@@ -1,6 +1,7 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { getContext, getStock } from "./context";
@@ -406,6 +407,7 @@ export async function setTheme(form: FormData) {
   if (isTheme(theme)) {
     (await cookies()).set(THEME_COOKIE, theme, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   }
+  revalidatePath("/", "layout");
   redirect(`/${locale}/settings?ok=1#appearance`);
 }
 
@@ -415,6 +417,7 @@ export async function setAccent(form: FormData) {
   const accent = text(form, "accent");
   if (ctx.role !== "owner" || !isAccent(accent)) redirect(`/${locale}/settings?error=1#appearance`);
   const { error } = await ctx.supabase.from("businesses").update({ accent }).eq("id", ctx.businessId);
+  revalidatePath("/", "layout");
   redirect(`/${locale}/settings?${error ? "error=1" : "ok=1"}#appearance`);
 }
 
@@ -456,6 +459,7 @@ export async function uploadLogo(form: FormData) {
 
   const old = logoPath(ctx.logoUrl);
   if (old) await bucket.remove([old]);
+  revalidatePath("/", "layout");
   redirect(`${back}?ok=1#appearance`);
 }
 
@@ -467,5 +471,6 @@ export async function removeLogo(form: FormData) {
   const { error } = await ctx.supabase.from("businesses").update({ logo_url: null }).eq("id", ctx.businessId);
   const old = logoPath(ctx.logoUrl);
   if (!error && old) await ctx.supabase.storage.from("logos").remove([old]);
+  revalidatePath("/", "layout");
   redirect(`${back}?${error ? "error=1" : "ok=1"}#appearance`);
 }

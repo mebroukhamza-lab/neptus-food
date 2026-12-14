@@ -43,9 +43,9 @@ export async function AppearanceSettings({
       : null;
 
   const themes = [
-    { value: "system", label: t("themeSystem"), icon: Monitor },
     { value: "light", label: t("themeLight"), icon: Sun },
     { value: "dark", label: t("themeDark"), icon: Moon },
+    { value: "system", label: t("themeSystem"), icon: Monitor },
   ] as const;
 
   return (

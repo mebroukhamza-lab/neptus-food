@@ -25,7 +25,7 @@ export default async function SettingsPage({
   const c = await getTranslations({ locale, namespace: "common" });
   const isOwner = ctx.role === "owner";
   const saved = (await cookies()).get(THEME_COOKIE)?.value;
-  const theme = isTheme(saved) ? saved : "system";
+  const theme = isTheme(saved) ? saved : "light";
 
   const [{ data: business, error: bizError }, { data: members }] = await Promise.all([
     ctx.supabase.from("businesses").select("name, join_code").eq("id", ctx.businessId).single(),

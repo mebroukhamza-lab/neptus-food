@@ -42,7 +42,7 @@ export default async function OnboardingPage({
       <form action={createBusiness} className="mt-8 flex flex-col gap-4">
         <input type="hidden" name="locale" value={locale} />
         <div className="flex items-center gap-3">
-          <span className="icon-chip size-10 rounded-xl bg-paprika-100 text-paprika-600">
+          <span className="icon-chip size-10 rounded-xl bg-sand-100 text-ink-700">
             <Store className="size-5" strokeWidth={2.2} />
           </span>
           <h3 className="font-display text-xl font-bold">{t("createTitle")}</h3>
@@ -65,7 +65,7 @@ export default async function OnboardingPage({
       <form action={joinBusiness} className="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-soft ring-1 ring-sand-200/70">
         <input type="hidden" name="locale" value={locale} />
         <div className="flex items-center gap-3">
-          <span className="icon-chip size-10 rounded-xl bg-ocean-100 text-ocean-600">
+          <span className="icon-chip size-10 rounded-xl bg-sand-100 text-ink-700">
             <Users className="size-5" strokeWidth={2.2} />
           </span>
           <div>

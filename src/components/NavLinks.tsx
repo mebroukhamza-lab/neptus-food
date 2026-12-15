@@ -28,11 +28,11 @@ export function NavLinks({
           key={section}
           href={href}
           aria-current={active ? "page" : undefined}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition ${
-            active ? "bg-accent-500 text-white" : "bg-surface text-ink-800 ring-1 ring-sand-200 hover:bg-sand-100"
+          className={`inline-flex h-8 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
+            active ? "bg-ink-900 text-cream" : "bg-surface text-ink-800 ring-1 ring-sand-200 hover:bg-sand-100"
           }`}
         >
-          <Icon className="size-4" strokeWidth={2.2} />
+          <Icon className="size-4" strokeWidth={1.5} />
           {label}
         </a>
       );
@@ -44,12 +44,12 @@ export function NavLinks({
           key={section}
           href={href}
           aria-current={active ? "page" : undefined}
-          className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-2 text-[10.5px] font-semibold tracking-tight transition ${
-            active ? "text-accent-600" : "text-sand-500 hover:text-ink-800"
+          className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-1 py-2 text-xs font-medium transition-colors duration-150 ${
+            active ? "text-ink-900" : "text-sand-500 hover:text-ink-800"
           }`}
         >
-          <span className={`rounded-xl px-3 py-1 transition ${active ? "bg-accent-100" : ""}`}>
-            <Icon className="size-5" strokeWidth={2.2} />
+          <span className={`rounded-lg px-3 py-1 transition-colors duration-150 ${active ? "bg-sand-200" : ""}`}>
+            <Icon className="size-5" strokeWidth={1.5} />
           </span>
           <span className="w-full truncate text-center">{label}</span>
         </a>
@@ -61,13 +61,13 @@ export function NavLinks({
         key={section}
         href={href}
         aria-current={active ? "page" : undefined}
-        className={`group flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[15px] font-semibold transition ${
+        className={`group relative flex h-9 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ${
           active
-            ? "bg-accent-500 text-white shadow-[0_3px_0_0_color-mix(in_srgb,var(--color-accent-500)_68%,black),inset_0_1px_0_0_rgb(255_255_255/0.22)]"
-            : "text-white/70 hover:bg-white/8 hover:text-white"
+            ? "bg-white/10 text-white shadow-[inset_0_1px_0_0_rgb(255_255_255/0.08)]"
+            : "text-white/65 hover:bg-white/6 hover:text-white"
         }`}
       >
-        <Icon className="size-5 shrink-0" strokeWidth={2.2} />
+        <Icon className={`size-[18px] shrink-0 ${active ? "text-accent-500" : ""}`} strokeWidth={1.5} />
         <span className="truncate">{label}</span>
       </a>
     );

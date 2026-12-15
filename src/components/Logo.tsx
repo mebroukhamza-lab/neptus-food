@@ -10,9 +10,9 @@ export function Logo({ tone = "dark", size = 40 }: { tone?: "dark" | "light"; si
         width={size}
         height={size}
         priority
-        className="rounded-full shadow-[0_4px_14px_-4px_rgb(58_116_224/0.6)]"
+        className="rounded-full"
       />
-      <span className="font-sans text-xl leading-none font-extrabold tracking-tight">
+      <span className="font-display text-lg leading-none font-semibold">
         <span className={tone === "light" ? "text-white" : "text-ink-900"}>Neptus</span>{" "}
         <span className="text-paprika-500">Food</span>
       </span>

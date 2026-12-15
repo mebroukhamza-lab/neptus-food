@@ -22,7 +22,7 @@ export async function SetupNeeded({ locale }: { locale: string }) {
   return (
     <section className="card mx-auto flex w-full max-w-2xl flex-col gap-5">
       <div className="flex items-center gap-3">
-        <span className="icon-chip size-12 bg-saffron-100 text-saffron-600">
+        <span className="icon-chip size-12 bg-sand-100 text-ink-700">
           <DatabaseZap className="size-6" strokeWidth={2.2} />
         </span>
         <h1 className="font-display text-2xl font-bold">{t("title")}</h1>

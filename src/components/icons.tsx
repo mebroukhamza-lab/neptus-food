@@ -28,16 +28,16 @@ export const sectionIcons = {
 
 export type Section = keyof typeof sectionIcons;
 
-/** Icon-chip colors per section: brand blue for overview, food colors for actions. */
+/** Icon chips are neutral: the icon takes the text color, the content carries the color. */
 export const sectionTone: Record<Section, string> = {
-  dashboard: "bg-ocean-100 text-ocean-600",
-  "stock-in": "bg-mint-100 text-mint-700",
-  waste: "bg-paprika-100 text-paprika-600",
-  count: "bg-saffron-100 text-saffron-600",
-  order: "bg-mint-100 text-mint-700",
-  products: "bg-ocean-100 text-ocean-600",
+  dashboard: "bg-sand-100 text-ink-700",
+  "stock-in": "bg-sand-100 text-ink-700",
+  waste: "bg-sand-100 text-ink-700",
+  count: "bg-sand-100 text-ink-700",
+  order: "bg-sand-100 text-ink-700",
+  products: "bg-sand-100 text-ink-700",
   suppliers: "bg-sand-100 text-ink-700",
-  recipes: "bg-paprika-100 text-paprika-600",
-  report: "bg-ocean-100 text-ocean-600",
+  recipes: "bg-sand-100 text-ink-700",
+  report: "bg-sand-100 text-ink-700",
   settings: "bg-sand-100 text-ink-700",
 };

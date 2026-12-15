@@ -1,4 +1,4 @@
-import { ArrowRight, CircleCheck, ClipboardCheck, Coins, Package, PackagePlus, ShoppingBasket, Trash2 } from "lucide-react";
+import { ArrowRight, CircleCheck, ClipboardCheck, Package, PackagePlus, ShoppingBasket, Trash2 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FoodAvatar } from "@/components/FoodAvatar";
 import { EmptyState, MovementList } from "@/components/MovementList";
@@ -75,8 +75,6 @@ export default async function DashboardPage({
   });
 
   const now = new Date();
-  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: TZ }).format(now));
-  const greeting = hour < 12 ? t("morning") : hour < 18 ? t("afternoon") : t("evening");
   const today = new Intl.DateTimeFormat(numberLocale(locale), {
     weekday: "long",
     day: "numeric",
@@ -84,88 +82,62 @@ export default async function DashboardPage({
     timeZone: TZ,
   }).format(now);
 
-  const tiles = [
-    { label: t("stockValue"), value: fmtMoney(locale, stockValue, c("currency")), icon: Coins, tone: "bg-saffron-100 text-saffron-600" },
-    { label: t("wasteWeek"), value: fmtMoney(locale, wasteValue, c("currency")), icon: Trash2, tone: "bg-paprika-100 text-paprika-600" },
-    { label: t("productCount"), value: String(stock.length), icon: Package, tone: "bg-ocean-100 text-ocean-600" },
+  const tiles: { label: string; value: string; note?: string }[] = [
+    {
+      label: t("health"),
+      value: `${health}%`,
+      note: low.length > 0 ? t("lowBanner", { count: low.length }) : t("allGood"),
+    },
+    { label: t("stockValue"), value: fmtMoney(locale, stockValue, c("currency")) },
+    { label: t("wasteWeek"), value: fmtMoney(locale, wasteValue, c("currency")) },
+    { label: t("productCount"), value: String(stock.length) },
   ];
 
   const quick = [
-    { href: "stock-in", label: nav("stockIn"), icon: PackagePlus, tone: "bg-mint-100 text-mint-700" },
-    { href: "waste", label: nav("waste"), icon: Trash2, tone: "bg-paprika-100 text-paprika-600" },
-    { href: "count", label: nav("count"), icon: ClipboardCheck, tone: "bg-saffron-100 text-saffron-600" },
-    { href: "order", label: nav("order"), icon: ShoppingBasket, tone: "bg-ocean-100 text-ocean-600" },
+    { href: "stock-in", label: nav("stockIn"), icon: PackagePlus },
+    { href: "waste", label: nav("waste"), icon: Trash2 },
+    { href: "count", label: nav("count"), icon: ClipboardCheck },
+    { href: "order", label: nav("order"), icon: ShoppingBasket },
   ];
 
   return (
     <div className="flex flex-col gap-6">
       <Notice ok={pw} okText={authT("passwordUpdated")} errorText="" />
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-white md:p-8">
-        <div className="pointer-events-none absolute -end-20 -top-24 size-80 rounded-full bg-paprika-500/35 blur-3xl" />
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-white/60 first-letter:uppercase">{today}</p>
-            <h1 className="mt-1 font-display text-3xl leading-tight font-bold md:text-4xl">
-              {greeting}, <span className="text-saffron-400">{ctx.businessName}</span>
-            </h1>
-            <p className="mt-1 text-white/70">{t("subtitle")}</p>
-          </div>
-          {stock.length > 0 &&
-            (low.length > 0 ? (
-              <a
-                href={`/${locale}/order`}
-                className="btn group gap-3 self-start bg-paprika-500 py-2.5 ps-3 pe-4 [--key:color-mix(in_srgb,var(--color-paprika-500)_68%,black)] hover:bg-paprika-600 md:self-auto"
-              >
-                <span className="flex -space-x-2 rtl:space-x-reverse">
-                  {low.slice(0, 3).map((p) => (
-                    <span key={p.product_id} className="rounded-xl ring-2 ring-paprika-500">
-                      <FoodAvatar name={p.name} size="sm" />
-                    </span>
-                  ))}
-                </span>
-                {t("lowBanner", { count: low.length })}
-                <ArrowRight className="size-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100" />
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 self-start rounded-2xl bg-mint-600 px-4 py-2.5 font-bold md:self-auto">
-                <CircleCheck className="size-5" /> {t("okBanner")}
+      {/* Page header: the day and the place, one action when something runs low */}
+      <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-display text-3xl leading-tight font-medium text-ink-900 first-letter:uppercase">{today}</h1>
+          <p className="mt-1 truncate text-sand-500">{ctx.businessName}</p>
+        </div>
+        {stock.length > 0 &&
+          (low.length > 0 ? (
+            <a href={`/${locale}/order`} className="btn group gap-3 self-start py-2.5 ps-3 pe-4 md:self-auto">
+              <span className="flex -space-x-2 rtl:space-x-reverse">
+                {low.slice(0, 3).map((p) => (
+                  <span key={p.product_id} className="rounded-lg ring-2 ring-accent-500">
+                    <FoodAvatar name={p.name} size="sm" />
+                  </span>
+                ))}
               </span>
-            ))}
-        </div>
-      </section>
+              {t("lowBanner", { count: low.length })}
+              <ArrowRight className="size-4 rtl:-scale-x-100" strokeWidth={1.5} />
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-2 self-start text-sm font-medium text-mint-700 md:self-auto">
+              <CircleCheck className="size-4" strokeWidth={1.5} /> {t("okBanner")}
+            </span>
+          ))}
+      </header>
 
-      {/* Stats */}
+      {/* Stats: a label and a figure, nothing else */}
       <div className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
-        <div className="card col-span-2 flex items-center gap-4 xl:col-span-1">
-          <div
-            className="relative grid size-18 shrink-0 place-items-center rounded-full"
-            style={{
-              background: `conic-gradient(var(--color-mint-600) ${health * 3.6}deg, var(--color-paprika-100) 0deg)`,
-            }}
-          >
-            <span className="num grid size-14 place-items-center rounded-full bg-surface text-lg font-bold" dir="ltr">
-              {health}%
-            </span>
-          </div>
-          <div className="min-w-0">
-            <p className="font-display text-base leading-tight font-bold">{t("health")}</p>
-            <p className="text-sm text-sand-500">
-              {low.length > 0 ? t("lowBanner", { count: low.length }) : t("allGood")}
+        {tiles.map(({ label, value, note }) => (
+          <div key={label} className="card flex flex-col gap-2">
+            <p className="text-sm text-sand-500">{label}</p>
+            <p className="num text-xl leading-none font-medium whitespace-nowrap text-ink-900 sm:text-2xl xl:text-3xl" dir="ltr">
+              {value}
             </p>
-          </div>
-        </div>
-        {tiles.map(({ label, value, icon: Icon, tone }) => (
-          <div key={label} className="card flex flex-col gap-4">
-            <span className={`icon-chip ${tone}`}>
-              <Icon className="size-5" strokeWidth={2.4} />
-            </span>
-            <div>
-              <p className="num text-xl font-bold whitespace-nowrap sm:text-2xl md:text-[1.6rem]" dir="ltr">
-                {value}
-              </p>
-              <p className="mt-0.5 text-sm font-medium text-sand-500">{label}</p>
-            </div>
+            {note && <p className="text-xs text-sand-500">{note}</p>}
           </div>
         ))}
       </div>
@@ -175,14 +147,14 @@ export default async function DashboardPage({
         <section className="card">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="font-display text-xl font-bold">{t("wasteChart")}</h2>
+              <h2 className="font-display text-lg font-semibold">{t("wasteChart")}</h2>
               <p className="text-sm text-sand-500">{t("wasteChartHelp")}</p>
             </div>
-            <a href={`/${locale}/waste`} className="text-end">
-              <span className="num block text-2xl font-bold text-paprika-600" dir="ltr">
+            <a href={`/${locale}/waste`} className="rounded-md text-end transition-colors duration-150 hover:text-accent-600">
+              <span className="num block text-2xl font-medium" dir="ltr">
                 {fmtMoney(locale, wasteValue, c("currency"))}
               </span>
-              <span className="text-xs font-medium text-sand-500">{t("wasteWeek")}</span>
+              <span className="text-xs text-sand-500">{t("wasteWeek")}</span>
             </a>
           </div>
           <WasteChart
@@ -196,15 +168,13 @@ export default async function DashboardPage({
 
       {/* Quick actions */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {quick.map(({ href, label, icon: Icon, tone }) => (
+        {quick.map(({ href, label, icon: Icon }) => (
           <a
             key={href}
             href={`/${locale}/${href}`}
-            className="group flex items-center gap-3 rounded-2xl border border-sand-200/70 bg-surface px-4 py-3.5 font-bold text-ink-800 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
+            className="flex h-12 items-center gap-3 rounded-xl border border-sand-200/70 bg-surface px-4 font-medium text-ink-800 shadow-soft transition-colors duration-150 hover:bg-sand-100"
           >
-            <span className={`icon-chip size-10 rounded-xl ${tone}`}>
-              <Icon className="size-5" strokeWidth={2.4} />
-            </span>
+            <Icon className="size-[18px] shrink-0 text-sand-500" strokeWidth={1.5} />
             <span className="truncate">{label}</span>
           </a>
         ))}
@@ -212,25 +182,27 @@ export default async function DashboardPage({
 
       {stock.length === 0 ? (
         <div className="card flex flex-col items-center gap-4 py-14 text-center">
-          <Package className="size-9 text-sand-500" strokeWidth={1.8} aria-hidden />
-          <p className="font-display text-xl font-bold">{t("getStarted")}</p>
+          <Package className="size-8 text-sand-500" strokeWidth={1.5} aria-hidden />
+          <p className="font-display text-lg font-semibold">{t("getStarted")}</p>
           <a className="btn" href={`/${locale}/products`}>{c("add")}</a>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
-          <section className="card lg:col-span-3">
+          {/* The order slip: a till ticket, the signature of the app */}
+          <section className="ticket self-start px-5 pt-5 pb-6 lg:col-span-3">
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="font-display text-xl font-bold">{t("lowList")}</h2>
+              <h2 className="font-display text-lg font-semibold">{t("lowList")}</h2>
               {low.length > 0 && (
-                <a className="text-sm font-bold text-paprika-600 hover:underline" href={`/${locale}/order`}>
-                  {t("orderNow")} →
+                <a className="text-sm font-medium text-paprika-600 hover:underline" href={`/${locale}/order`}>
+                  {t("orderNow")} <span className="inline-block rtl:-scale-x-100">→</span>
                 </a>
               )}
             </div>
+            <div className="ticket-rule mb-4" />
             {low.length === 0 ? (
-              <div className="flex flex-col items-center gap-2 rounded-2xl bg-mint-50 py-10 text-center">
-                <CircleCheck className="size-8 text-mint-700" strokeWidth={1.8} aria-hidden />
-                <p className="font-semibold text-mint-700">{t("allGood")}</p>
+              <div className="flex flex-col items-center gap-2 py-10 text-center">
+                <CircleCheck className="size-6 text-mint-700" strokeWidth={1.5} aria-hidden />
+                <p className="font-medium text-mint-700">{t("allGood")}</p>
               </div>
             ) : (
               <ul className="flex flex-col gap-4">
@@ -238,22 +210,20 @@ export default async function DashboardPage({
                   const pct = Math.max(0, Math.min(100, (p.stock / p.min_level) * 100));
                   return (
                     <li key={p.product_id} className="flex items-center gap-3">
-                      <FoodAvatar name={p.name} />
+                      <FoodAvatar name={p.name} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="truncate font-bold">{p.name}</span>
-                          <span className="shrink-0 text-sm font-bold text-paprika-600">
-                            <span dir="ltr">
+                        <div className="flex items-baseline gap-2">
+                          <span className="truncate font-medium">{p.name}</span>
+                          <span className="leader" aria-hidden />
+                          <span className="shrink-0 text-sm">
+                            <span className="num font-medium text-paprika-600" dir="ltr">
                               {fmtQty(locale, p.stock)} / {fmtQty(locale, p.min_level)}
                             </span>{" "}
-                            <span className="font-semibold text-sand-500">{c(`units.${p.unit}`)}</span>
+                            <span className="text-sand-500">{c(`units.${p.unit}`)}</span>
                           </span>
                         </div>
-                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-sand-100">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-paprika-500 to-saffron-400 rtl:bg-gradient-to-l"
-                            style={{ width: `${Math.max(pct, 4)}%` }}
-                          />
+                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sand-100">
+                          <div className="h-full rounded-full bg-paprika-500" style={{ width: `${Math.max(pct, 4)}%` }} />
                         </div>
                       </div>
                     </li>
@@ -264,7 +234,7 @@ export default async function DashboardPage({
           </section>
 
           <section className="card lg:col-span-2">
-            <h2 className="mb-1 font-display text-xl font-bold">{t("recent")}</h2>
+            <h2 className="mb-1 font-display text-lg font-semibold">{t("recent")}</h2>
             {(recent ?? []).length === 0 ? (
               <EmptyState text={t("noMovements")} hint={t("noMovementsHint")} icon={PackagePlus} action={{ href: `/${locale}/stock-in`, label: t("firstDelivery") }} />
             ) : (

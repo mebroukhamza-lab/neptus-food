@@ -42,11 +42,11 @@ export default async function AppLayout({
       <input type="hidden" name="locale" value={locale} />
       <SubmitButton
         title={c("logout")}
-        className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+        className={`flex size-9 items-center justify-center rounded-lg text-sm transition-colors duration-150 ${
           light ? "text-white/60 hover:bg-white/8 hover:text-white" : "text-sand-500 hover:bg-sand-100 hover:text-ink-800"
         }`}
       >
-        <LogOut className="size-4 rtl:-scale-x-100" />
+        <LogOut className="size-4 rtl:-scale-x-100" strokeWidth={1.5} />
         <span className="sr-only">{c("logout")}</span>
       </SubmitButton>
     </form>
@@ -56,24 +56,23 @@ export default async function AppLayout({
     // data-accent: the business's chosen action color for everything inside the app
     <div className="min-h-screen lg:flex" data-accent={isAccent(ctx.accent) ? ctx.accent : "paprika"}>
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden print:!hidden h-screen w-72 shrink-0 overflow-hidden bg-navy lg:block">
-        <div className="pointer-events-none absolute -bottom-24 -start-24 size-72 rounded-full bg-accent-500/20 blur-3xl" />
-        <div className="relative flex h-full flex-col p-5">
-        <div className="px-2 pt-1 pb-5">
-          <Logo tone="light" size={44} />
+      <aside className="sticky top-0 hidden print:!hidden h-screen w-64 shrink-0 overflow-hidden bg-navy lg:block">
+        <div className="relative flex h-full flex-col p-4">
+        <div className="px-2 pt-2 pb-6">
+          <Logo tone="light" size={32} />
         </div>
 
-        <div className="mb-5 flex items-center gap-3 rounded-2xl bg-white/6 p-3 ring-1 ring-white/10">
+        <div className="mb-6 flex items-center gap-3 rounded-xl bg-white/6 p-2 ring-1 ring-white/8">
           {ctx.logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- logo from Supabase Storage
-            <img src={ctx.logoUrl} alt="" className="size-11 shrink-0 rounded-2xl bg-white object-contain p-1" />
+            <img src={ctx.logoUrl} alt="" className="size-9 shrink-0 rounded-lg bg-white object-contain p-0.5" />
           ) : (
-            <span className="icon-chip size-10 overflow-hidden bg-accent-500 text-white">
-              <Store className="size-5" />
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white/70">
+              <Store className="size-[18px]" strokeWidth={1.5} />
             </span>
           )}
           <div className="min-w-0">
-            <p className="truncate font-bold text-white">{ctx.businessName}</p>
+            <p className="truncate text-sm font-medium text-white">{ctx.businessName}</p>
             <p className="truncate text-xs text-white/50">
               {ctx.role === "owner" ? s("owner") : s("manager")}
             </p>
@@ -81,11 +80,11 @@ export default async function AppLayout({
         </div>
 
         <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 [scrollbar-width:thin]">
-          <nav className="flex flex-col gap-1">
+          <nav className="flex flex-col gap-0.5">
             <NavLinks locale={locale} items={daily} variant="sidebar" />
           </nav>
-          <div className="my-3 h-px bg-white/10" />
-          <nav className="flex flex-col gap-1">
+          <div className="mx-3 my-4 h-px bg-white/8" />
+          <nav className="flex flex-col gap-0.5">
             <NavLinks locale={locale} items={setup} variant="sidebar" />
           </nav>
         </div>
@@ -124,7 +123,7 @@ export default async function AppLayout({
         <main className="mx-auto max-w-6xl px-4 pt-6 pb-28 md:px-8 lg:pt-10 lg:pb-12">{children}</main>
 
         {/* Mobile bottom tabs */}
-        <nav className="fixed inset-x-0 bottom-0 z-20 print:hidden border-t border-sand-200/70 bg-surface/95 px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgb(13_29_66/0.15)] backdrop-blur lg:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-20 print:hidden border-t border-sand-200/70 bg-surface/95 px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
           <div className="flex">
             <NavLinks
               locale={locale}

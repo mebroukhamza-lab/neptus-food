@@ -87,9 +87,9 @@ export default async function ReportPage({ params }: { params: Promise<{ locale:
   });
 
   const totals = [
-    { label: t("spent"), value: money(spent), sub: t("deliveries", { count: deliveries.length }), icon: ShoppingCart, tone: "bg-ocean-100 text-ocean-600" },
-    { label: t("wasteTotal"), value: money(wasteTotal), icon: Trash2, tone: "bg-paprika-100 text-paprika-600" },
-    { label: t("countMissing"), value: money(missingTotal), icon: ClipboardCheck, tone: "bg-saffron-100 text-saffron-600" },
+    { label: t("spent"), value: money(spent), sub: t("deliveries", { count: deliveries.length }), icon: ShoppingCart, tone: "bg-sand-100 text-ink-700" },
+    { label: t("wasteTotal"), value: money(wasteTotal), icon: Trash2, tone: "bg-sand-100 text-ink-700" },
+    { label: t("countMissing"), value: money(missingTotal), icon: ClipboardCheck, tone: "bg-sand-100 text-ink-700" },
   ];
 
   const maxSupplier = Math.max(1, ...bySupplier.values());

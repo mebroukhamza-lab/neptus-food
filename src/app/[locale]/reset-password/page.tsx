@@ -28,7 +28,7 @@ export default async function ResetPasswordPage({
 
   return (
     <AuthShell locale={locale}>
-      <span className="icon-chip size-14 bg-mint-100 text-mint-700">
+      <span className="icon-chip size-14 bg-sand-100 text-ink-700">
         <LockKeyhole className="size-7" strokeWidth={2.2} />
       </span>
       <h2 className="mt-5 font-display text-3xl font-bold text-ink-900">{t("newPasswordTitle")}</h2>

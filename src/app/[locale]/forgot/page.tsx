@@ -17,7 +17,7 @@ export default async function ForgotPage({
 
   return (
     <AuthShell locale={locale}>
-      <span className="icon-chip size-14 bg-saffron-100 text-saffron-600">
+      <span className="icon-chip size-14 bg-sand-100 text-ink-700">
         <KeyRound className="size-7" strokeWidth={2.2} />
       </span>
       <h2 className="mt-5 font-display text-3xl font-bold text-ink-900">{t("forgotTitle")}</h2>

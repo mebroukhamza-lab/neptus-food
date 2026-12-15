@@ -1,6 +1,7 @@
 export function numberLocale(locale: string) {
   // ar-MA keeps Latin digits, which Moroccan users expect for prices and quantities
-  return `${locale}-MA`;
+  // Anything that is not a known language (a stray path like /favicon.ico) falls back to French
+  return `${["fr", "en", "ar"].includes(locale) ? locale : "fr"}-MA`;
 }
 
 export function fmtQty(locale: string, value: number) {
